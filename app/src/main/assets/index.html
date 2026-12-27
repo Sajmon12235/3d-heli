@@ -160,7 +160,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:13,name:'3.2'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:14,name:'3.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -273,7 +273,9 @@ rotor.add(mesh(merge([cyl(.16,.16,.16,8,A.k),box(1.5,.1,.2,A.c),...[1,-1].flatMa
 const disc=new T.Mesh(new T.CircleGeometry(4.25,40).rotateX(-PI/2),new T.MeshBasicMaterial({color:'#fff3dc',transparent:true,opacity:.13,depthWrite:false,side:T.DoubleSide}));rotor.add(disc);
 const tailR=new T.Group();tailR.position.set(.2,1.75,-6.4);model.add(tailR);
 tailR.add(mesh(merge([box(.04,1.75,.2,A.k)])));
-model.scale.setScalar(.92);
+// krótsza i grubsza sylwetka: poszerzamy sam kadłub, a wirniki zostają okrągłe
+{const[x,y,z]=[1.28,1.08,.93];model.children[0].geometry.scale(x,y,z);model.children[0].geometry.computeVertexNormals();for(const o of[gun,rotor,tailR])o.position.multiply(new T.Vector3(x,y,z))}
+model.scale.setScalar(.86);
 
 /* ---------- Apache: szerszy kadłub, cztery łopaty, radar na maszcie, koła ---------- */
 const AP={a:'#6b5d45',b:'#54482f',c:'#83735a',k:'#231f1a',g:'#274a5c',gl:'#7fb6cf',y:'#e9b44a'},apa=new T.Group();tilt.add(apa);
@@ -511,8 +513,8 @@ const radarS=new T.Group();
   const ship=mesh(merge(parts));ship.position.set(SHIP.x,0,SHIP.z);ship.rotation.y=PI/2;scene.add(ship);
   radarS.position.set(5.4,D+10.3,1);radarS.add(mesh(merge([box(2.6,.7,.15,S.w),box(.2,.5,.2,S.k,0,-.4,0)])));ship.add(radarS);
   // two parked Cobras, blades turned along the fuselage
-  const fold=merge([box(.44,.05,8.3,'#252a2c',0,2.1,-.45),box(.2,.1,1.5,A.c,0,2.1,-.45)]);
-  for(const[z,a]of[[-6,.5],[-19,.5]]){const h=new T.Group();h.add(mesh(model.children[0].geometry),mesh(fold));h.scale.setScalar(.92);h.position.set(-1.8,D+1.13,z+.6);h.rotation.y=a;ship.add(h)}
+  const fold=merge([box(.44,.05,8.3,'#252a2c',0,2.27,-.42),box(.2,.1,1.5,A.c,0,2.27,-.42)]);
+  for(const[z,a]of[[-6,.5],[-19,.5]]){const h=new T.Group();h.add(mesh(model.children[0].geometry),mesh(fold));h.scale.setScalar(.86);h.position.set(-1.8,D+1.13,z+.6);h.rotation.y=a;ship.add(h)}
 }
 
 /* ---------- pools ---------- */
