@@ -1,10 +1,10 @@
 {
-  "code": 20,
-  "name": "3.9",
+  "code": 21,
+  "name": "4.0",
   "shell": 1,
-  "notes": "Wolniejsze śmigłowce: im lepsza maszyna, tym szybsza.",
+  "notes": "Dłuższa i smuklejsza Cobra, słabsze karabiny i działka.",
   "files": {
-    "index.html": "854661f487cb8af2783960a072949c5fae1158fd5cadec756768a8d07ec11068",
+    "index.html": "89190bfd9cc8c52238ff0bf46319ec1e1c3c09a71f930811ef4ba4c9472645c9",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
