@@ -1,10 +1,10 @@
 {
-  "code": 5,
-  "name": "2.1",
+  "code": 6,
+  "name": "2.2",
   "shell": 1,
-  "notes": "Nowy lekki śmigłowiec na początek gry, okręt dalej od brzegu.",
+  "notes": "Nowa nazwa Heli Attack i śmigłowce odblokowywane za punkty.",
   "files": {
-    "index.html": "2cc747c41e0daf6044abb85370b17cba4c9fa90d6da24a308019bb4d47326fa5",
+    "index.html": "7f6f1aabac62f755a87cf4375d918e6eff92c7e77b2ae05a54afdd5639fcb342",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

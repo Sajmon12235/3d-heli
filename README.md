@@ -1,9 +1,9 @@
-# 3D Heli
+# Heli Attack
 
-Gra „Pustynny Apache” na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustynnym wybrzeżu. Działa bez internetu, zawsze w poziomie.
+Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustynnym wybrzeżu. Działa bez internetu, zawsze w poziomie.
 
 - **Kampania:** cztery misje z celami, mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. Wciągarka zbiera zapasy i ratuje ludzi.
-- **Dwa śmigłowce:** szybki, lekki AH-6 na początek i ciężej uzbrojony Apache po drugiej misji.
+- **Dwa śmigłowce:** szybki, lekki AH-6 na początek i ciężej uzbrojony Apache, który odblokowuje się za punkty (30 000 ze wszystkich gier).
 - **Fale:** tryb przetrwania na rekord.
 - Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
 
