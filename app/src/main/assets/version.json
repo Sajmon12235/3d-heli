@@ -1,10 +1,10 @@
 {
-  "code": 21,
-  "name": "4.0",
+  "code": 22,
+  "name": "4.1",
   "shell": 1,
-  "notes": "Dłuższa i smuklejsza Cobra, słabsze karabiny i działka.",
+  "notes": "Lekkie śmigłowce są najszybsze, ciężkie najwolniejsze, słabsze karabiny.",
   "files": {
-    "index.html": "89190bfd9cc8c52238ff0bf46319ec1e1c3c09a71f930811ef4ba4c9472645c9",
+    "index.html": "9b8e480d30fe07e2ef05e5050a0bdcfce7c6618c9640530e34368d344323d6d1",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
