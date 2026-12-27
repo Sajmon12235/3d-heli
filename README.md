@@ -1,6 +1,6 @@
 # 3D Heli
 
-Gra „Pustynny Apache” na Androida: śmigłowiec w rzucie izometrycznym 3D, fale pojazdów, działko, rakiety i flary. Działa bez internetu.
+Gra „Pustynny Apache” na Androida: śmigłowiec w rzucie izometrycznym 3D, start z pokładu śmigłowcowca na morzu, fale pojazdów na lądzie, działko, rakiety i flary. Działa bez internetu, zawsze w poziomie.
 
 ## Instalacja
 
