@@ -1,10 +1,10 @@
 {
-  "code": 16,
-  "name": "3.5",
+  "code": 17,
+  "name": "3.6",
   "shell": 1,
-  "notes": "Cobra wyraźnie grubsza, szersza i krótsza.",
+  "notes": "Czwarty śmigłowiec Comanche za 500 000 punktów i grubsza Cobra.",
   "files": {
-    "index.html": "59a21a4c8752dacdc7c07445ac427071babbb0a1037b694f6ee5372201d3ad31",
+    "index.html": "181f42658b61f2e15b05b5c595619313d802277b173a5ea1b0850239157bbb97",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

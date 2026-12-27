@@ -3,7 +3,7 @@
 Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustynnym wybrzeżu. Działa bez internetu, zawsze w poziomie.
 
 - **Kampania:** jedna długa misja przez cztery linie obrony w głąb pustyni i z powrotem, z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. W każdej linii jest obóz jeńców: za każdego dowiezionego na okręt dostajesz 1000 punktów.
-- **Trzy śmigłowce:** AH-6 na początek (lekkie karabiny, 6 rakiet, nie przebija bunkra ani ciężkiego czołgu), Cobra od 60 000 punktów (mocniejsze karabiny, bez rakiet) i Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich). Maszynę wybierasz po lądowaniu na okręcie.
+- **Cztery śmigłowce:** AH-6 na początek (lekkie karabiny, 6 rakiet, nie przebija bunkra ani ciężkiego czołgu), Cobra od 60 000 punktów (mocniejsze karabiny, bez rakiet), Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich) i Comanche od 500 000 (najszybszy i najlepiej opancerzony, ciężkie działko, 28 rakiet lekkich, 14 ciężkich). Maszynę wybierasz po lądowaniu na okręcie.
 - **Fale:** tryb przetrwania na rekord.
 - Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
 
@@ -24,7 +24,7 @@ Plik APK instaluj ponownie tylko wtedy, gdy gra o to poprosi. Każdy APK ma nowy
 | Lot | lewy kciuk | WASD lub strzałki |
 | Karabiny lub działko | czerwony przycisk | lewy przycisk myszy |
 | Rakiety lekkie | przycisk rakiety | spacja |
-| Rakiety ciężkie (tylko Apache) | przycisk celu | Q lub prawy przycisk |
+| Rakiety ciężkie (Apache i Comanche) | przycisk celu | Q lub prawy przycisk |
 | Flary | przycisk Flary | F lub E |
 | Mapa | przycisk mapy | M |
 | Pauza | przycisk pauzy lub Wstecz | P |

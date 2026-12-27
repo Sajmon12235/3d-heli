@@ -118,13 +118,13 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #page .act{background:var(--red);color:#fff;font-weight:700;font-size:17px;min-height:50px;padding:8px 26px}#page .act:disabled{opacity:.5}
 #craft{position:fixed;inset:0;pointer-events:none;display:grid;grid-template:1fr auto/minmax(0,1fr) auto;gap:10px;padding:14px max(3cqw,14px)}
 #craft h2{grid-column:1/-1;margin:0;font:400 clamp(28px,5cqw,44px)/1 "Saira Stencil One",Impact,sans-serif;text-shadow:0 2px 0 var(--dark),0 0 14px var(--dark)}
-#craft button{pointer-events:auto}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,260px));gap:8px;justify-content:end}
-.cards button{display:flex;flex-direction:column;justify-content:flex-start;background:#2b1c1a;padding:6px 12px 9px;text-align:left;border:3px solid transparent}.cards [aria-pressed=true]{border-color:var(--ink)}
-.cards b{display:flex;justify-content:space-between;align-items:center;font:400 22px/1.1 "Saira Stencil One",Impact,sans-serif;margin-bottom:4px}.cards canvas{width:100%;aspect-ratio:1.9;display:block}#cards :disabled canvas{opacity:.6}#cards b svg{width:20px;flex:none}.cards em{font:700 13px/1.4 "Saira Semi Condensed",sans-serif;background:var(--teal);color:var(--dark);padding:0 7px}
+#craft button{pointer-events:auto}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,230px));gap:7px;justify-content:end}
+.cards button{display:flex;flex-direction:column;justify-content:flex-start;position:relative;background:#2b1c1a;padding:6px 9px 8px;text-align:left;border:3px solid transparent}.cards [aria-pressed=true]{border-color:var(--ink)}
+.cards b{display:flex;justify-content:space-between;align-items:center;font:400 22px/1.1 "Saira Stencil One",Impact,sans-serif;margin-bottom:4px}.cards canvas{width:100%;aspect-ratio:1.9;display:block}#cards :disabled canvas{opacity:.6}#cards b svg{width:20px;flex:none}.cards em{font:700 13px/1.4 "Saira Semi Condensed",sans-serif;background:var(--teal);color:var(--dark);padding:0 7px;position:absolute;top:6px;right:6px}
 .cards .g{grid-template-columns:4.6em 1fr;font-size:14px;line-height:1.35}
 .kit{display:block;margin-top:4px;font-size:14px;line-height:1.2;font-weight:700}
 #cards :disabled{cursor:default;color:rgb(255 243 220/.72)}#cards :disabled .bar i{background:rgb(255 243 220/.45)}#cards :disabled em{background:rgb(255 243 220/.16);color:var(--ink)}.no{display:block;font-weight:700;font-size:14px;line-height:1.3;color:#ff9a86}
-#take{background:var(--red);color:#fff;font:400 22px/1 "Saira Stencil One",Impact,sans-serif;padding:10px 24px}
+#take{background:var(--red);color:#fff;font:400 20px/1 "Saira Stencil One",Impact,sans-serif;padding:10px 14px}.low .cards b{font-size:19px}.low .cards .g{font-size:13px;grid-template-columns:4.4em 1fr}.low .kit,.low .no{font-size:13px}
 @container (max-width:640px){#craft{grid-template:1fr auto auto/minmax(0,1fr)}#take{min-height:52px}.cards .g{grid-template-columns:1fr}}
 #map{position:fixed;inset:0;background:rgb(43 28 26/.6);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:10px}
 #map .box{width:min(100%,860px);height:min(100%,560px);background:var(--dark);display:grid;grid-template:minmax(0,1fr)/minmax(0,1.05fr) minmax(0,1fr);clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%)}
@@ -160,7 +160,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:16,name:'3.5'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:17,name:'3.6'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -309,6 +309,36 @@ const atail=new T.Group();atail.position.set(.16,1.75,-6.4);apa.add(atail);
 atail.add(mesh(merge([box(.04,1.7,.14,AP.k),box(.04,.14,1.7,AP.k)])));
 apa.scale.setScalar(.94);
 
+/* ---------- Comanche: kanciasty kadłub z krawędzią na bokach, śmigło ogonowe w obudowie, pięć łopat ---------- */
+const com=new T.Group(),crotor=new T.Group(),ctail=new T.Group(),cgun=new T.Group();tilt.add(com);
+{
+  const L={a:'#5d5b45',b:'#434233',c:'#74725a',k:'#1f201b',g:'#1e4450',gl:'#86c3cf',r:'#e23a2c'};
+  // z, połowa szerokości, dół, krawędź, góra
+  const Q=[[3.65,.07,-.22,-.1,0],[3.05,.36,-.52,-.05,.2],[2,.6,-.74,0,.5],[.5,.76,-.8,.08,.95],[-1,.78,-.74,.12,1.05],[-2.4,.54,-.42,.22,.9],[-4.2,.32,.02,.38,.72],[-5.4,.2,.3,.6,.85]];
+  com.add(mesh(merge([
+    loft(Q.map(([z,w,a,m])=>[z,w*.55,w,a,m]),L.b),loft(Q.map(([z,w,a,m,t])=>[z,w,w*.5,m,t]),L.a),
+    loft([[2.75,.28,.1,.2,.26],[2,.44,.24,.42,.98],[1.1,.48,.28,.7,1.32],[.2,.48,.3,.85,1.44],[-.3,.42,.3,.85,1.42]],L.g),
+    box(.06,.03,1.05,L.gl,.2,1.18,1.5,.36),box(.06,.03,.8,L.gl,.23,1.4,.6,.14),box(.56,.05,.09,L.c,0,1.34,1.05),box(.5,.05,.09,L.c,0,1,1.95),...mirror(s=>[box(.05,.64,.08,L.c,s*.41,1,1.05,0,0,s*.3)]),
+    loft([[.05,.5,.3,.9,1.46],[-.65,.54,.28,.9,1.9],[-1.6,.48,.24,.85,1.62],[-2.9,.3,.16,.7,.98]],L.b),
+    cyl(.1,.16,.4,8,L.k,0,2,-.6),cyl(.5,.66,.16,16,L.r,0,2.36,-.6),cyl(.22,.5,.14,16,L.r,0,2.51,-.6),
+    P(new T.TorusGeometry(.74,.17,6,18),L.b,0,.72,-6,0,PI/2,0),box(.1,.16,1.3,L.a,0,.72,-6),box(.16,.3,.3,L.k,0,.72,-6),
+    loft([[-6.2,.1,.07,1.3,1.55],[-6.75,.08,.06,1.25,2.5],[-7.15,.06,.05,2,2.55]],L.a),loft([[.42,1.35,1.3,2.5,2.6],[-.3,1.35,1.3,2.52,2.57]],L.b,0,0,-7),
+    cyl(.16,.2,.34,8,L.k,0,-.62,2.75),box(.34,.22,.3,L.k,0,.12,3.35),
+    box(2.7,.08,.8,L.c,0,-.18,.1),
+    ...mirror(s=>[loft([[.1,.14,.08,.62,1.05],[-.6,.24,.16,.55,1.22],[-1.7,.1,.08,.6,1]],L.c,s*.66),box(.05,.26,.34,L.k,s*.72,.86,.12),
+      ...[[1,-.3],[1.28,-.3]].flatMap(([x,y])=>[cyl(.09,.09,1.25,7,L.k,s*x,y,.15,PI/2),cyl(.01,.09,.22,7,L.r,s*x,y,.88,PI/2)]),
+      box(.09,.5,.12,L.k,s*.6,-.86,.9,0,0,s*.4),cyl(.2,.2,.15,10,L.k,s*.74,-1.02,.9,0,0,PI/2),
+      box(.05,.08,.05,s>0?'#5cff9a':'#ff5040',s*1.36,-.12,.1)]),
+    box(.09,.6,.1,L.k,0,-.5,-3.6),cyl(.16,.16,.12,10,L.k,0,-1.06,-3.6,0,0,PI/2),box(.08,.6,.08,L.k,0,-.72,-3.6)
+  ])));
+  crotor.position.set(0,2.2,-.6);com.add(crotor);
+  crotor.add(mesh(merge([cyl(.2,.2,.14,8,L.k),...[0,1,2,3,4].flatMap(i=>{const a=i*PI*.4;return[box(3.9,.04,.3,'#24251f',Math.cos(a)*2.05,0,-Math.sin(a)*2.05,0,a),box(.35,.045,.31,L.c,Math.cos(a)*4,0,-Math.sin(a)*4,0,a)]})])));
+  const d=disc.clone();d.material=disc.material;crotor.add(d);
+  ctail.position.set(0,.72,-6);com.add(ctail);ctail.add(mesh(merge([0,1,2,3].map(i=>box(.05,1.3,.13,L.c,0,0,0,i*PI/4)))));
+  cgun.position.set(0,-.72,2.8);com.add(cgun);cgun.add(mesh(merge([box(.24,.2,.3,L.k),...[-.05,.05].map(x=>cyl(.045,.045,1.2,6,L.k,x,-.02,.7,PI/2)),box(.2,.1,.12,L.r,0,-.02,1.2)])));
+  com.scale.setScalar(.9);
+}
+
 /* ---------- lekki śmigłowiec: jajowata kabina, płozy, usterzenie na szczycie statecznika ---------- */
 const light=new T.Group(),lrotor=new T.Group(),ltail=new T.Group(),lguns=[1,-1].map(s=>{const o=new T.Object3D();o.position.set(s*1.3,-.5,1.5);return o});tilt.add(light);
 {
@@ -341,10 +371,11 @@ const CRAFT={
   light:{name:'AH-6',need:0,spd:21,turn:5.5,burn:1,hurt:1.15,gun:1100,hy:6,rk:0,men:4,rate:.06,dmg:.7,weak:1,kit:'Lekkie karabiny, 6 rakiet'},
   cobra:{name:'Cobra',need:60000,spd:18,turn:4,burn:1.15,hurt:.92,gun:900,hy:0,rk:0,men:6,rate:.07,dmg:1,kit:'Karabiny, bez rakiet'},
   // big: ciężkie działko, wolniejsze, z odłamkami
-  ah64:{name:'Apache',need:200000,spd:17,turn:3.6,burn:1.25,hurt:.75,gun:400,hy:20,rk:10,men:6,rate:.17,dmg:5,big:1,kit:'Ciężkie działko, 20 rakiet lekkich i 10 ciężkich'}};
+  ah64:{name:'Apache',need:200000,spd:17,turn:3.6,burn:1.25,hurt:.75,gun:400,hy:20,rk:10,men:6,rate:.17,dmg:5,big:1,kit:'Ciężkie działko, 20 rakiet lekkich i 10 ciężkich'},
+  rah:{name:'Comanche',need:500000,spd:24,turn:5.2,burn:1.1,hurt:.55,gun:500,hy:28,rk:14,men:6,rate:.13,dmg:5.5,big:1,kit:'Ciężkie działko, 28 rakiet lekkich i 14 ciężkich'}};
 let cr=CRAFT.light;
 // stats.craft = śmigłowiec, który gracz już odebrał na okręcie
-function craft(){cr=CRAFT[stats.craft]||CRAFT.light;$('bHell').hidden=$('dHell').parentNode.hidden=!cr.rk;$('bRock').hidden=$('dRock').parentNode.hidden=!cr.hy;$('dGun').parentNode.firstChild.textContent=(cr.big?'Działko':'Karabiny')+' ';light.visible=cr===CRAFT.light;model.visible=cr===CRAFT.cobra;apa.visible=cr===CRAFT.ah64}
+function craft(){cr=CRAFT[stats.craft]||CRAFT.light;$('bHell').hidden=$('dHell').parentNode.hidden=!cr.rk;$('bRock').hidden=$('dRock').parentNode.hidden=!cr.hy;$('dGun').parentNode.firstChild.textContent=(cr.big?'Działko':'Karabiny')+' ';light.visible=cr===CRAFT.light;model.visible=cr===CRAFT.cobra;apa.visible=cr===CRAFT.ah64;com.visible=cr===CRAFT.rah}
 
 /* ---------- enemy vehicles (front towards +z) ---------- */
 const E={r:'#38562f',d:'#24391f',c:'#7f9160',k:'#2c2322',g:'#23474f',m:'#6b4a3c',y:'#efb13d'};
@@ -405,7 +436,7 @@ const STEP=160,SECT=4,at=(k,x,z)=>[k&1?-x:x,z-STEP*k];
 const unit=(k,t,x,z,tag,men)=>x===undefined?[t,0,0,tag,men,k]:[t,...at(k,x,z),tag,men,k],road=(k,o)=>Object.entries(o).flatMap(([t,n])=>Array(n).fill(0).map(()=>unit(k,t)));
 const item=(k,t,x,z)=>[t,...at(k,x,z)];
 const MISSIONS=[
-  {name:'Długi rajd',text:'Przebij się przez cztery linie obrony do bunkra na końcu pustyni i wróć. Bunkier i ciężki czołg przebije dopiero Cobra lub Apache.',
+  {name:'Długi rajd',text:'Przebij się przez cztery linie obrony do bunkra na końcu pustyni i wróć. Bunkier i ciężki czołg przebije dopiero Cobra lub mocniejszy śmigłowiec.',
    goals:[{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Spal zbiorniki paliwa',tag:'depot'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz generatory',tag:'gen'},{t:'Zniszcz ciężki czołg',tag:'boss'},{t:'Zniszcz bunkier',tag:'bunk'},{t:'Dowieź ludzi na okręt',save:4}],
    set:[
     // 1: wybrzeże
@@ -594,7 +625,7 @@ function askCraft(){
   was=stats.craft;stats.seen=l;save('apache-stats',stats);if(fresh.length)snd.good();mode='pick';show();$('menu').hidden=true;$('craft').hidden=false;
   const g=(n,v,m)=>`<span class="g"><span>${n}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></span>`;
   const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');$('take').textContent=camp&&!open().length?'Dalej':'Startuj';
-  $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><canvas></canvas><b>${c.name}${no?'<svg viewBox="0 0 24 24" role="img" aria-label="Zablokowany"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>':fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">'+nf(stats.pts)+' / '+nf(c.need)+' pkt</span>':''}${g('Szybkość',c.spd,22)}${g('Pancerz',.75/c.hurt,1)}${g('Miejsca',c.men,6)}<span class="kit">${c.kit}</span></button>`}).join('');
+  $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><canvas></canvas><b>${c.name}${no?'<svg viewBox="0 0 24 24" role="img" aria-label="Zablokowany"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>':fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">'+nf(stats.pts)+' / '+nf(c.need)+' pkt</span>':''}${g('Szybkość',c.spd,24)}${g('Pancerz',.55/c.hurt,1)}${g('Miejsca',c.men,6)}<span class="kit">${c.kit}</span></button>`}).join('');
   pickCraft(fresh.length?fresh[fresh.length-1]:was);return true;
 }
 // miniatury: każdy śmigłowiec obraca się na swojej karcie z kręcącym się wirnikiem
@@ -602,7 +633,7 @@ let mini=null;
 function minis(){
   if(!mini){const sc=new T.Scene();sc.background=new T.Color('#2b1c1a');sc.add(new T.HemisphereLight('#ffe9cf','#b08a80',3.6));const d=new T.DirectionalLight('#fff0d8',4.6);d.position.set(-3,6,4);sc.add(d);
     const m=mat.clone(),dm=disc.material.clone();dm.opacity=.16;const copy=(g,ro,ta)=>{const c=g.clone(true),o={g:new T.Group(),ro:c.children[g.children.indexOf(ro)],ta:c.children[g.children.indexOf(ta)]};c.visible=true;c.traverse(x=>{if(x.isMesh){x.material=x.material===disc.material?dm:m;x.castShadow=x.receiveShadow=false}});c.position.z=1.3;o.g.add(c);sc.add(o.g);return o};
-    mini={sc,cam:new T.OrthographicCamera(-1,1,1,-1,.1,60),all:{light:copy(light,lrotor,ltail),cobra:copy(model,rotor,tailR),ah64:copy(apa,arotor,atail)}}}
+    mini={sc,cam:new T.OrthographicCamera(-1,1,1,-1,.1,60),all:{light:copy(light,lrotor,ltail),cobra:copy(model,rotor,tailR),ah64:copy(apa,arotor,atail),rah:copy(com,crotor,ctail)}}}
   const t=performance.now()/1000;renderer.setScissorTest(true);
   for(const b of $('cards').children){const cv=b.querySelector('canvas'),w=cv.clientWidth,h=cv.clientHeight,k=b.dataset.c,o=mini.all[k];if(!w)continue;
     const W2=Math.round(w*ratio),H2=Math.round(h*ratio);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
@@ -702,8 +733,8 @@ function page(){
   let h='';
   if(OPT[tab])h=OPT[tab].filter(o=>o[0]!=='vib'||navigator.vibrate).map(([k,n,c])=>`<div class="o"><span>${n}</span>`+(c?`<div class="seg" role="group" aria-label="${n}">${Object.entries(c).sort((a,b)=>c===YN?b[0]-a[0]:0).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(opts[k])===v}">${t}</button>`).join('')}</div>`
     :`<div class="vol"><button data-k="${k}" data-d="-1" aria-label="${n}: ciszej">−</button><i><b style="width:${opts[k]*10}%"></b></i><button data-k="${k}" data-d="1" aria-label="${n}: głośniej">+</button><output>${opts[k]*10}%</output></div>`)+'</div>').join('');
-  else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel.'],['Ciężkie','Ma je tylko Apache. Cobra nie ma żadnych rakiet. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
-      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, tylko Apache'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra i ciężkiego czołgu AH-6 nie zniszczy. Zbierz punkty i wróć Cobrą albo Apache.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty do 5 razy.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
+  else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel.'],['Ciężkie','Mają je Apache i Comanche. Cobra nie ma żadnych rakiet. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
+      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra i ciężkiego czołgu AH-6 nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty do 5 razy.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
     h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna wersja ${esc(u.name)}. ${esc(u.notes||'')} Rekord i ustawienia zostaną.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zaktualizuj teraz':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
   $('page').innerHTML=h;
@@ -766,7 +797,7 @@ function findAim(){
 }
 function shoot(){
   if(camp){if(me.gun<1){me.gt=.4;snd.tone(200,.05,.05);return}me.gun--}
-  if(cr===CRAFT.light){me.side*=-1;lguns[me.side>0?0:1].getWorldPosition(muz)}else(cr===CRAFT.ah64?agun:gun).getWorldPosition(muz);const d=v1.copy(aim).sub(muz);const l=d.length();d.x+=rnd(-.018,.018)*l;d.z+=rnd(-.018,.018)*l;d.normalize();
+  if(cr===CRAFT.light){me.side*=-1;lguns[me.side>0?0:1].getWorldPosition(muz)}else(cr===CRAFT.ah64?agun:cr===CRAFT.rah?cgun:gun).getWorldPosition(muz);const d=v1.copy(aim).sub(muz);const l=d.length();d.x+=rnd(-.018,.018)*l;d.z+=rnd(-.018,.018)*l;d.normalize();
   muz.addScaledVector(d,1.3);shots.push({k:'b',x:muz.x,y:muz.y,z:muz.z,vx:d.x*75,vy:d.y*75,vz:d.z*75,t:1.2,big:cr.big});
   puff(muz.x,muz.y,muz.z,d.x*4,d.y*4,d.z*4,cr.big?.6:.3,cr.big?.1:.07,[FIRE[0],FIRE[1]]);snd.gun(cr.big);
 }
@@ -859,7 +890,7 @@ function update(dt){
   const s=Math.sin(me.yaw),c=Math.cos(me.yaw),acx=(me.vx-ox)/dt*.5+me.vx,acz=(me.vz-oz)/dt*.5+me.vz;
   me.pitch=damp(me.pitch,clamp((acx*s+acz*c)*.018,-.38,.38),5,dt);me.roll=damp(me.roll,clamp(-(acx*c-acz*s)*.02,-.42,.42),5,dt);
   heli.position.set(me.x,me.y+Math.sin(time*2)*.12*clamp((me.y-(overShip(me.x,me.z,1)?5.3:1.3))/2,0,1),me.z);heli.rotation.y=me.yaw;tilt.rotation.set(me.pitch,0,me.roll);
-  rotor.rotation.y+=dt*(me.dead?14:31*me.spin);tailR.rotation.x+=dt*40*me.spin;lrotor.rotation.y=rotor.rotation.y*1.15;ltail.rotation.x=atail.rotation.x=tailR.rotation.x;arotor.rotation.y=rotor.rotation.y;agun.rotation.copy(gun.rotation);disc.material.opacity=.13*me.spin;radarS.rotation.y+=dt*1.4;waves.value=time;
+  rotor.rotation.y+=dt*(me.dead?14:31*me.spin);tailR.rotation.x+=dt*40*me.spin;lrotor.rotation.y=rotor.rotation.y*1.15;ltail.rotation.x=atail.rotation.x=tailR.rotation.x;arotor.rotation.y=rotor.rotation.y;agun.rotation.copy(gun.rotation);cgun.rotation.copy(gun.rotation);crotor.rotation.y=rotor.rotation.y;ctail.rotation.x=tailR.rotation.x;disc.material.opacity=.13*me.spin;radarS.rotation.y+=dt*1.4;waves.value=time;
   if(me.hp<35&&!me.dead&&play&&rnd()<dt*14)puff(me.x-s,me.y+1,me.z-c,rnd(-.5,.5),2,rnd(-.5,.5),rnd(.25,.5),1,SMOKE,-.5,1.2);
   if(me.y<7.8&&!overShip(me.x,me.z,1)&&heli.visible&&rnd()<dt*26){const a=rnd(6.28);puff(me.x+Math.cos(a)*3,.3,me.z+Math.sin(a)*3,Math.cos(a)*6,rnd(.4,1.2),Math.sin(a)*6,rnd(.2,.4),rnd(.5,.9),wet(me.x,me.z)?WHITE:DUST,0,1.2)}
 
