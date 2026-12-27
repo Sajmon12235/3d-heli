@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: ./gradlew --no-daemon assembleDebug
+      - run: for i in 1 2 3 4; do ./gradlew --no-daemon assembleDebug && exit 0; sleep 60; done; exit 1
       - run: |
           sudo chmod 666 /dev/kvm
           export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
