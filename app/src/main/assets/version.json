@@ -1,10 +1,10 @@
 {
-  "code": 10,
-  "name": "2.6",
+  "code": 11,
+  "name": "3.0",
   "shell": 1,
-  "notes": "Wybór śmigłowca po każdym lądowaniu, z liczbą punktów brakujących do następnego.",
+  "notes": "Długa misja w głąb pustyni, Apache jako trzeci śmigłowiec i animowane miniatury.",
   "files": {
-    "index.html": "d940e794019bf367fec5f10a50f19645ba4ecc82a65ee4ac2792973fd76e0cc9",
+    "index.html": "67e9c8a1e9b219eafc966fc0c6b9e2ad665be9b933053bfa0635e765525471a0",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

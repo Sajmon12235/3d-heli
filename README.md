@@ -2,8 +2,8 @@
 
 Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustynnym wybrzeżu. Działa bez internetu, zawsze w poziomie.
 
-- **Kampania:** cztery misje z celami, mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. Wciągarka zbiera zapasy i ratuje ludzi.
-- **Dwa śmigłowce:** szybki AH-6 na początek i ciężej uzbrojona Cobra, dostępna od 30 000 punktów. Maszynę wybierasz po lądowaniu na okręcie.
+- **Kampania:** jedna długa misja przez cztery linie obrony w głąb pustyni i z powrotem, z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. Wciągarka zbiera zapasy i ratuje ludzi.
+- **Trzy śmigłowce:** AH-6 na początek, Cobra od 30 000 punktów i Apache od 100 000. Maszynę wybierasz po lądowaniu na okręcie.
 - **Fale:** tryb przetrwania na rekord.
 - Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
 
