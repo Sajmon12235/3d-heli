@@ -29,10 +29,10 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
-#stats{position:absolute;left:14px;top:12px;width:min(46cqw,250px);background:rgb(43 28 26/.78);padding:9px 12px 11px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
-#stats b{display:block;font:400 30px/1 "Saira Stencil One",Impact,sans-serif}
-#stats p{margin:2px 0 7px;font-size:14px}
-.g{display:grid;grid-template-columns:4em 1fr;align-items:center;gap:8px;font-size:14px;line-height:1.35}#fubar i{background:var(--teal)}#fubar.low i{background:var(--red)}#crew{margin:5px 0 0!important}#crew:empty{display:none}
+#stats{position:absolute;left:14px;top:12px;width:min(40cqw,172px);background:rgb(43 28 26/.7);padding:5px 9px 7px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
+#stats b{display:block;font:400 20px/1 "Saira Stencil One",Impact,sans-serif}
+#stats p{margin:1px 0 3px;font-size:13px;line-height:1.2}
+.g{display:grid;grid-template-columns:3.7em 1fr;align-items:center;gap:6px;font-size:13px;line-height:1.15}.g .bar{height:6px}#fubar i{background:var(--teal)}#fubar.low i{background:var(--red)}#crew{margin:3px 0 0!important}#crew:empty{display:none}
 .bar{height:9px;background:rgb(255 243 220/.2)}.bar i{display:block;height:100%;width:100%;background:var(--ink)}.bar.low i{background:var(--red)}
 #radar{position:absolute;right:14px;top:12px;width:104px;height:104px}
 #tools{position:absolute;right:14px;top:124px;display:flex;gap:8px}
@@ -125,7 +125,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #intel ol{list-style:none;margin:0;padding:0;font-size:15px}#intel li{display:flex;gap:8px;padding:4px 0;border-top:1px solid rgb(255 243 220/.14);touch-action:pan-y}#intel li b{color:var(--teal);flex:0 0 1.2em}#intel li span{flex:1}#intel li.ok{opacity:.55}
 #pick{display:flex;gap:4px;margin:0 0 8px}#pick button{flex:1;min-height:44px;background:rgb(255 243 220/.12);font-weight:700}#pick [aria-pressed=true]{background:var(--ink);color:var(--dark)}#pick :disabled{opacity:.35}
 #brief .row{display:flex;gap:8px;margin-top:8px}#fly{flex:2;background:var(--red);color:#fff;font:400 20px/1 "Saira Stencil One",Impact,sans-serif;min-height:48px}#mapX{background:rgb(255 243 220/.12)}
-#fps{position:absolute;left:14px;top:150px;font-size:14px;text-shadow:0 1px 0 var(--dark)}
+#fps{position:absolute;left:14px;top:112px;font-size:14px;text-shadow:0 1px 0 var(--dark)}
 .left #stick{left:auto;right:26px}.left #pads{right:auto;left:16px}.left #bGun{right:auto;left:0}.left #bRock{right:auto;left:104px}.left #bFlare{right:auto;left:12px}.left #bHell{right:auto;left:86px}
 @container (max-width:560px){#page .o{flex-wrap:wrap;padding:8px 0}#tabs{flex-wrap:wrap}}
 </style>
@@ -148,7 +148,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:7,name:'2.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:8,name:'2.4'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -805,7 +805,7 @@ const rx=$('radar').getContext('2d');let last={};
 const set=(id,v)=>{if(last[id]!==v){last[id]=v;$(id).textContent=v}};
 function hud(){
   const og=camp&&open()[0];set('score',String(score));set('wave',camp?og?`${og.t} ${og.n-left(og)}/${og.n}`:'Wróć na okręt':foes.length?`Fala ${wave}, cele ${total-foes.length}/${total}`:`Fala ${wave} ukończona`);
-  $('gFuel').hidden=!camp;$('fu').style.width=me.fuel+'%';$('fubar').classList.toggle('low',me.fuel<20);set('crew',camp?`Życia: ${lives}, na pokładzie: ${me.men}/${cr.men}`:'');
+  $('gFuel').hidden=!camp;$('fu').style.width=me.fuel+'%';$('fubar').classList.toggle('low',me.fuel<20);set('crew',camp?`Życia: ${lives}, ludzie: ${me.men}/${cr.men}`:'');
   set('dGun',camp?String(Math.floor(me.gun)):'∞');set('dHell',String(Math.floor(me.rk)));const gl=camp?String(Math.floor(me.gun)):'Działko';if(last.gl!==gl){last.gl=gl;$('bGun').lastElementChild.textContent=gl}
   $('hp').style.width=me.hp+'%';$('hpbar').classList.toggle('low',me.hp<35);$('hurt').style.opacity=hurt*.7;
   const r=Math.floor(me.hy),hf=Math.floor(me.rk),fl=me.fl>0?Math.ceil(me.fl)+' s':'';set('dRock',String(r));set('dFlare',fl||'gotowe');
