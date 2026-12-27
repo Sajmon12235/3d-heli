@@ -1,6 +1,12 @@
 # 3D Heli
 
-Gra „Pustynny Apache” na Androida: śmigłowiec w rzucie izometrycznym 3D, start z pokładu śmigłowcowca na morzu, fale pojazdów na lądzie, działko, rakiety i flary. Działa bez internetu, zawsze w poziomie. Ma lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
+Gra „Pustynny Apache” na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustynnym wybrzeżu. Działa bez internetu, zawsze w poziomie.
+
+- **Kampania:** cztery misje z celami, mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. Wciągarka zbiera zapasy i ratuje ludzi.
+- **Fale:** tryb przetrwania na rekord.
+- Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
+
+Wersja 1.2 sprzed kampanii jest w gałęzi `oryginalna`. Kampania czerpie z zasad klasycznych strzelanek śmigłowcowych z lat 90., a kod, modele i misje są własne.
 
 ## Instalacja
 
@@ -16,8 +22,10 @@ Plik APK instaluj ponownie tylko wtedy, gdy gra o to poprosi. Każdy APK ma nowy
 |---|---|---|
 | Lot | lewy kciuk | WASD lub strzałki |
 | Działko | czerwony przycisk | lewy przycisk myszy |
-| Rakieta | przycisk rakiety | spacja lub prawy przycisk |
+| Hydra (szybkie rakiety) | przycisk rakiety | spacja |
+| Hellfire (naprowadzane) | przycisk celu | Q lub prawy przycisk |
 | Flary | przycisk Flary | F lub E |
+| Mapa | przycisk mapy | M |
 | Pauza | przycisk pauzy lub Wstecz | P |
 
 ## Kod

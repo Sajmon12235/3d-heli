@@ -1,10 +1,10 @@
 {
-  "code": 3,
-  "name": "1.2",
+  "code": 4,
+  "name": "2.0",
   "shell": 1,
-  "notes": "Lobby, opcje grafiki i dźwięku oraz aktualizacje w grze.",
+  "notes": "Kampania z czterema misjami, paliwo, wciągarka, ratowanie ludzi i mapa taktyczna.",
   "files": {
-    "index.html": "07323a9496a66af9b52d59b136cb7f641bc6b166704daa35bf23749e86cfbb2b",
+    "index.html": "4dbed6b49eea61cc672dd7b464200261c355356fd78318448940a4964da58d4d",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
