@@ -1,10 +1,10 @@
 {
-  "code": 6,
-  "name": "2.2",
+  "code": 7,
+  "name": "2.3",
   "shell": 1,
-  "notes": "Nowa nazwa Heli Attack i śmigłowce odblokowywane za punkty.",
+  "notes": "Nowe śmigłowce odbierasz na okręcie: AH-6 i Cobra.",
   "files": {
-    "index.html": "7f6f1aabac62f755a87cf4375d918e6eff92c7e77b2ae05a54afdd5639fcb342",
+    "index.html": "561bf1d9d15cb4e20a7e7c4a81abdf225965a74d9c22e06e81f17ff76bd1c41b",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
