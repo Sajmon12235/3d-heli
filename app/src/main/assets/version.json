@@ -1,10 +1,10 @@
 {
-  "code": 17,
-  "name": "3.6",
+  "code": 18,
+  "name": "3.7",
   "shell": 1,
   "notes": "Czwarty śmigłowiec Comanche za 500 000 punktów i grubsza Cobra.",
   "files": {
-    "index.html": "181f42658b61f2e15b05b5c595619313d802277b173a5ea1b0850239157bbb97",
+    "index.html": "c7aec669a55a1feab53b161338ea3abfdc1933ddcd3783e8540fc01370ba14b2",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
