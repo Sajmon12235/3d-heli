@@ -1,10 +1,10 @@
 {
-  "code": 22,
-  "name": "4.1",
+  "code": 23,
+  "name": "4.2",
   "shell": 1,
-  "notes": "Lekkie śmigłowce są najszybsze, ciężkie najwolniejsze, słabsze karabiny.",
+  "notes": "Znacznie słabsze karabiny, lekkie śmigłowce szybsze od ciężkich.",
   "files": {
-    "index.html": "9b8e480d30fe07e2ef05e5050a0bdcfce7c6618c9640530e34368d344323d6d1",
+    "index.html": "c6df63883428e60196cfc9506ed2774e9115d914e4a007af06de5154eb3fe2ee",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
