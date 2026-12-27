@@ -1,10 +1,10 @@
 {
-  "code": 18,
-  "name": "3.7",
+  "code": 19,
+  "name": "3.8",
   "shell": 1,
-  "notes": "Czwarty śmigłowiec Comanche za 500 000 punktów i grubsza Cobra.",
+  "notes": "Większa Cobra z 20 rakietami, AH-6 bez rakiet.",
   "files": {
-    "index.html": "c7aec669a55a1feab53b161338ea3abfdc1933ddcd3783e8540fc01370ba14b2",
+    "index.html": "26918d8d6afce1eb3981cdb08585d61544e452fba050e2d063cbadb84222f323",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

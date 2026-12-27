@@ -160,7 +160,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:18,name:'3.7'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:19,name:'3.8'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -261,7 +261,8 @@ model.add(mesh(merge([
   box(3.5,.1,.7,A.c,0,.02,-.1),box(3.5,.03,.1,A.y,0,.075,.18),
   ...mirror(s=>[
     loft([[.1,.12,.1,.7,1.05],[-.5,.16,.14,.62,1.12],[-1.3,.12,.1,.66,1.05]],A.c,s*.46,0,0),cyl(.13,.13,.06,8,A.k,s*.47,.88,.12,PI/2),
-    box(.3,.3,1.15,A.b,s*1.25,-.26,-.05),box(.08,.14,.4,A.c,s*1.25,-.06,-.05),cyl(.06,.06,.75,6,A.k,s*1.2,-.28,.85,PI/2),cyl(.06,.06,.75,6,A.k,s*1.31,-.28,.85,PI/2),
+    box(.26,.28,1.05,A.b,s*.92,-.26,-.05),cyl(.06,.06,.7,6,A.k,s*.92,-.28,.8,PI/2),
+    cyl(.24,.24,1.4,10,A.c,s*1.45,-.24,0,PI/2),cyl(.19,.19,.04,10,A.k,s*1.45,-.24,.71,PI/2),...[[-.08,-.08],[.08,-.08],[-.08,.08],[.08,.08]].map(([x,y])=>cyl(.01,.055,.16,6,A.y,s*1.45+x,-.24+y,.77,PI/2)),
     box(.1,.1,3.7,A.k,s*.98,-1.17,.1),box(.1,.1,.5,A.k,s*.98,-1.07,2.1,-.45),...[1,-.8].map(z=>box(.09,.78,.13,A.k,s*.67,-.87,z,0,0,s*.72)),
     box(.05,.09,.05,s>0?'#5cff9a':'#ff5040',s*1.77,.08,-.1)])
 ])));
@@ -275,7 +276,7 @@ tailR.add(mesh(merge([box(.04,1.75,.2,A.k)])));
 // Sylwetka Cobry: FAT pogrubia kadłub i ogon (skrzydełka tylko odsuwa), TALL podwyższa, LONG skraca. Wirniki zostają okrągłe.
 const FAT=1.8,TALL=1.2,LONG=.84,wide=x=>Math.sign(x)*(Math.abs(x)<.5?Math.abs(x)*FAT:Math.abs(x)+.5*(FAT-1));
 {const g=model.children[0].geometry,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,wide(p.getX(i)),p.getY(i)*TALL,p.getZ(i)*LONG);g.computeVertexNormals();for(const o of[gun,rotor,tailR])o.position.set(wide(o.position.x),o.position.y*TALL,o.position.z*LONG)}
-model.position.y=.09;model.scale.setScalar(.83);
+model.position.y=.24;model.scale.setScalar(.93);
 
 /* ---------- Apache: szerszy kadłub, cztery łopaty, radar na maszcie, koła ---------- */
 const AP={a:'#6b5d45',b:'#54482f',c:'#83735a',k:'#231f1a',g:'#274a5c',gl:'#7fb6cf',y:'#e9b44a'},apa=new T.Group();tilt.add(apa);
@@ -355,9 +356,8 @@ const light=new T.Group(),lrotor=new T.Group(),ltail=new T.Group(),lguns=[1,-1].
     cyl(.07,.1,.55,8,L.k,0,1.82,-.15),cyl(.24,.28,.14,10,L.c,0,1.98,-.15),cyl(.2,.24,.4,9,L.k,.3,.32,-1.4,PI/2),cyl(.2,.24,.4,9,L.k,-.3,.32,-1.4,PI/2),
     loft([[-4.5,.06,.05,.55,.8],[-5.05,.06,.05,.3,1.75],[-5.75,.04,.04,1.35,2.3]],L.a),loft([[-4.75,.05,.05,.1,.6],[-5.2,.05,.05,-.6,.5],[-5.45,.03,.03,-.6,-.2]],L.b),
     box(2.3,.07,.55,L.a,0,2.3,-5.5),box(.06,.62,.7,L.b,1.15,2.32,-5.52),box(.06,.62,.7,L.b,-1.15,2.32,-5.52),cyl(.1,.1,.4,7,L.k,.2,.72,-5.15,0,0,PI/2),
-    ball(.24,L.k,0,-.82,1.75),box(3.7,.1,.36,L.b,0,-.42,.25),
+    ball(.24,L.k,0,-.82,1.75),box(3,.1,.36,L.b,0,-.42,.25),
     ...mirror(s=>[box(.34,.3,1,L.k,s*1.3,-.52,.3),cyl(.1,.1,.95,7,L.k,s*1.3,-.52,1.15,PI/2),cyl(.13,.13,.1,7,L.c,s*1.3,-.52,1.5,PI/2),
-      cyl(.25,.25,1.45,9,L.c,s*1.78,-.56,.25,PI/2),cyl(.2,.2,.04,9,L.k,s*1.78,-.56,.99,PI/2),
       ball(.17,'#d8c49a',s*.88,.42,.78),
       box(.1,.1,3.5,L.k,s*1.12,-1.2,.1),box(.1,.1,.5,L.k,s*1.12,-1.1,2.02,-.45),...[.95,-.65].map(z=>box(.09,.8,.12,L.k,s*.86,-.87,z,0,0,s*.72))])])));
   lrotor.position.set(0,2.06,-.15);light.add(lrotor);
@@ -368,8 +368,8 @@ const light=new T.Group(),lrotor=new T.Group(),ltail=new T.Group(),lguns=[1,-1].
 // need = suma punktów ze wszystkich gier, od której śmigłowiec wchodzi do służby
 // osiągi: gun/hy/rk = zapas amunicji, men = miejsca, hurt = mnożnik obrażeń
 const CRAFT={
-  light:{name:'AH-6',need:0,spd:21,turn:5.5,burn:1,hurt:1.15,gun:1100,hy:6,rk:0,men:4,rate:.06,dmg:.7,weak:1,kit:'Lekkie karabiny, 6 rakiet'},
-  cobra:{name:'Cobra',need:60000,spd:18,turn:4,burn:1.15,hurt:.92,gun:900,hy:0,rk:0,men:6,rate:.07,dmg:1,kit:'Karabiny, bez rakiet'},
+  light:{name:'AH-6',need:0,spd:21,turn:5.5,burn:1,hurt:1.15,gun:1100,hy:0,rk:0,men:4,rate:.06,dmg:.7,weak:1,kit:'Lekkie karabiny, bez rakiet'},
+  cobra:{name:'Cobra',need:60000,spd:18,turn:4,burn:1.15,hurt:.92,gun:900,hy:20,rk:0,men:6,rate:.07,dmg:1,kit:'Karabiny, 20 rakiet'},
   // big: ciężkie działko, wolniejsze, z odłamkami
   ah64:{name:'Apache',need:200000,spd:17,turn:3.6,burn:1.25,hurt:.75,gun:400,hy:20,rk:10,men:6,rate:.17,dmg:5,big:1,kit:'Ciężkie działko, 20 rakiet lekkich i 10 ciężkich'},
   rah:{name:'Comanche',need:500000,spd:24,turn:5.2,burn:1.1,hurt:.55,gun:500,hy:28,rk:14,men:6,rate:.13,dmg:5.5,big:1,kit:'Ciężkie działko, 28 rakiet lekkich i 14 ciężkich'}};
@@ -544,7 +544,7 @@ const radarS=new T.Group();
   radarS.position.set(5.4,D+10.3,1);radarS.add(mesh(merge([box(2.6,.7,.15,S.w),box(.2,.5,.2,S.k,0,-.4,0)])));ship.add(radarS);
   // two parked Cobras, blades turned along the fuselage
   const fold=merge([box(.44,.05,8.3,'#252a2c',0,2.52,-.38),box(.2,.1,1.5,A.c,0,2.52,-.38)]);
-  for(const[z,a]of[[-6,.5],[-19,.5]]){const h=new T.Group();h.add(mesh(model.children[0].geometry),mesh(fold));h.scale.setScalar(.83);h.position.set(-1.8,D+1.22,z+.6);h.rotation.y=a;ship.add(h)}
+  for(const[z,a]of[[-6,.5],[-19,.5]]){const h=new T.Group();h.add(mesh(model.children[0].geometry),mesh(fold));h.scale.setScalar(.93);h.position.set(-1.8,D+1.37,z+.6);h.rotation.y=a;ship.add(h)}
 }
 
 /* ---------- pools ---------- */
@@ -733,7 +733,7 @@ function page(){
   let h='';
   if(OPT[tab])h=OPT[tab].filter(o=>o[0]!=='vib'||navigator.vibrate).map(([k,n,c])=>`<div class="o"><span>${n}</span>`+(c?`<div class="seg" role="group" aria-label="${n}">${Object.entries(c).sort((a,b)=>c===YN?b[0]-a[0]:0).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(opts[k])===v}">${t}</button>`).join('')}</div>`
     :`<div class="vol"><button data-k="${k}" data-d="-1" aria-label="${n}: ciszej">−</button><i><b style="width:${opts[k]*10}%"></b></i><button data-k="${k}" data-d="1" aria-label="${n}: głośniej">+</button><output>${opts[k]*10}%</output></div>`)+'</div>').join('');
-  else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel.'],['Ciężkie','Mają je Apache i Comanche. Cobra nie ma żadnych rakiet. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
+  else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel. AH-6 ich nie ma.'],['Ciężkie','Mają je Apache i Comanche. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
       :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra i ciężkiego czołgu AH-6 nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty do 5 razy.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
     h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna wersja ${esc(u.name)}. ${esc(u.notes||'')} Rekord i ustawienia zostaną.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zaktualizuj teraz':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
