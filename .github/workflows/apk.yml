@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17, cache: gradle }
       - run: python3 tools/wersja.py --sprawdz
-      - run: ./gradlew --no-daemon assembleDebug
+      - run: for i in 1 2 3 4; do ./gradlew --no-daemon assembleDebug && exit 0; sleep 60; done; exit 1
       - run: cp app/build/outputs/apk/debug/app-debug.apk 3d-heli.apk
       - uses: actions/upload-artifact@v4
         with: { name: 3d-heli, path: 3d-heli.apk }
