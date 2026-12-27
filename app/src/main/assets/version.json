@@ -1,10 +1,10 @@
 {
-  "code": 8,
-  "name": "2.4",
+  "code": 9,
+  "name": "2.5",
   "shell": 1,
-  "notes": "AH-6 i Cobra, nowy śmigłowiec odbierasz na okręcie, mniejsze okno z punktami i paliwem.",
+  "notes": "Nowy model Cobry i wybór śmigłowca po lądowaniu na okręcie.",
   "files": {
-    "index.html": "1ffaacda8f4415957aaef52ad4cdcf09db9a941f9688f5dacc3da9483be01e8a",
+    "index.html": "deb8dabb645e3b07306f9d771236ee463274a0836384c18a3a336697772e910d",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
