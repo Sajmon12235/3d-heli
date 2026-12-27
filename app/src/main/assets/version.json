@@ -1,10 +1,10 @@
 {
-  "code": 9,
-  "name": "2.5",
+  "code": 10,
+  "name": "2.6",
   "shell": 1,
-  "notes": "Nowy model Cobry i wybór śmigłowca po lądowaniu na okręcie.",
+  "notes": "Wybór śmigłowca po każdym lądowaniu, z liczbą punktów brakujących do następnego.",
   "files": {
-    "index.html": "deb8dabb645e3b07306f9d771236ee463274a0836384c18a3a336697772e910d",
+    "index.html": "d940e794019bf367fec5f10a50f19645ba4ecc82a65ee4ac2792973fd76e0cc9",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

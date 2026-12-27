@@ -122,6 +122,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 .cards button{background:rgb(43 28 26/.9);padding:9px 14px 11px;text-align:left;border:3px solid transparent}.cards [aria-pressed=true]{border-color:var(--ink)}
 .cards b{display:flex;justify-content:space-between;align-items:center;font:400 22px/1.1 "Saira Stencil One",Impact,sans-serif;margin-bottom:4px}.cards em{font:700 13px/1.4 "Saira Semi Condensed",sans-serif;background:var(--teal);color:var(--dark);padding:0 7px}
 .cards .g{grid-template-columns:5.2em 1fr;font-size:14px;line-height:1.35}
+#cards :disabled{cursor:default;color:rgb(255 243 220/.72)}#cards :disabled .bar i{background:rgb(255 243 220/.45)}#cards :disabled em{background:rgb(255 243 220/.16);color:var(--ink)}.no{display:block;font-weight:700;font-size:14px;line-height:1.3;color:#ff9a86}
 #take{background:var(--red);color:#fff;font:400 22px/1 "Saira Stencil One",Impact,sans-serif;padding:10px 24px}
 @container (max-width:640px){#craft{grid-template:1fr auto auto/minmax(0,1fr)}#take{min-height:52px}}
 #map{position:fixed;inset:0;background:rgb(43 28 26/.6);display:grid;place-items:center;padding:10px}
@@ -157,7 +158,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:9,name:'2.5'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:10,name:'2.6'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -533,19 +534,19 @@ function refill(p,dt){
     if(!open().length&&!me.dead){score+=1000+lives*500;if(prog.done<=mi){prog.done=mi+1;save('apache-camp',prog)}bank();save('apache-stats',stats);snd.good();menu('win')}}
   return me.hp+me.fuel+me.gun+me.hy+me.rk>a+.001;
 }
-/* wybór śmigłowca: raz po każdym lądowaniu na okręcie, gdy jest z czego wybierać */
+/* wybór śmigłowca: po każdym lądowaniu na okręcie; za drogie maszyny są zablokowane */
 let was='';
 const unlocked=()=>Object.keys(CRAFT).filter(k=>stats.pts>=CRAFT[k].need);
 function askCraft(){
   if(!me.flown||mode!=='play')return false;me.flown=0;const l=unlocked(),fresh=l.filter(k=>!stats.seen.includes(k));
-  if(l.length<2||camp&&!open().length&&!fresh.length)return false;
   was=stats.craft;stats.seen=l;save('apache-stats',stats);if(fresh.length)snd.good();mode='pick';show();$('menu').hidden=true;$('craft').hidden=false;
   const g=(n,v,m)=>`<span class="g"><span>${n}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></span>`;
-  $('cards').innerHTML=l.map(k=>{const c=CRAFT[k];return`<button data-c="${k}"><b>${c.name}${fresh.includes(k)?'<em>Nowy</em>':''}</b>${g('Szybkość',c.spd,22)}${g('Pancerz',1/c.hurt,1)}${g('Rakiety',c.hy+c.rk*3,62)}${g('Miejsca',c.men,6)}</button>`}).join('');
+  const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');$('take').textContent=camp&&!open().length?'Dalej':'Startuj';
+  $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><b>${c.name}${no?`<em>${nf(stats.pts)} / ${nf(c.need)} pkt</em>`:fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">Zablokowany, brakuje '+nf(c.need-stats.pts)+' pkt</span>':''}${g('Szybkość',c.spd,22)}${g('Pancerz',1/c.hurt,1)}${g('Rakiety',c.hy+c.rk*3,62)}${g('Miejsca',c.men,6)}</button>`}).join('');
   pickCraft(fresh.length?fresh[fresh.length-1]:was);return true;
 }
 function pickCraft(k){stats.craft=k;craft();for(const b of $('cards').children)b.setAttribute('aria-pressed',b.dataset.c===k)}
-$('cards').onclick=e=>{const b=e.target.closest('button');if(b){pickCraft(b.dataset.c);snd.ping()}};
+$('cards').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pickCraft(b.dataset.c);snd.ping()}};
 function takeCraft(){
   $('craft').hidden=true;mode='play';save('apache-stats',stats);if(stats.craft!==was){Object.assign(me,{hp:100,gun:cr.gun,hy:cr.hy,rk:cr.rk,fuel:100,spin:.3});banner(cr.name,'Gotowy do startu')}
   show();
@@ -634,7 +635,7 @@ function page(){
   if(OPT[tab])h=OPT[tab].filter(o=>o[0]!=='vib'||navigator.vibrate).map(([k,n,c])=>`<div class="o"><span>${n}</span>`+(c?`<div class="seg" role="group" aria-label="${n}">${Object.entries(c).sort((a,b)=>c===YN?b[0]-a[0]:0).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(opts[k])===v}">${t}</button>`).join('')}</div>`
     :`<div class="vol"><button data-k="${k}" data-d="-1" aria-label="${n}: ciszej">−</button><i><b style="width:${opts[k]*10}%"></b></i><button data-k="${k}" data-d="1" aria-label="${n}: głośniej">+</button><output>${opts[k]*10}%</output></div>`)+'</div>').join('');
   else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Działko','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Hydra','Szybkie rakiety, lecą prosto w cel.'],['Hellfire','Ciężkie rakiety, same gonią cel. Zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
-      :[['Lot','WASD lub strzałki'],['Działko','Mysz celuje, lewy przycisk strzela'],['Hydra','Spacja'],['Hellfire','Q lub prawy przycisk'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję. Na H jest tylko paliwo.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Gdy zbierzesz ich dość, po lądowaniu na okręcie wybierzesz nową maszynę.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty do 5 razy.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
+      :[['Lot','WASD lub strzałki'],['Działko','Mysz celuje, lewy przycisk strzela'],['Hydra','Spacja'],['Hellfire','Q lub prawy przycisk'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję. Na H jest tylko paliwo.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty do 5 razy.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
     h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna wersja ${esc(u.name)}. ${esc(u.notes||'')} Rekord i ustawienia zostaną.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zaktualizuj teraz':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
   $('page').innerHTML=h;
