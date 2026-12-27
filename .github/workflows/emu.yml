@@ -1,0 +1,27 @@
+name: Emulator
+on: { push: { branches: [test-emulator] } }
+permissions: { contents: write }
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - run: ./gradlew --no-daemon assembleDebug
+      - run: |
+          sudo chmod 666 /dev/kvm
+          export PATH=$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH
+          yes | sdkmanager "system-images;android-34;google_apis;x86_64" emulator >/dev/null
+          echo no | avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6
+          (emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot >/dev/null 2>&1 &)
+          timeout 400 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          sleep 20; mkdir out
+          adb install app/build/outputs/apk/debug/app-debug.apk
+          adb logcat -c; adb shell am start -W -n pl.sajmon.heli3d/.MainActivity
+          sleep 40; adb exec-out screencap -p > out/1.png
+          python3 test.py > out/log.txt 2>&1 || true
+          adb logcat -d | grep -iE 'chromium|AndroidRuntime|heli3d' | tail -80 > out/logcat.txt
+          git config user.name ci; git config user.email ci@example.invalid
+          git add out; git commit -qm "wynik testu [skip ci]"; git push origin HEAD:test-emulator
