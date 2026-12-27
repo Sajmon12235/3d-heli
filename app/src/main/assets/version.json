@@ -1,10 +1,10 @@
 {
-  "code": 14,
-  "name": "3.3",
+  "code": 15,
+  "name": "3.4",
   "shell": 1,
-  "notes": "Mniejsza i grubsza Cobra.",
+  "notes": "Cobra bez rakiet i ze słabszymi karabinami, wyższe progi punktowe śmigłowców.",
   "files": {
-    "index.html": "ad90f6781b008bbfe576fc00747baebe35141447a5403dd3d44c65216a6ab8ef",
+    "index.html": "0ceb29bbe0ee3c1630dbe72287cc4e5dc7909395d3e6d3e502ef44d320caf4cd",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
