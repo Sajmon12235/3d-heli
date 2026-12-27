@@ -1,10 +1,10 @@
 {
-  "code": 12,
-  "name": "3.1",
+  "code": 13,
+  "name": "3.2",
   "shell": 1,
-  "notes": "Zielone jednostki wroga i osobne uzbrojenie każdego śmigłowca.",
+  "notes": "Obozy jeńców z premią punktową, słabszy AH-6, bez lądowisk w głębi lądu.",
   "files": {
-    "index.html": "dbb159c7771c4b9aa3e45b2d8a96020070783e46949b29d12695ce53a826d950",
+    "index.html": "80811e58efe6ce577a6204031e19b4488595c17b2c617b22bb22b8cbd688c290",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
