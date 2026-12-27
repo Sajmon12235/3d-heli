@@ -1,10 +1,10 @@
 {
-  "code": 4,
-  "name": "2.0",
+  "code": 5,
+  "name": "2.1",
   "shell": 1,
-  "notes": "Kampania z czterema misjami, paliwo, wciągarka, ratowanie ludzi i mapa taktyczna.",
+  "notes": "Nowy lekki śmigłowiec na początek gry, okręt dalej od brzegu.",
   "files": {
-    "index.html": "4dbed6b49eea61cc672dd7b464200261c355356fd78318448940a4964da58d4d",
+    "index.html": "2cc747c41e0daf6044abb85370b17cba4c9fa90d6da24a308019bb4d47326fa5",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
