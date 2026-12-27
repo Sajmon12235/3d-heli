@@ -1,0 +1,5 @@
+*.html -text
+*.js -text
+*.json -text
+*.jar binary
+*.woff2 binary

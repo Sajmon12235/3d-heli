@@ -1,0 +1,10 @@
+{
+  "code": 3,
+  "name": "1.2",
+  "shell": 1,
+  "notes": "Lobby, opcje grafiki i dźwięku oraz aktualizacje w grze.",
+  "files": {
+    "index.html": "07323a9496a66af9b52d59b136cb7f641bc6b166704daa35bf23749e86cfbb2b",
+    "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+  }
+}
