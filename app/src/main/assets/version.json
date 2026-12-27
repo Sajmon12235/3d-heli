@@ -1,10 +1,10 @@
 {
-  "code": 19,
-  "name": "3.8",
+  "code": 20,
+  "name": "3.9",
   "shell": 1,
-  "notes": "Większa Cobra z 20 rakietami, AH-6 bez rakiet.",
+  "notes": "Wolniejsze śmigłowce: im lepsza maszyna, tym szybsza.",
   "files": {
-    "index.html": "26918d8d6afce1eb3981cdb08585d61544e452fba050e2d063cbadb84222f323",
+    "index.html": "854661f487cb8af2783960a072949c5fae1158fd5cadec756768a8d07ec11068",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
