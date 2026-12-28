@@ -1,10 +1,10 @@
 {
-  "code": 38,
-  "name": "5.7",
+  "code": 39,
+  "name": "5.8",
   "shell": 1,
-  "notes": "Dźwięk działa od razu po uruchomieniu, szybsze pociski czołgów.",
+  "notes": "Atak rakietowy z okrętu na wskazany cel, karabiny mocniejsze na budynki.",
   "files": {
-    "index.html": "eeca7ddefdf948986f5d36323cdbbfcc7dcc48dd8e4d19e3bc5c10473fe31310",
+    "index.html": "ae2e4b8f3d01c7ec712286535dc2a4e8640b3e302beb276b05cf6f67a8951a88",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

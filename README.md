@@ -6,6 +6,7 @@ Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wyk
 - **Pięć śmigłowców:** AH-6 na początek (lekkie karabiny, bez rakiet, nie przebija bunkra ani ciężkiego czołgu), Black Hawk od 20 000 punktów (karabiny po obu stronach, 10 rakiet, 8 miejsc), Cobra od 60 000 punktów (mocniejsze karabiny, 20 rakiet), Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich) i Comanche od 500 000 (najlepiej opancerzony i najwolniejszy, ciężkie działko, 28 rakiet lekkich, 14 ciężkich). Maszynę wybierasz po lądowaniu na okręcie.
 - **Obrona okrętu:** misja zaczyna się od ostrzału z plaży. Działka okrętu zestrzeliwują część rakiet, a gracz musi zniszczyć cztery wyrzutnie bronione przez działka przeciwlotnicze, zanim okręt zatonie.
 - **Punkty:** jedna misja daje najwyżej 60 000 punktów, czyli tyle, ile kosztuje Cobra. Cele w głębi lądu są warte więcej.
+- **Atak z okrętu:** za 2000 punktów okręt wystrzeliwuje pięć rakiet w cel wskazany palcem.
 - **Zapisy:** trzy miejsca na kampanię, zapis automatyczny albo ręczny, także w środku misji.
 - **Fale:** tryb przetrwania na rekord.
 - Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
@@ -31,6 +32,7 @@ Plik APK instaluj ponownie tylko wtedy, gdy gra o to poprosi. Każdy APK ma nowy
 | Rakiety lekkie | przycisk rakiety | spacja |
 | Rakiety ciężkie (Apache i Comanche) | przycisk celu | Q lub prawy przycisk |
 | Flary | przycisk Flary | F lub E |
+| Atak z okrętu | niebieski przycisk, potem palcem cel | R |
 | Mapa | przycisk mapy | M |
 | Pauza | przycisk pauzy lub Wstecz | P |
 
