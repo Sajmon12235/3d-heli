@@ -1,10 +1,10 @@
 {
-  "code": 33,
-  "name": "5.2",
+  "code": 34,
+  "name": "5.3",
   "shell": 1,
-  "notes": "Nowa gra, trzy zapisy kampanii, zapis automatyczny i ręczny.",
+  "notes": "Pancerne przyciski i nowe logo SG-Tech studio.",
   "files": {
-    "index.html": "f0a08ec36369ac2417fd14fcbaf5c39328649165581b709e7fb25a55ee76031f",
+    "index.html": "f9c7f98291cee08902447144138caabf9d27f7486a68f0a59820e33b74221034",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
