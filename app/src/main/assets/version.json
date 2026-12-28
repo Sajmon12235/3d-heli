@@ -1,10 +1,10 @@
 {
-  "code": 30,
-  "name": "4.9",
+  "code": 31,
+  "name": "5.0",
   "shell": 1,
-  "notes": "Obrona okrętu: działka na pokładzie i wyrzutnie na plaży.",
+  "notes": "Mniejsze działka po obu stronach okrętu i obrona przeciwlotnicza na plaży.",
   "files": {
-    "index.html": "b39ef5430a05142050a985469f5fac0025d6f7bdc97ebef8981f956f268183e0",
+    "index.html": "d65afc733611f22eada15dc73e3de0f7c67277c054be007aa569485c22c86f68",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

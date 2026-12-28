@@ -4,7 +4,7 @@ Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wyk
 
 - **Kampania:** misja „Desert Impact” przez cztery linie obrony w głąb pustyni i z powrotem, z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. W każdej linii jest obóz jeńców: za każdego dowiezionego na okręt dostajesz 1000 punktów.
 - **Pięć śmigłowców:** AH-6 na początek (lekkie karabiny, bez rakiet, nie przebija bunkra ani ciężkiego czołgu), Black Hawk od 20 000 punktów (karabiny po obu stronach, 10 rakiet, 8 miejsc), Cobra od 60 000 punktów (mocniejsze karabiny, 20 rakiet), Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich) i Comanche od 500 000 (najlepiej opancerzony i najwolniejszy, ciężkie działko, 28 rakiet lekkich, 14 ciężkich). Maszynę wybierasz po lądowaniu na okręcie.
-- **Obrona okrętu:** misja zaczyna się od ostrzału z plaży. Działka okrętu zestrzeliwują część rakiet, a gracz musi zniszczyć cztery wyrzutnie, zanim okręt zatonie.
+- **Obrona okrętu:** misja zaczyna się od ostrzału z plaży. Działka okrętu zestrzeliwują część rakiet, a gracz musi zniszczyć cztery wyrzutnie bronione przez działka przeciwlotnicze, zanim okręt zatonie.
 - **Punkty:** jedna misja daje najwyżej 60 000 punktów, czyli tyle, ile kosztuje Cobra. Cele w głębi lądu są warte więcej.
 - **Fale:** tryb przetrwania na rekord.
 - Lobby, poziomy trudności oraz opcje grafiki, dźwięku i sterowania.
