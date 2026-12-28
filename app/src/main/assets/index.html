@@ -235,7 +235,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:37,name:'5.6'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:38,name:'5.7'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7});
@@ -695,7 +695,7 @@ const snd={
   init(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
     master=ac.createGain();master.connect(ac.destination);sfx=ac.createGain();sfx.connect(master);applySound();
     noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    rotorS=ac.createBufferSource();rotorS.buffer=rotorLoop(ac);rotorS.loop=true;rotorG=ac.createGain();rotorG.gain.value=0;rotorS.connect(rotorG).connect(master);rotorS.start()},
+    rotorS=ac.createBufferSource();rotorS.buffer=rotorLoop(ac);rotorS.loop=true;rotorG=ac.createGain();rotorG.gain.value=0;rotorS.connect(rotorG).connect(master);rotorS.start();ac.resume()}, // na Androidzie nowy kontekst bywa uśpiony, więc trzeba go obudzić od razu
   n(freq,dur,vol,type='lowpass',end=freq){if(!ac||muted||vol<.01)return;const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=type;const t=ac.currentTime;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(end,t+dur);const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(sfx);s.start(t,rnd(.5),dur)},
   tone(f,dur,vol,type='square',e=f){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(e,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(sfx);o.start();o.stop(t+dur)},
   gun(big){if(big){this.n(900,.16,.34,'lowpass',120);this.tone(95,.12,.12,'square',38);return}this.n(1500,.08,.22,'lowpass',300);this.tone(150,.05,.07,'square',60)},
@@ -994,6 +994,10 @@ addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{if(mode==='play'&&!me.dead)menu('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play')menu('pause');ac&&ac.suspend()}});
 addEventListener('contextmenu',e=>e.preventDefault());
+// dźwięk włącza się przy pierwszym dotknięciu i budzi po powrocie do gry
+const wake=()=>{if(!document.hidden&&(!ac||ac.state!=='running'))snd.init()};
+for(const n of['pointerup','touchend','click','keydown'])addEventListener(n,wake,true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ac)ac.resume()});
 const view=$('view');
 function setTouch(t){if(t!==touch){touch=t;document.body.classList.toggle('touch',t)}}
 view.addEventListener('pointerdown',e=>{
@@ -1082,7 +1086,7 @@ function driveFoe(f,dt){
   f.cd-=dt/dif().cd*(seen?1.25:1)*(camp?1+clamp(-f.z/STEP,0,3)*.05:1);if(f.cd>0||Math.abs(ta)>.25)return;
   const y=f.type==='bunker'?3.2:2.2,D=Math.hypot(dx,dz,me.y-y),fire=(sp,kd,s,jit)=>{const t=D/sp*.95,X=dx+me.vx*t+rnd(-jit,jit),Z=dz+me.vz*t+rnd(-jit,jit),Y=me.y-y,L=Math.hypot(X,Y,Z);shots.push({k:kd,x:f.x+X/L*2.4,y:y+Y/L*1.5,z:f.z+Z/L*2.4,vx:X/L*sp,vy:Y/L*sp,vz:Z/L*sp,t:3,...s})};
   if(k.fire==='mg'){fire(27,'e',{dmg:3},2);f.burst=(f.burst+1)%4;f.cd=f.burst?.13:Math.max(.8,k.cd-wave*.05);snd.n(1200,.06,clamp(.12-d*.003,0,.1))}
-  else if(k.fire==='shell'){fire(21,'t',{dmg:13},1.2);f.cd=Math.max(Math.min(2,k.cd),k.cd-wave*.1);const s=Math.sin(f.yaw+f.top.rotation.y),c=Math.cos(f.yaw+f.top.rotation.y);for(let i=0;i<6;i++)puff(f.x+s*3.5,2.2,f.z+c*3.5,s*rnd(3)+rnd(-1,1),rnd(1,2),c*rnd(3)+rnd(-1,1),rnd(.25,.55),.5,WHITE);snd.n(600,.3,.2,'lowpass',80)}
+  else if(k.fire==='shell'){fire(36,'t',{dmg:13},1.2);f.cd=Math.max(Math.min(2,k.cd),k.cd-wave*.1);const s=Math.sin(f.yaw+f.top.rotation.y),c=Math.cos(f.yaw+f.top.rotation.y);for(let i=0;i<6;i++)puff(f.x+s*3.5,2.2,f.z+c*3.5,s*rnd(3)+rnd(-1,1),rnd(1,2),c*rnd(3)+rnd(-1,1),rnd(.25,.55),.5,WHITE);snd.n(600,.3,.2,'lowpass',80)}
   else{fire(12,'s',{dmg:22,t:6.5,sp:15+Math.min(5,wave*.4)},0);f.cd=Math.max(3.5,k.cd-wave*.1);snd.rocket()}
 }
 function steer(s,x,y,z,rate,sp,dt){v0.set(x-s.x,y-s.y,z-s.z).normalize();v1.set(s.vx,s.vy,s.vz).normalize().lerp(v0,1-Math.exp(-rate*dt)).normalize();s.vx=v1.x*sp;s.vy=v1.y*sp;s.vz=v1.z*sp}
