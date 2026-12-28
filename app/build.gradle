@@ -7,8 +7,8 @@ android {
         applicationId 'pl.sajmon.heli3d'
         minSdk 26
         targetSdk 34
-        versionCode 43
-        versionName '6.3'
+        versionCode 44
+        versionName '6.4'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

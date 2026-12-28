@@ -1,9 +1,9 @@
 {
-  "code": 43,
-  "name": "6.3",
+  "code": 44,
+  "name": "6.4",
   "shell": 1,
-  "notes": "Karabiny i działka wszystkich śmigłowców mocniejsze o 25%.",
+  "notes": "Poziom trudności niższy o jeden stopień: normalny.",
   "files": {
-    "index.html": "a307e6ab3ad52f010c04b1bcd508129769cd30da5b27393e0e544134dec0dc2a"
+    "index.html": "79afc31554de90ac4c77bfb833d142d964bf197d07120b10e593b133da531761"
   }
 }

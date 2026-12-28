@@ -9,7 +9,7 @@ Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wyk
 - **Atak z okrętu:** za 2000 punktów okręt wystrzeliwuje pięć rakiet w cel wskazany palcem.
 - **Zapisy:** trzy miejsca na kampanię, zapis automatyczny albo ręczny, także w środku misji.
 - **Fale:** tryb przetrwania na rekord.
-- Jeden, wysoki poziom trudności. Lobby oraz opcje grafiki, dźwięku i sterowania.
+- Jeden, normalny poziom trudności. Lobby oraz opcje grafiki, dźwięku i sterowania.
 
 Wersja 1.2 sprzed kampanii jest w gałęzi `oryginalna`. Kampania czerpie z zasad klasycznych strzelanek śmigłowcowych z lat 90., a kod, modele i misje są własne.
 
