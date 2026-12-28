@@ -1,10 +1,10 @@
 {
-  "code": 39,
-  "name": "5.8",
+  "code": 40,
+  "name": "6.0",
   "shell": 1,
-  "notes": "Atak rakietowy z okrętu na wskazany cel, karabiny mocniejsze na budynki.",
+  "notes": "Druga misja: Jungle Strike w dżungli, śmigłowce wroga i szybkostrzelna artyleria na gąsienicach. Desert Impact krótsza o jedną czwartą. Wybór misji w lobby.",
   "files": {
-    "index.html": "ae2e4b8f3d01c7ec712286535dc2a4e8640b3e302beb276b05cf6f67a8951a88",
+    "index.html": "275ac268383117c834a87d02b28137514103afcc78e2d99e82e3e6be9c8958c9",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
