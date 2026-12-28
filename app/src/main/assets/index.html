@@ -235,7 +235,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:36,name:'5.5'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:37,name:'5.6'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7});
@@ -753,7 +753,7 @@ function askCraft(){
   const g=(n,v,m)=>`<span class="g"><span>${n}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></span>`;
   $('take').textContent=camp&&!open().length?'Dalej':'Startuj';
   $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><canvas></canvas><b>${c.name}${no?'<svg viewBox="0 0 24 24" role="img" aria-label="Zablokowany"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>':fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">'+nf(stats.pts)+' / '+nf(c.need)+' pkt</span>':''}${g('Szybkość',c.spd,22)}${g('Pancerz',.55/c.hurt,1)}${g('Paliwo',c.tank,200)}${g('Miejsca',c.men,8)}<span class="kit">${c.kit}</span></button>`}).join('');
-  const top=fresh[fresh.length-1],rank=k=>CRAFT[k].need;pickCraft(top&&rank(top)>rank(was)?top:was); // nie podsuwaj słabszej maszynyreturn true;
+  const top=fresh[fresh.length-1],rank=k=>CRAFT[k].need;pickCraft(top&&rank(top)>rank(was)?top:was);return true;
 }
 // miniatury: każdy śmigłowiec obraca się na swojej karcie z kręcącym się wirnikiem
 let mini=null;
