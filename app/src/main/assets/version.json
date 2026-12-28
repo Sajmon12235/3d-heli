@@ -1,10 +1,10 @@
 {
-  "code": 27,
-  "name": "4.6",
+  "code": 28,
+  "name": "4.7",
   "shell": 1,
-  "notes": "Misja Desert Impact, większe baki i paliwo z cystern.",
+  "notes": "Zaczepiony ładunek nie zrywa się w locie.",
   "files": {
-    "index.html": "e4b29d67ebece708afdf7448f719d60f1254eb5033b656a112ca59bae8f0f4a1",
+    "index.html": "92efcdaf66f8a6e113b42ac65ea05bb4b27cab93676d3ae2afb1c6380b4fd73b",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
