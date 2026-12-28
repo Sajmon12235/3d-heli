@@ -1,10 +1,10 @@
 {
-  "code": 23,
-  "name": "4.2",
+  "code": 24,
+  "name": "4.3",
   "shell": 1,
-  "notes": "Znacznie słabsze karabiny, lekkie śmigłowce szybsze od ciężkich.",
+  "notes": "Naprawione długie trzęsienie ekranu po wyczerpaniu paliwa.",
   "files": {
-    "index.html": "c6df63883428e60196cfc9506ed2774e9115d914e4a007af06de5154eb3fe2ee",
+    "index.html": "44a57910e6a248cb9e7e724cce6404573fd77b4b1355c2e4bc14c6c22d0d31fa",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
