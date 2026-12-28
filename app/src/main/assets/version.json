@@ -1,10 +1,10 @@
 {
-  "code": 24,
-  "name": "4.3",
+  "code": 25,
+  "name": "4.4",
   "shell": 1,
-  "notes": "Naprawione długie trzęsienie ekranu po wyczerpaniu paliwa.",
+  "notes": "Około 30% więcej skrzyń z amunicją.",
   "files": {
-    "index.html": "44a57910e6a248cb9e7e724cce6404573fd77b4b1355c2e4bc14c6c22d0d31fa",
+    "index.html": "beeb8949d88143731682eb3d756af0a11cb39e951e2e6fcebe2023fa49a499bd",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }

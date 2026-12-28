@@ -160,7 +160,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:24,name:'4.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:25,name:'4.4'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -449,7 +449,7 @@ const MISSIONS=[
     unit(3,'bunker',62,-68,'bunk',1),unit(3,'boss',50,-70,'boss'),unit(3,'gen',36,38,'gen'),unit(3,'gen',-20,-42,'gen'),unit(3,'aa',30,44),unit(3,'aa',-14,-47),unit(3,'aa',70,-60),unit(3,'sam',-26,-38),unit(3,'sam',40,-20),unit(3,'sam',72,-26),unit(3,'tank',28,40),unit(3,'tank',-27,-46),unit(3,'tank',-60,-68),unit(3,'tank',58,-60),unit(3,'camp',70,62,'camp',4),unit(3,'tank',61,66),...road(3,{jeep:6,truck:3,tanker:1})],
    items:[item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
     item(1,'fuel',14,8),item(1,'fuel',-30,-76),item(1,'ammo',-46,20),item(1,'armor',-72,58),item(1,'armor',72,-60),
-    item(2,'fuel',-46,20),item(2,'fuel',40,-26),item(2,'ammo',72,-28),item(2,'armor',-72,58),item(2,'armor',12,12),
+    item(2,'fuel',-46,20),item(2,'fuel',40,-26),item(2,'ammo',72,-28),item(2,'ammo',-28,-76),item(2,'armor',-72,58),item(2,'armor',12,12),
     item(3,'fuel',14,8),item(3,'fuel',-46,20),item(3,'fuel',38,50),item(3,'ammo',-72,8),item(3,'ammo',-36,-74),item(3,'armor',70,-34),item(3,'armor',-70,58)]}
 ];
 
@@ -819,6 +819,7 @@ function damage(f,n){
   f.g.traverse(o=>{if(o.isMesh)o.material=char});if(f.top){f.top.rotation.z=rnd(-.5,.5);f.top.position.y-=.15}f.t=f.k.fix?1e9:12;f.sm=time+(f.k.fix?16:8);wrecks.push(f);
   if(f.type==='tanker'||f.k.boom)blast(f.x,f.z,7,20);
   if(f.type==='truck'&&!wet(f.x,f.z))drop(camp?['fuel','ammo','armor'][Math.floor(rnd(3))]:'armor',f.x+2.6,f.z+2.6);
+  if(f.type==='truck'&&camp&&!wet(f.x,f.z)&&rnd()<.15)drop('ammo',f.x-2.6,f.z+2.6); // dodatkowa amunicja
 }
 function freeCamp(f){ // jeńcom nic się nie dzieje: pada tylko wieżyczka i brama
   foes.splice(foes.indexOf(f),1);if(lock===f)lock=null;score+=200;f.g.scale.setScalar(1);f.g.children[0].geometry=f.k.open;f.t=1e9;f.sm=0;wrecks.push(f);
