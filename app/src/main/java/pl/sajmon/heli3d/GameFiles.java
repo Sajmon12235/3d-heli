@@ -124,7 +124,18 @@ class GameFiles {
         }
     }
 
+    /** Trzy próby, bo łącze komórkowe potrafi zerwać pobieranie w połowie. */
     private static byte[] fetch(String name) throws IOException {
+        for (int attempt = 1; ; attempt++) {
+            try {
+                return fetchOnce(name);
+            } catch (IOException e) {
+                if (attempt == 3) throw e;
+            }
+        }
+    }
+
+    private static byte[] fetchOnce(String name) throws IOException {
         HttpURLConnection c = (HttpURLConnection) new URL(SOURCE + name).openConnection();
         c.setConnectTimeout(10000);
         c.setReadTimeout(15000);

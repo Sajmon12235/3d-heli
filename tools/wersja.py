@@ -8,7 +8,9 @@ import hashlib, json, pathlib, re, sys
 
 A = pathlib.Path(__file__).resolve().parent.parent / 'app/src/main/assets'
 OUT = A / 'version.json'
-FILES = ['index.html', 'three.min.js']
+# Tylko pliki, które różnią się od tych w APK. three.min.js jest w każdym APK, więc telefon nie musi go pobierać.
+# Gdy podmienisz three.min.js, dopisz go tutaj.
+FILES = ['index.html']
 
 code, name = re.search(r"GAME=\{code:(\d+),name:'([^']+)'\}", (A / 'index.html').read_text('utf-8')).groups()
 sums = {f: hashlib.sha256((A / f).read_bytes()).hexdigest() for f in FILES}
