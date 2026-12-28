@@ -1,9 +1,9 @@
 {
-  "code": 41,
-  "name": "6.1",
+  "code": 42,
+  "name": "6.2",
   "shell": 1,
-  "notes": "Obie plansze szersze o połowę, więcej paliwa, amunicji i pojazdów na drogach.",
+  "notes": "Jungle Strike odblokowuje się po ukończeniu Desert Impact. Jeden, wysoki poziom trudności.",
   "files": {
-    "index.html": "aacb365b64ae45f97a8a58296cb925ffae9f10eb398bc6f79816a41cef487e7b"
+    "index.html": "f79c5ca4cacf69d0a98ac209e7b0a273e5552e536d8313a6d4b5f99a839922fb"
   }
 }

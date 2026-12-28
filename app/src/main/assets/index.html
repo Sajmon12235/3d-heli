@@ -184,7 +184,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #brief h2{margin:0 0 2px;font:400 26px/1.05 "Saira Stencil One",Impact,sans-serif}
 #intel{flex:1;overflow-y:auto;touch-action:pan-y;min-height:0}#intel p{margin:4px 0 6px;font-size:15px;line-height:1.35;touch-action:pan-y}
 #intel ol{list-style:none;margin:0;padding:0;font-size:15px}#intel li{display:flex;gap:8px;padding:4px 0;border-top:1px solid rgb(255 243 220/.14);touch-action:pan-y}#intel li b{color:var(--teal);flex:0 0 1.2em}#intel li span{flex:1}#intel li.ok{opacity:.55}
-#pick{display:flex;gap:4px;margin:0 0 8px}#pick button{flex:1;min-height:44px;background:rgb(255 243 220/.12);font-weight:700}#pick [aria-pressed=true]{background:var(--ink);color:var(--dark)}#pick :disabled{opacity:.35}
+#pick{display:flex;gap:4px;margin:0 0 8px}#pick button{flex:1;min-height:44px;background:rgb(255 243 220/.12);font-weight:700}#pick [aria-pressed=true]{background:var(--ink);color:var(--dark)}#pick :disabled{opacity:.55}#pick small{display:block;font-size:11px;font-weight:500;line-height:1.2}
 #brief .row{display:flex;gap:8px;margin-top:8px}#fly{flex:2;min-height:48px}
 .low #intel li{padding:2px 0}.low #intel p{margin:2px 0 4px}
 #fps{position:absolute;left:14px;top:204px;font-size:14px;text-shadow:0 1px 0 var(--dark)}
@@ -244,12 +244,12 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:41,name:'6.1'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:42,name:'6.2'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
-const DIFF={easy:{dmg:.6,cd:1.4,pts:.7},normal:{dmg:1.05,cd:.95,pts:1},hard:{dmg:1.65,cd:.7,pts:1.5}},dif=()=>DIFF[opts.diff]||DIFF.normal;
+const HARD={dmg:1.65,cd:.7,pts:1.5},dif=()=>HARD; // jeden, wysoki poziom trudności dla wszystkich
 const vib=n=>{if(opts.vib&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
 let touch=matchMedia('(pointer:coarse)').matches;
 
@@ -845,7 +845,7 @@ function takeCraft(){
 $('take').onclick=()=>{takeCraft();$('take').blur()};
 const REEL=2.4; // sekundy wciągania
 // Punktacja kampanii: jeden rajd daje najwyżej tyle, ile kosztuje Cobra, więc od zera można ją zdobyć dopiero pod koniec.
-// DEPTH: im dalej w głąb lądu, tym więcej warte są cele. Poziom trudności zmienia punkty tylko w trybie Fale.
+// DEPTH: im dalej w głąb lądu, tym więcej warte są cele. Mnożnik punktów z HARD działa tylko w trybie Fale.
 const RAID_MAX=CRAFT.cobra.need,DEPTH=[.8,1.05,1.3];
 function earn(n){score+=n;if(camp)score=Math.min(RAID_MAX,score)}
 const worth=f=>f.k.pts*combo*(camp?DEPTH[clamp(Math.round(-f.z/STEP),0,SECT-1)]:dif().pts);
@@ -950,18 +950,18 @@ function menu(m,quiet){bank();save('apache-stats',stats);if(m==='pause'&&!quiet)
   show();
 }
 $('go').onclick=()=>{if(mode==='pause'){mode='play';snd.init();show()}else if(mode==='win')openMap(Math.min(mi+1,MISSIONS.length-1));else if(mode==='over'){if(camp)startMission(mi);else start()}else if(resume){start(resume);resume=null}else if(!slots[cur])openSaves('new');else if(runOk(slots[cur]))loadSlot(cur);else openMap(Math.min(prog.done,MISSIONS.length-1));$('go').blur()};
-$('mMis').onclick=()=>openMap(slots[cur].run?slots[cur].run.mi%MISSIONS.length||0:Math.min(prog.done,MISSIONS.length-1)); // wybór misji, gdy inna jest w toku
+$('mMis').onclick=()=>openMap(slots[cur].run.mi); // wybór misji, gdy inna jest w toku
 $('mWave').onclick=()=>{resume=null;start()};
 /* mapa taktyczna: odprawa przed misją i podgląd w trakcie lotu */
 let sel=0;
-function openMap(n){sel=n;$('map').hidden=false;chart()}
+function openMap(n){sel=mode==='map'?n:Math.min(n,prog.done);$('map').hidden=false;chart()}
 function closeMap(){$('map').hidden=true;if(mode==='map'){mode='play';show()}}
 $('mapX').onclick=closeMap;$('fly').onclick=()=>{if(mode==='map')closeMap();else{$('map').hidden=true;startMission(sel)}};
-$('pick').onclick=e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.n;chart()}};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b&&+b.dataset.n<=prog.done){sel=+b.dataset.n;chart()}};
 function chart(){
   if(mode!=='map'&&setWorld.now!==MISSIONS[sel].world)setWorld(MISSIONS[sel].world);const jg=MISSIONS[sel].world===1;
   const live=mode==='map',m=MISSIONS[sel];$('pick').hidden=live||MISSIONS.length<2;$('mapX').hidden=live;$('fly').textContent=live?'Leć dalej':'Startuj';
-  $('pick').innerHTML=MISSIONS.map((_,i)=>`<button data-n="${i}" aria-pressed="${i===sel}" ${i>prog.done+1?'disabled aria-label="Misja zablokowana"':''}>${_.name}</button>`).join('');
+  $('pick').innerHTML=MISSIONS.map((_,i)=>`<button data-n="${i}" aria-pressed="${i===sel}" ${i>prog.done?'disabled':''}>${_.name}${i>prog.done?`<small>Najpierw ukończ ${MISSIONS[i-1].name}</small>`:''}</button>`).join('');
   $('mName').textContent=m.name;const G=live?goals:m.goals.map(g=>({...g,n:g.save||m.set.filter(o=>o[3]===g.tag).length}));
   $('intel').innerHTML=(live?'':`<p>${m.text}</p>`)+'<ol>'+G.map((g,i)=>{const l=live?left(g):g.n;return`<li class="${l?'':'ok'}"><b>${i+1}</b><span>${g.t}</span>${g.n-l}/${g.n}</li>`}).join('')+`<li><b>${G.length+1}</b><span>Wróć na okręt</span></li></ol>`+(live?`<p>Życia: ${lives}. Na pokładzie: ${me.men}/${cr.men}. ${radarOn()?'Radary działają, więc wróg strzela z większej odległości.':''}</p>`:'');
   const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);
@@ -990,7 +990,7 @@ $('mOpt').onclick=()=>openOpt('gra');$('mHelp').onclick=()=>openOpt('help');$('m
 /* ---------- options ---------- */
 const APP=window.HeliApp||null; // most do aplikacji na Androida; w przeglądarce go nie ma
 const YN={1:'Tak',0:'Nie'},OPT={
-  gra:[['saveMode','Zapis kampanii',{auto:'Automatyczny',manual:'Ręczny'}],['diff','Poziom trudności',{easy:'Łatwy',normal:'Normalny',hard:'Trudny'}],['left','Drążek lotu',{0:'Po lewej',1:'Po prawej'}],['zoom','Kamera',{near:'Bliżej',mid:'Normalnie',far:'Dalej'}],['shake','Wstrząsy ekranu',YN],['vib','Wibracje',YN]],
+  gra:[['saveMode','Zapis kampanii',{auto:'Automatyczny',manual:'Ręczny'}],['left','Drążek lotu',{0:'Po lewej',1:'Po prawej'}],['zoom','Kamera',{near:'Bliżej',mid:'Normalnie',far:'Dalej'}],['shake','Wstrząsy ekranu',YN],['vib','Wibracje',YN]],
   gfx:[['gfx','Jakość grafiki',{auto:'Auto',low:'Niska',mid:'Średnia',high:'Wysoka'}],['shadow','Cienie',YN],['fps','Licznik klatek',YN]],
   snd:[['mute','Dźwięk',{0:'Włączony',1:'Wyciszony'}],['master','Głośność ogólna'],['sfx','Strzały i wybuchy'],['engine','Silnik śmigłowca']]};
 const TABS={gra:'Gra',gfx:'Grafika',snd:'Dźwięk',help:'Jak grać',upd:'Aktualizacja'};
@@ -1045,7 +1045,7 @@ function saveRun(i=cur){if(!canSave())return false;const run=snapshot();slots[i]
 const autoSave=()=>opts.saveMode==='auto'&&saveRun();
 let toastT,autoT=30;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1400)}
 function useProfile(p){for(const[o,v]of[[stats,p.stats],[prog,p.prog]]){for(const k in o)delete o[k];Object.assign(o,copy(v))}if(!CRAFT[stats.craft])stats.craft='light';if(!Array.isArray(stats.seen))stats.seen=['light',stats.craft]}
-const runOk=q=>q&&q.run&&q.run.v===RUN&&MISSIONS[q.run.mi];
+const runOk=q=>q&&q.run&&q.run.v===RUN&&MISSIONS[q.run.mi]&&q.run.mi<=(q.run.prog?.done||0); // druga misja dopiero po ukończeniu pierwszej
 function loadSlot(i){ // przywraca punkty, śmigłowce i misję dokładnie z chwili zapisu
   const q=slots[i];if(!q)return;cur=i;resume=null;const R=runOk(q)?q.run:null;useProfile(R||q);
   if(!R){save('apache-stats',stats);save('apache-rajd',prog);menu('menu');openMap(Math.min(prog.done,MISSIONS.length-1));return}
