@@ -11,6 +11,8 @@ Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wyk
 
 Wersja 1.2 sprzed kampanii jest w gałęzi `oryginalna`. Kampania czerpie z zasad klasycznych strzelanek śmigłowcowych z lat 90., a kod, modele i misje są własne.
 
+Gra studia SG-Tech. Logo studia nie jest objęte licencjami bibliotek wymienionych niżej.
+
 ## Instalacja
 
 Na telefonie z Androidem 8.0 lub nowszym pobierz [3d-heli.apk](https://github.com/Sajmon12235/3d-heli/releases/download/apk/3d-heli.apk), otwórz plik i zezwól na instalację z tego źródła.
