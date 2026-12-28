@@ -1,10 +1,10 @@
 {
-  "code": 34,
-  "name": "5.3",
+  "code": 35,
+  "name": "5.4",
   "shell": 1,
-  "notes": "Pancerne przyciski i nowe logo SG-Tech studio.",
+  "notes": "Bojowe ikony, zegary pancerza i paliwa, nowy radar.",
   "files": {
-    "index.html": "f9c7f98291cee08902447144138caabf9d27f7486a68f0a59820e33b74221034",
+    "index.html": "1d76ec21ce8ace56699d3ff616afa7a9c6dfa4c175e1493cdd78158aa7387385",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
