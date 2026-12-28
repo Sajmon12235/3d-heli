@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #stats{position:absolute;left:14px;top:12px;width:min(40cqw,172px);background:rgb(43 28 26/.7);padding:5px 9px 7px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%)}
 #stats b{display:block;font:400 20px/1 "Saira Stencil One",Impact,sans-serif}
 #stats p{margin:1px 0 3px;font-size:13px;line-height:1.2}
-.g{display:grid;grid-template-columns:3.7em 1fr;align-items:center;gap:6px;font-size:13px;line-height:1.15}.g .bar{height:6px}#fubar i{background:var(--teal)}#fubar.low i{background:var(--red)}#crew{margin:3px 0 0!important}#crew:empty{display:none}
+.g{display:grid;grid-template-columns:3.7em 1fr;align-items:center;gap:6px;font-size:13px;line-height:1.15}.g .bar{height:6px}#fubar i{background:var(--teal)}#shbar i{background:#ffd23e}#shbar.low i{background:var(--red)}#fubar.low i{background:var(--red)}#crew{margin:3px 0 0!important}#crew:empty{display:none}
 .bar{height:9px;background:rgb(255 243 220/.2)}.bar i{display:block;height:100%;width:100%;background:var(--ink)}.bar.low i{background:var(--red)}
 #radar{position:absolute;right:14px;top:12px;width:104px;height:104px}
 #tools{position:absolute;right:14px;top:124px;display:flex;gap:8px}
@@ -63,7 +63,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 </style>
 <div id="hud" hidden>
   <div id="hurt"></div>
-  <div id="stats"><b id="score">0</b><p id="wave">Fala 1</p><div class="g"><span>Pancerz</span><div class="bar" id="hpbar" role="img" aria-label="Pancerz"><i id="hp"></i></div></div><div class="g" id="gFuel"><span>Paliwo</span><div class="bar" id="fubar" role="img" aria-label="Paliwo"><i id="fu"></i></div></div><p id="crew"></p></div>
+  <div id="stats"><b id="score">0</b><p id="wave">Fala 1</p><div class="g"><span>Pancerz</span><div class="bar" id="hpbar" role="img" aria-label="Pancerz"><i id="hp"></i></div></div><div class="g" id="gFuel"><span>Paliwo</span><div class="bar" id="fubar" role="img" aria-label="Paliwo"><i id="fu"></i></div></div><div class="g" id="gShip"><span>Okręt</span><div class="bar" id="shbar" role="img" aria-label="Okręt"><i id="sh"></i></div></div><p id="crew"></p></div>
   <canvas id="radar" width="208" height="208" aria-label="Radar"></canvas>
   <div id="tools">
     <button id="bMap" aria-label="Mapa"><svg viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg></button>
@@ -160,7 +160,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:29,name:'4.8'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:30,name:'4.9'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,mute:0,master:8,sfx:10,engine:7});
 const stats=load('apache-stats',{wave:0,kills:0});
@@ -432,6 +432,8 @@ Object.assign(KIND,{
   depot:{name:'Zbiorniki paliwa',fix:1,hp:45,r:2.8,pts:400,boom:1,body:merge([box(6,.25,5,B.d,0,.12,0),...[-1.45,1.45].flatMap(x=>[cyl(1.3,1.3,2.7,14,B.w,x,1.6,-.3),cyl(1.32,1.32,.5,14,E.r,x,2,-.3),cyl(.3,1.3,.45,14,B.s,x,3.15,-.3)]),box(3.2,.18,.18,E.k,0,.7,1.4),box(1,1,.9,E.r,0,.7,1.9)])},
   prison:{name:'Więzienie',fix:1,hp:70,r:3.7,pts:600,body:merge([box(7.6,.12,7.6,B.d,0,.06,0),wall(0,-3.5,7.4,.45),wall(3.5,0,.45,7.4),wall(-3.5,0,.45,7.4),wall(-2.3,3.5,2.8,.45),wall(2.3,3.5,2.8,.45),rim(0,-3.5,7.4,.45),rim(3.5,0,.45,7.4),rim(-3.5,0,.45,7.4),rim(-2.3,3.5,2.8,.45),rim(2.3,3.5,2.8,.45),box(4,2,2.4,B.c,-.7,1.1,-1.4),box(4.2,.2,2.6,E.r,-.7,2.2,-1.4),...[-1.9,-.7,.5].map(x=>box(.7,.6,.08,E.k,x,1.3,-.17)),...mirror(s=>[box(.14,3.4,.14,E.k,2.7+s*.5,1.7,-2.7)]),box(1.6,.9,1.6,B.w,2.7,3.8,-2.7),box(1.9,.2,1.9,E.d,2.7,4.4,-2.7)])},
   lab:{name:'Kwatera',fix:1,hp:55,r:2.9,pts:400,body:merge([box(5.4,2.5,3.6,B.w,0,1.25,0),box(5.6,.25,3.8,B.s,0,2.6,0),box(2.4,1.5,2.4,B.w,-1,3.4,-.3),box(2.6,.2,2.6,E.r,-1,4.2,-.3),...[-1.9,-.6,1.9].map(x=>box(.7,.7,.08,E.g,x,1.5,1.82)),box(.8,1.5,.08,E.k,.7,.75,1.82),cyl(.05,.05,2.6,5,E.k,2,3.9,-1)])},
+  shore:{name:'Wyrzutnia nadbrzeżna',fix:1,yaw:0,hp:26,r:2.4,pts:300,body:merge([box(2,.45,5.8,E.k,0,.75,0),loft([[2.9,.95,.9,.75,1.4],[2.4,1,.85,.75,2.1],[1.4,1,.85,.75,2.15]],E.r),box(1.6,.5,.06,E.g,0,1.75,2.72,-.5),box(1.9,.5,2.6,E.d,0,1.2,-1.2),...wheels(.95,[2,.8,-1,-2.2],.45),...mirror(s=>[box(.5,.12,.12,E.k,s*1.35,.6,-2.5),box(.12,.6,.12,E.k,s*1.55,.3,-2.5)])]),
+    top:merge([box(1.5,.3,1,E.k,0,.1,0),...mirror(s=>[0,.62].flatMap(y=>[box(.56,.52,3.5,E.c,s*.32,.75+y,.35,-.55),box(.42,.38,.08,'#e8402a',s*.32,1.7+y,1.87,-.55)])),box(.16,.9,.16,E.k,0,.7,.9,-.3)]),ty:1.45,tz:-1.3},
   camp:{name:'Obóz jeńców',fix:1,hp:24,r:4.1,pts:200,body:null},
   bunker:{name:'Bunkier',fix:1,hp:170,r:3.8,pts:1200,rng:30,cd:2.6,fire:'shell',body:merge([loft([[3.9,4.2,3,0,.4],[2.6,4.2,3.2,0,2.2],[-3,4.2,3.2,0,2.4],[-3.9,4.2,3,0,.6]],B.c),box(4,.5,.2,E.k,0,1.5,3.12,-.5),box(1.8,1.7,.3,E.d,0,.85,3.7),cyl(.08,.08,3.4,5,E.k,-2.2,3.9,-1.6),box(1.5,.9,.06,E.r,-1.42,5.1,-1.6)]),top:KIND.tank.top,ty:2.35,tz:0},
   aa:{name:'Działko przeciwlotnicze',fix:1,hp:22,r:1.9,pts:200,rng:31,cd:2,fire:'mg',body:merge([...[0,1,2,3,4,5,6].map(i=>{const a=i*.785+.8;return box(1.5,.7,.6,B.s,Math.sin(a)*1.8,.35,Math.cos(a)*1.8,0,a)}),cyl(.7,.8,.5,9,E.d,0,.3,0)]),
@@ -465,10 +467,11 @@ const STEP=160,SECT=4,at=(k,x,z)=>[k&1?-x:x,z-STEP*k];
 const unit=(k,t,x,z,tag,men)=>x===undefined?[t,0,0,tag,men,k]:[t,...at(k,x,z),tag,men,k],road=(k,o)=>Object.entries(o).flatMap(([t,n])=>Array(n).fill(0).map(()=>unit(k,t)));
 const item=(k,t,x,z)=>[t,...at(k,x,z)];
 const MISSIONS=[
-  {name:'Desert Impact',text:'Przebij się przez cztery linie obrony do bunkra na końcu pustyni i wróć. Bunkra i ciężkiego czołgu AH-6 nie przebije, potrzebujesz mocniejszej maszyny.',
-   goals:[{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Spal zbiorniki paliwa',tag:'depot'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz generatory',tag:'gen'},{t:'Zniszcz ciężki czołg',tag:'boss'},{t:'Zniszcz bunkier',tag:'bunk'},{t:'Dowieź ludzi na okręt',save:4}],
+  {name:'Desert Impact',text:'Wyrzutnie na plaży ostrzeliwują okręt: zniszcz je najpierw. Potem przebij się przez cztery linie obrony do bunkra na końcu pustyni i wróć. Bunkra i ciężkiego czołgu AH-6 nie przebije, potrzebujesz mocniejszej maszyny.',
+   goals:[{t:'Obroń okręt: zniszcz wyrzutnie',tag:'shore'},{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Spal zbiorniki paliwa',tag:'depot'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz generatory',tag:'gen'},{t:'Zniszcz ciężki czołg',tag:'boss'},{t:'Zniszcz bunkier',tag:'bunk'},{t:'Dowieź ludzi na okręt',save:4}],
    set:[
     // 1: wybrzeże
+    unit(0,'shore',-52,72,'shore'),unit(0,'shore',-17,65,'shore'),unit(0,'shore',22,73,'shore'),unit(0,'shore',57,72,'shore'),
     unit(0,'radar',36,38,'radar'),unit(0,'aa',29,44),unit(0,'aa',44,33),unit(0,'tank',38,31),unit(0,'aa',-20,-42),unit(0,'tank',-26,-46),unit(0,'tank',-14,-38),unit(0,'sam',40,-20),unit(0,'aa',-72,8),unit(0,'camp',0,0,'camp',3),unit(0,'aa',8,-7),...road(0,{jeep:3,truck:2,tanker:1}),
     // 2: składy paliwa
     unit(1,'depot',36,38,'depot'),unit(1,'depot',-60,-68,'depot'),unit(1,'depot',72,-26,'depot'),unit(1,'radar',-20,-42,'radar'),unit(1,'aa',30,43),unit(1,'aa',72,-18),unit(1,'aa',-14,-47),unit(1,'sam',-27,-45),unit(1,'tank',40,30),unit(1,'tank',-68,-62),unit(1,'tank',-14,-36),unit(1,'camp',70,62,'camp',3),unit(1,'tank',62,68),...road(1,{jeep:4,truck:2,tanker:2}),
@@ -550,7 +553,8 @@ const lakes=[0,2].map(k=>at(k,-42,-33)),obst=[...lakes.map(([x,z])=>({x,z,r:11})
 }
 
 /* ---------- helicopter carrier (built with the bow towards +z, then turned so the bow points to +x) ---------- */
-const radarS=new T.Group();
+const radarS=new T.Group(),CIWS=[[-5.4,22.4],[5.8,-23.5],[5.6,14.6]]; // stanowiska w układzie okrętu
+const mounts=[];
 {
   const S={h:'#8595a0',l:'#a9b7be',d:'#4b5358',r:'#a8372b',w:'#f7ecd2',k:'#22292d',g:'#17414d',y:'#f0b437'};
   const D=SHIP.deck,parts=[],Q=[[-27,5,5.8,6.9],[-21,6,6.6,7.5],[13,6,6.6,7.5],[22,3.4,4.6,6.6],[29,.25,1,3.6]];
@@ -565,12 +569,16 @@ const radarS=new T.Group();
   for(let z=-9;z<9;z+=1.8)parts.push(box(.05,.5,.7,S.k,3.63,D+1.3,z));
   parts.push(box(.05,1.5,.9,S.k,3.6,D+.75,-5.4),cyl(.1,.22,5,7,S.l,5.4,D+7.9,1),box(2.4,.1,.1,S.l,5.4,D+8.4,1),box(1.6,.1,.1,S.l,5.4,D+9.3,1),cyl(.7,.7,.9,10,S.w,5.4,D+7.1,-5),ball(.75,S.w,5.4,D+6.4,4.6));
   // deck kit: self-defence guns, tractors, crew, safety rails, boats
-  for(const[x,z]of[[-5.7,23.2],[5.6,-24]])parts.push(cyl(.6,.7,.5,9,S.h,x,D+.25,z),cyl(.42,.42,.9,9,S.w,x,D+.95,z),cyl(.09,.09,1.5,6,S.k,x,D+.8,z+.8,PI/2));
+  for(const[x,z]of CIWS)parts.push(box(1.7,.5,1.7,S.h,x,D+.25,z),box(1.4,.5,1.4,S.l,x,D+.7,z));
   for(const[x,z]of[[3,12.5],[2.6,-14]])parts.push(box(1.1,.5,1.8,S.y,x,D+.45,z),box(1,.35,.5,S.k,x,D+.85,z-.5));
   for(const[x,z,c]of[[-6,13.5,S.y],[2.9,7.4,'#e8402a'],[-6.1,4.8,'#5fb9c4'],[3,-1,S.y],[-6,-12.6,'#e8402a']])parts.push(box(.3,.5,.22,S.k,x,D+.25,z),box(.42,.5,.28,c,x,D+.72,z),ball(.17,S.w,x,D+1.12,z));
   for(const z of[-16,-11,17])parts.push(loft([[-1.4,.2,.45,0,.6],[1,.3,.5,0,.6],[1.7,.05,.1,.2,.65]],'#e0672f',-6.9,1.6,z));
   const ship=mesh(merge(parts));ship.position.set(SHIP.x,0,SHIP.z);ship.rotation.y=PI/2;scene.add(ship);
   radarS.position.set(5.4,D+10.3,1);radarS.add(mesh(merge([box(2.6,.7,.15,S.w),box(.2,.5,.2,S.k,0,-.4,0)])));ship.add(radarS);
+  // działka obrony bliskiej: biała kopuła radaru nad wielolufowym działkiem, całość obraca się za rakietą
+  const W='#f4f3ee',head=merge([...mirror(s=>[loft([[-.55,.16,.12,0,1.5],[.1,.16,.12,0,1.75],[.6,.14,.1,0,.9]],S.l,s*.52),box(.06,.3,.5,S.h,s*.7,.6,0)]),box(.95,.7,.9,S.h,0,1.5,-.05),cyl(.5,.5,1.25,14,W,0,2.4,-.1),P(new T.SphereGeometry(.5,14,6,0,PI*2,0,PI/2),W,0,3.02,-.1),cyl(.53,.53,.08,14,S.l,0,1.85,-.1),cyl(.53,.53,.06,14,S.l,0,2.7,-.1)]);
+  const gunG=merge([box(.5,.42,.7,S.d,0,0,.2),cyl(.34,.34,.6,10,S.l,0,-.45,.15,0,0,PI/2),cyl(.36,.36,.1,10,S.k,0,-.45,.15,0,0,PI/2)]),brl=merge([...[0,1,2,3,4,5].map(i=>cyl(.035,.035,1.7,5,S.k,Math.cos(i*PI/3)*.1,Math.sin(i*PI/3)*.1,1.3,PI/2)),cyl(.15,.15,.07,8,S.k,0,0,1.5,PI/2),cyl(.15,.15,.07,8,S.k,0,0,2.05,PI/2)]);
+  for(const[x,z]of CIWS){const h=new T.Group(),g=new T.Group(),b=mesh(brl);h.position.set(x,D+.95,z);h.scale.setScalar(1.15);h.add(mesh(head));g.position.set(0,1.05,.25);g.add(mesh(gunG),b);h.add(g);ship.add(h);mounts.push({h,g,b,x:SHIP.x+z,y:D+2.2,z:SHIP.z-x,cd:0,rest:x>0?PI/2:0})}
   // two parked Cobras, blades turned along the fuselage
   const fold=merge([box(.44,.05,8.3,'#252a2c',0,2.52,-.45),box(.2,.1,1.5,A.c,0,2.52,-.45)]);
   for(const[z,a]of[[-6,.5],[-19,.5]]){const h=new T.Group();h.add(mesh(model.children[0].geometry),mesh(fold));h.scale.setScalar(.87);h.position.set(-1.8,D+1.28,z+.6);h.rotation.y=a;ship.add(h)}
@@ -623,19 +631,19 @@ function spawn(type,o){
   do{ if(k.road){const e=EDG[(o?o[5]:0)*16+Math.floor(rnd(16))],t=rnd(.1,.9);f.from=e[0];f.to=e[1];const a=N[e[0]],b=N[e[1]];x=a[0]+(b[0]-a[0])*t;z=a[1]+(b[1]-a[1])*t;f.yaw=Math.atan2(b[0]-a[0],b[1]-a[1])}
     else{x=rnd(-68,68);z=rnd(-68,68)} }
   while(++i<60&&(Math.hypot(x-me.x,z-me.z)<(wave<2?20:30)||(!k.road&&obst.some(o=>Math.hypot(x-o.x,z-o.z)<o.r+3))||foes.some(o=>Math.hypot(x-o.x,z-o.z)<6)));
-  if(o){f.tag=o[3];f.men=o[4]||0;if(!k.road){x=o[1];z=o[2];f.home=[x,z];if(k.fix)f.yaw=.785}}
+  if(o){f.tag=o[3];f.men=o[4]||0;if(!k.road){x=o[1];z=o[2];f.home=[x,z];if(k.fix)f.yaw=k.yaw??.785}}
   f.x=x;f.z=z;f.tx=x;f.tz=z;g.position.set(x,0,z);g.rotation.y=f.yaw;g.scale.setScalar(k.sc||1);scene.add(g);foes.push(f);if(k.fix)obst.push({x,z,r:k.r+1});
 }
 function drop(kind,x,z){const g=mesh(ITEM[kind].g);g.position.set(x,0,z);scene.add(g);items.push({kind,g,x,z,w:0})}
 function startMission(n){
-  clear();ready();camp=true;mi=n;const m=MISSIONS[n];lights('noon',1);score=banked=0;saved=0;lives=3;combo=gap=wave=0;goals=m.goals.map(g=>({...g,n:g.save||m.set.filter(o=>o[3]===g.tag).length}));
+  clear();ready();camp=true;mi=n;const m=MISSIONS[n];lights('noon',1);score=banked=0;saved=0;lives=3;shipHp=100;sinkT=0;shipCd=6;combo=gap=wave=0;goals=m.goals.map(g=>({...g,n:g.save||m.set.filter(o=>o[3]===g.tag).length}));
   for(const o of m.set)spawn(o[0],o);for(const o of m.items)drop(...o);
-  mode='play';show();banner(m.name,'Wychyl drążek, by ruszyć');snd.init();
+  mode='play';show();banner(m.name,'Broń okrętu, startuj!');snd.init();
 }
 const left=g=>g.save?Math.max(0,g.n-saved):foes.filter(f=>f.tag===g.tag).length,open=()=>goals.filter(g=>left(g)>0);
 const radarOn=()=>camp&&foes.some(f=>f.type==='radar');
 function goalSpots(){const o=open(),l=[];if(!camp)return l;if(!o.length||me.men>0&&(me.men>=cr.men||!items.some(i=>i.kind==='man')))l.push({x:PADS[0].x,z:PADS[0].z,ship:1});
-  for(const g of o)if(g.save)for(const i of items){if(i.kind==='man')l.push(i)}else for(const f of foes)if(f.tag===g.tag)l.push(f);return l}
+  for(const g of o[0]?.tag==='shore'?[o[0]]:o)if(g.save)for(const i of items){if(i.kind==='man')l.push(i)}else for(const f of foes)if(f.tag===g.tag)l.push(f);return l}
 function refill(p,dt){
   if(p.ship&&!camp&&askCraft())return true;
   if(!camp){me.hp=Math.min(100,me.hp+13*dt);me.rk=Math.min(cr.rk,me.rk+2.5*dt);me.hy=Math.min(cr.hy,me.hy+10*dt);return me.hp<100||me.hy<cr.hy}
@@ -685,6 +693,37 @@ const REEL=2.4; // sekundy wciągania
 const RAID_MAX=CRAFT.cobra.need,DEPTH=[.7,.9,1.05,1.25];
 function earn(n){score+=n;if(camp)score=Math.min(RAID_MAX,score)}
 const worth=f=>f.k.pts*combo*(camp?DEPTH[clamp(Math.round(-f.z/STEP),0,3)]:dif().pts);
+/* ---------- obrona okrętu ---------- */
+let shipHp=100,sinkT=0,shipCd=6;
+const shoreOn=()=>camp&&foes.some(f=>f.type==='shore');
+function shoreFire(f,dt){ // wyrzutnia na plaży strzela tylko do okrętu
+  if(mode!=='play'||sinkT)return;f.cd-=dt;if(f.cd>0)return;f.cd=rnd(7,10);
+  shots.push({k:'a',x:f.x,y:3.4,z:f.z,vx:rnd(-2,2),vy:12,vz:9,t:14,hp:rnd(.9,4.6),tx:SHIP.x+rnd(-20,20),z0:f.z});
+  for(let i=0;i<8;i++)puff(f.x+rnd(-1,1),1.5,f.z-2.5,rnd(-2,2),rnd(.5,2),rnd(-5,-1),rnd(.4,.8),rnd(.7,1.3),WHITE,0,1.2);snd.n(500,.8,clamp(.3-Math.hypot(f.x-me.x,f.z-me.z)*.003,.03,.3),'bandpass',2200);
+}
+// a: rakieta w okręt, c: rakieta okrętu, d: smuga działka obrony; zwraca true, gdy pocisk znika
+function navyShot(s,dt){
+  if(s.k==='a'){const far=(s.z-s.z0)/(SHIP.z-s.z0);steer(s,s.tx,far<.55?15:3,SHIP.z-6,1.7,17,dt);puff(s.x,s.y,s.z,0,.2,0,.3,.9,[FIRE[1],WHITE[1],SMOKE[0]],0,.8)}
+  if(s.k==='c'){if(s.f.hp>0){s.ax=s.f.x;s.az=s.f.z}s.sp=Math.min(34,s.sp+24*dt);const d=Math.hypot(s.ax-s.x,s.az-s.z);steer(s,s.ax,d>30?16:1,s.az,3,s.sp,dt);puff(s.x,s.y,s.z,0,.2,0,.26,.7,[FIRE[0],WHITE[0],WHITE[2]],0,.8)}
+  s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;
+  if(s.k==='a'&&s.hp<=0){boom(s.x,s.y,s.z,.7);return true}
+  if(s.k==='a'&&s.z>SHIP.z-8&&s.y<8){boom(s.x,s.y,s.z,1.5);shipHp=Math.max(0,shipHp-6);if(shipHp<40&&shipHp>=34)banner('Okręt płonie','Zniszcz wyrzutnie na plaży');if(!shipHp&&!sinkT){sinkT=3;banner('Okręt zniszczony','')}return true}
+  if(s.k==='c'&&s.y<1.6){boom(s.x,.8,s.z,.9);mark(s.x,s.z,1.8);if(s.f.hp>5&&Math.hypot(s.f.x-s.x,s.f.z-s.z)<5){s.f.hp=Math.max(5,s.f.hp-3);s.f.hitT=.1}return true} // okręt osłabia wyrzutnie, ale dobić musi gracz
+  return s.t<0;
+}
+function navy(dt){
+  const inc=shots.filter(s=>s.k==='a');
+  for(const m of mounts){m.cd-=dt;let b=null,bd=46;for(const s of inc){const d=Math.hypot(s.x-m.x,s.y-m.y,s.z-m.z);if(d<bd){bd=d;b=s}}
+    // wieżyczka jest dzieckiem okrętu obróconego o 90 stopni
+    const want=b?Math.atan2(b.x-m.x,b.z-m.z)-PI/2:m.rest+Math.sin(time*.4+m.x)*.5,e=wrap(want-m.h.rotation.y);m.h.rotation.y+=clamp(e*8,-3.2,3.2)*dt;
+    m.g.rotation.x=damp(m.g.rotation.x,b?-Math.atan2(b.y-m.y,Math.hypot(b.x-m.x,b.z-m.z)):0,6,dt);
+    if(!b||Math.abs(e)>.12)continue;m.b.rotation.z+=dt*40;b.hp-=dt;
+    if(m.cd<=0){m.cd=.05;const t=bd/85;v1.set(b.x+b.vx*t-m.x+rnd(-1,1),b.y+b.vy*t-m.y+rnd(-1,1),b.z+b.vz*t-m.z+rnd(-1,1)).normalize();shots.push({k:'d',x:m.x+v1.x*2.4,y:m.y+v1.y*2.4,z:m.z+v1.z*2.4,vx:v1.x*85,vy:v1.y*85,vz:v1.z*85,t:t+.12});puff(m.x+v1.x*2.6,m.y+v1.y*2.6,m.z+v1.z*2.6,v1.x*4,1,v1.z*4,.22,.12,[FIRE[0],WHITE[0]]);snd.n(2100,.05,clamp(.13-Math.hypot(m.x-me.x,m.z-me.z)*.0016,0,.13),'bandpass',1200)}}
+  if(mode!=='play'||!camp)return;
+  if(shoreOn()&&!sinkT){shipCd-=dt;if(shipCd<=0){shipCd=9;const l=foes.filter(f=>f.type==='shore'),f=l[Math.floor(rnd(l.length))];shots.push({k:'c',x:SHIP.x-18,y:6,z:SHIP.z-2,vx:0,vy:14,vz:-6,t:12,sp:10,f,ax:f.x,az:f.z});for(let i=0;i<8;i++)puff(SHIP.x-18+rnd(-1,1),5,SHIP.z-2+rnd(-1,1),rnd(-2,2),rnd(.5,2),rnd(-2,2),rnd(.4,.8),rnd(.7,1.2),WHITE,0,1.2)}}
+  if(shipHp<70&&rnd()<dt*(80-shipHp)*.25)puff(SHIP.x+rnd(-20,20),5,SHIP.z-5+rnd(-2,2),rnd(-.5,.5),rnd(2,4),rnd(-.5,.5),rnd(.4,.9),rnd(1,2),rnd()<.3?FIRE:SMOKE,-.6,1.2);
+  if(sinkT){sinkT-=dt;if(rnd()<dt*7)boom(SHIP.x+rnd(-24,24),rnd(4,8),SHIP.z+rnd(-6,6),1.4);if(sinkT<=0){sinkT=0;menu('over')}}
+}
 function hoist(dt,spd){ // zwolnij nad ładunkiem, żeby go zaczepić; potem możesz lecieć, ładunek już się nie zerwie
   if(winch&&!items.includes(winch))winch=null;
   if(winch&&me.dead){const i=winch,p=i.g.position;i.x=clamp(p.x,-74,74);i.z=wet(p.x,p.z)?coast(i.x)-6:p.z;p.x=i.x;p.z=i.z;i.w=0;winch=null} // śmigłowiec spadł: ładunek zostaje na lądzie
@@ -721,7 +760,7 @@ function menu(m){bank();save('apache-stats',stats);mode=m;
   if(m==='win'){$('title').textContent='Misja wykonana';$('info').textContent=`${MISSIONS[mi].name}: ${score} punktów.`;$('go').textContent=mi+1<MISSIONS.length?'Następna misja':'Zagraj jeszcze raz'}
   if(m==='pause'){$('title').textContent='Pauza';$('info').textContent=camp?`${MISSIONS[mi].name}, wynik ${score}.`:`Fala ${wave}, wynik ${score}.`;$('go').textContent='Leć dalej'}
   if(m==='over'){const rec=!camp&&score>best;if(rec){best=score;try{localStorage.setItem('apache-best',best)}catch(e){}}save('apache-stats',stats);
-    $('title').textContent='Zestrzelony';$('info').textContent=camp?`${MISSIONS[mi].name}: straciłeś wszystkie śmigłowce.`:`Wynik ${score}, fala ${wave}. `+(rec?'Nowy rekord!':'');$('go').textContent=camp?'Powtórz misję':'Zagraj jeszcze raz'}
+    $('title').textContent='Zestrzelony';$('info').textContent=camp?`${MISSIONS[mi].name}: ${shipHp>0?'straciłeś wszystkie śmigłowce':'okręt zatonął, bo wyrzutnie na plaży strzelały za długo'}.`:`Wynik ${score}, fala ${wave}. `+(rec?'Nowy rekord!':'');$('go').textContent=camp?'Powtórz misję':'Zagraj jeszcze raz'}
   show();
 }
 $('go').onclick=()=>{if(mode==='pause'){mode='play';snd.init();show()}else if(mode==='win')openMap(Math.min(mi+1,MISSIONS.length-1));else if(mode==='over'){if(camp)startMission(mi);else start()}else if(resume){start(resume);resume=null}else openMap(Math.min(prog.done,MISSIONS.length-1));$('go').blur()};
@@ -774,7 +813,7 @@ function page(){
   if(OPT[tab])h=OPT[tab].filter(o=>o[0]!=='vib'||navigator.vibrate).map(([k,n,c])=>`<div class="o"><span>${n}</span>`+(c?`<div class="seg" role="group" aria-label="${n}">${Object.entries(c).sort((a,b)=>c===YN?b[0]-a[0]:0).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(opts[k])===v}">${t}</button>`).join('')}</div>`
     :`<div class="vol"><button data-k="${k}" data-d="-1" aria-label="${n}: ciszej">−</button><i><b style="width:${opts[k]*10}%"></b></i><button data-k="${k}" data-d="1" aria-label="${n}: głośniej">+</button><output>${opts[k]*10}%</output></div>`)+'</div>').join('');
   else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel. AH-6 ich nie ma.'],['Ciężkie','Mają je Apache i Comanche. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
-      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.'],['Paliwo','Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra i ciężkiego czołgu AH-6 nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
+      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.'],['Paliwo','Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra i ciężkiego czołgu AH-6 nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obrona okrętu','Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
     h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna wersja ${esc(u.name)}. ${esc(u.notes||'')} Rekord i ustawienia zostaną.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zaktualizuj teraz':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
   $('page').innerHTML=h;
@@ -875,7 +914,7 @@ const proj=(x,y,z)=>{v0.set(x,y,z).project(cam);return[(v0.x+1)/2*W,(1-v0.y)/2*H
 /* ---------- simulation ---------- */
 function driveFoe(f,dt){
   const k=f.k;
-  if(k.fix){if(f.hitT>0){f.hitT-=dt;f.g.scale.setScalar(1.03)}else f.g.scale.setScalar(1);if(k.spin){f.top.rotation.y+=dt*1.3;return}}else{
+  if(k.fix){if(f.hitT>0){f.hitT-=dt;f.g.scale.setScalar(1.03)}else f.g.scale.setScalar(1);if(f.type==='shore'){shoreFire(f,dt);return}if(k.spin){f.top.rotation.y+=dt*1.3;return}}else{
   if(k.road){const n=N[f.to],p=N[f.from],l=Math.hypot(n[0]-p[0],n[1]-p[1]);f.tx=n[0]-(n[1]-p[1])/l*1.1;f.tz=n[1]+(n[0]-p[0])/l*1.1;
     if(Math.hypot(f.x-n[0],f.z-n[1])<3.2){const o=adj[f.to].filter(i=>i!==f.from),nx=o[Math.floor(rnd(o.length))];f.from=f.to;f.to=nx}}
   else if(f.stop>0)f.stop-=dt;
@@ -936,13 +975,13 @@ function update(dt){
   if(me.hp<35&&!me.dead&&play&&rnd()<dt*14)puff(me.x-s,me.y+1,me.z-c,rnd(-.5,.5),2,rnd(-.5,.5),rnd(.25,.5),1,SMOKE,-.5,1.2);
   if(me.y<7.8&&!overShip(me.x,me.z,1)&&heli.visible&&rnd()<dt*26){const a=rnd(6.28);puff(me.x+Math.cos(a)*3,.3,me.z+Math.sin(a)*3,Math.cos(a)*6,rnd(.4,1.2),Math.sin(a)*6,rnd(.2,.4),rnd(.5,.9),wet(me.x,me.z)?WHITE:DUST,0,1.2)}
 
-  for(const f of[...foes])if(!camp||Math.abs(f.z-me.z)<115)driveFoe(f,dt);
+  for(const f of[...foes])if(!camp||f.type==='shore'||Math.abs(f.z-me.z)<115)driveFoe(f,dt);
   for(let i=wrecks.length;i--;){const w=wrecks[i];w.t-=dt;if(time<w.sm&&rnd()<dt*9)puff(w.x+rnd(-.7,.7),1.3,w.z+rnd(-.7,.7),rnd(-.4,.4),rnd(1.5,3),rnd(-.4,.4),rnd(.25,.6),rnd(.7,1.6),rnd()<.5?FIRE:SMOKE,-.5,1);if(w.t<2)w.g.position.y-=dt*1.3;if(w.t<0){scene.remove(w.g);wrecks.splice(i,1)}}
-  hoist(dt,spd);
+  hoist(dt,spd);navy(dt);
   for(let i=flares.length;i--;){const f=flares[i];f.t-=dt;f.vy-=7*dt;f.vx*=1-dt;f.vz*=1-dt;f.x+=f.vx*dt;f.y+=f.vy*dt;f.z+=f.vz*dt;puff(f.x,f.y,f.z,0,.5,0,rnd(.18,.36),.4,WHITE);if(f.t<0||f.y<0)flares.splice(i,1)}
 
   let warn=false;
-  for(let i=shots.length;i--;){const s=shots[i];s.t-=dt;
+  for(let i=shots.length;i--;){const s=shots[i];s.t-=dt;if(s.k==='a'||s.k==='c'||s.k==='d'){if(navyShot(s,dt))shots.splice(i,1);continue}
     if(s.k==='r'){s.sp=Math.min(46,s.sp+42*dt);if(s.f&&s.f.hp>0){s.ax=s.f.x;s.az=s.f.z}steer(s,s.ax,.8,s.az,5,s.sp,dt);puff(s.x,s.y,s.z,rnd(-.3,.3),rnd(.3),rnd(-.3,.3),.26,.45,[FIRE[0],WHITE[1],WHITE[2]],0,.8)}
     if(s.k==='s'){const g=s.fl&&s.fl.t>0?s.fl:s.fl?null:me;if(g)steer(s,g.x,g.y,g.z,1.9,s.sp,dt);if(g===me&&!me.dead)warn=true;puff(s.x,s.y,s.z,0,.2,0,.28,.8,[FIRE[1],WHITE[1],SMOKE[0]],0,.8)}
     s.x+=s.vx*dt;s.y+=s.vy*dt;s.z+=s.vz*dt;let dead=s.t<0;
@@ -963,10 +1002,10 @@ function update(dt){
     puffs.setMatrixAt(i,m0.compose(v0.set(p.x,p.y,p.z),q0.setFromEuler(e0.set(p.a,p.a+u,0)),v1.setScalar(Math.max(0,sc))));const q=u*(p.pal.length-1),k=Math.min(p.pal.length-2,Math.floor(q));puffs.setColorAt(i,p.pal.length<2?p.pal[0]:c0.lerpColors(p.pal[k],p.pal[k+1],q-k))}
   puffs.instanceMatrix.needsUpdate=true;puffs.instanceColor.needsUpdate=true;
 }
-const Z=new T.Vector3(0,0,1),TC={b:'#fff1a8',e:'#ff5a3a',t:'#ffd23e'};
+const Z=new T.Vector3(0,0,1),TC={d:'#ffe08a',b:'#fff1a8',e:'#ff5a3a',t:'#ffd23e'};
 function draw(){
   let a=0,b=0;
-  for(const s of shots){v1.set(s.vx,s.vy,s.vz).normalize();q0.setFromUnitVectors(Z,v1);const m=s.k==='r'||s.k==='s'||s.k==='h';v0.set(s.x,s.y,s.z);
+  for(const s of shots){v1.set(s.vx,s.vy,s.vz).normalize();q0.setFromUnitVectors(Z,v1);const m=s.k==='r'||s.k==='s'||s.k==='h'||s.k==='a'||s.k==='c';v0.set(s.x,s.y,s.z);
     if(m){if(b<40)mis.setMatrixAt(b++,m0.compose(v0,q0,one))}
     else if(a<140){const w=s.k==='t'?.42:s.k==='e'?.24:s.big?.24:.13;tracer.setColorAt(a,c0.set(TC[s.k]));tracer.setMatrixAt(a++,m0.compose(v0,q0,v1.set(w,w,s.k==='t'?1.1:s.k==='e'?1.1:2.2)))}}
   tracer.count=a;mis.count=b;tracer.instanceMatrix.needsUpdate=mis.instanceMatrix.needsUpdate=true;tracer.instanceColor.needsUpdate=true;
@@ -983,6 +1022,7 @@ const rx=$('radar').getContext('2d');let last={};
 const set=(id,v)=>{if(last[id]!==v){last[id]=v;$(id).textContent=v}};
 function hud(){
   const og=camp&&open()[0];set('score',String(score));set('wave',camp?og?`${og.t} ${og.n-left(og)}/${og.n}`:'Wróć na okręt':foes.length?`Fala ${wave}, cele ${total-foes.length}/${total}`:`Fala ${wave} ukończona`);
+  $('gShip').hidden=!shoreOn();$('sh').style.width=shipHp+'%';$('shbar').classList.toggle('low',shipHp<40);
   $('gFuel').hidden=!camp;$('fu').style.width=me.fuel/cr.tank*100+'%';$('fubar').classList.toggle('low',me.fuel<20);set('crew',camp?`Życia: ${lives}, ludzie: ${me.men}/${cr.men}`:'');
   set('dGun',camp?String(Math.floor(me.gun)):'∞');set('dHell',String(Math.floor(me.rk)));const gl=camp?String(Math.floor(me.gun)):cr.big?'Działko':'Karabiny';if(last.gl!==gl){last.gl=gl;$('bGun').lastElementChild.textContent=gl}
   $('hp').style.width=me.hp+'%';$('hpbar').classList.toggle('low',me.hp<35);$('hurt').style.opacity=hurt*.7;
@@ -1010,7 +1050,7 @@ function frame(t){
   if(rotorG)rotorG.gain.value=damp(rotorG.gain.value,mode!=='play'||!heli.visible?0:.5*(opts.engine/10)**1.5*(.5+me.spin*.5),6,dt);
   if(raw<.2&&++cnt){slow+=raw;if(cnt===70){const avg=slow/cnt;cnt=slow=0;if($('fps').textContent=Math.round(1/avg)+' kl./s',opts.gfx==='auto'&&avg>.026){if(ratio>1.1){ratio=Math.max(1,ratio-.4);resize()}else if(sun.castShadow&&avg>.045)sun.castShadow=false}}}
 }
-window.apacheGame={PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
+window.apacheGame={get ship(){return shipHp},damage,PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
 ready();$('go').textContent='Kampania';applyGfx();applySound();show();
 const hot=window.claude&&window.claude.hot;
 if(hot){hot.snapshot&&hot.snapshot(()=>!camp&&(mode==='play'||mode==='pause')?{wave,score}:{});const boot=d=>{if(d&&d.wave>0){resume={wave:+d.wave,score:+d.score||0};menu('menu')}};hot.ready?hot.ready(boot):boot(hot.data)}

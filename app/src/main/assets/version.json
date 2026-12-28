@@ -1,10 +1,10 @@
 {
-  "code": 29,
-  "name": "4.8",
+  "code": 30,
+  "name": "4.9",
   "shell": 1,
-  "notes": "Nowa punktacja misji i ładunek, który nie zrywa się w locie.",
+  "notes": "Obrona okrętu: działka na pokładzie i wyrzutnie na plaży.",
   "files": {
-    "index.html": "2d1e93090995cde029c8d9c216068d10e40fb0b4ddfeb677e712fd9dbc3388cf",
+    "index.html": "b39ef5430a05142050a985469f5fac0025d6f7bdc97ebef8981f956f268183e0",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
