@@ -1,10 +1,10 @@
 {
-  "code": 32,
-  "name": "5.1",
+  "code": 33,
+  "name": "5.2",
   "shell": 1,
-  "notes": "Logo SG-Tech studio przy uruchamianiu gry.",
+  "notes": "Nowa gra, trzy zapisy kampanii, zapis automatyczny i ręczny.",
   "files": {
-    "index.html": "d95bc64d5f120d096b9cb275b75b2347a576be7f67bb3d3b05d214aaf431c8b2",
+    "index.html": "f0a08ec36369ac2417fd14fcbaf5c39328649165581b709e7fb25a55ee76031f",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
