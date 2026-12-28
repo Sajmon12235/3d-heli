@@ -244,7 +244,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:40,name:'6.0'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:41,name:'6.1'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7});
@@ -567,41 +567,48 @@ const ITEM={
 // kill: zniszcz cele z daną etykietą, save: dowieź ludzi; po wszystkim powrót na okręt
 // Ląd to SECT odcinków po STEP jednostek, od wybrzeża (0) w głąb pustyni. Co drugi jest lustrzanym odbiciem.
 // Pozycje podaje się w układzie odcinka; at() przelicza je na mapę.
+// Współrzędne w misjach zapisuj w starej skali (x od -80 do 80), at() rozciąga je na szerokość mapy.
 const STEP=160,SECT=3;let flip=0; // flip: w dżungli lustrzane są parzyste odcinki, więc układ dróg jest inny
-const at=(k,x,z)=>[(k+flip)&1?-x:x,z-STEP*k],inWorld=(w,f)=>{flip=w;const v=f();flip=0;return v};
+const WIDE=1.5,at=(k,x,z)=>[((k+flip)&1?-x:x)*WIDE,z-STEP*k],inWorld=(w,f)=>{flip=w;const v=f();flip=0;return v};
 const unit=(k,t,x,z,tag,men)=>x===undefined?[t,0,0,tag,men,k]:[t,...at(k,x,z),tag,men,k],road=(k,o)=>Object.entries(o).flatMap(([t,n])=>Array(n).fill(0).map(()=>unit(k,t)));
 const item=(k,t,x,z)=>[t,...at(k,x,z)];
 const MISSIONS=[inWorld(0,()=>(
   {name:'Desert Impact',world:0,text:'Wyrzutnie na plaży ostrzeliwują okręt: zniszcz je najpierw. Potem przebij się przez trzy linie obrony do bunkra na końcu pustyni i wróć. Bunkra i ciężkiego czołgu AH-6 nie przebije, potrzebujesz mocniejszej maszyny.',
    goals:[{t:'Obroń okręt: zniszcz wyrzutnie',tag:'shore'},{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Spal zbiorniki paliwa',tag:'depot'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz generatory',tag:'gen'},{t:'Zniszcz ciężki czołg',tag:'boss'},{t:'Zniszcz bunkier',tag:'bunk'},{t:'Dowieź ludzi na okręt',save:4}],
    set:[
+    // dodatkowe posterunki na poszerzonej mapie
+    unit(0,'tank',-46,-10),unit(0,'aa',16,-46),unit(1,'tank',-46,-12),unit(1,'aa',48,28),
     // 1: wybrzeże
-    unit(0,'shore',-52,72,'shore'),unit(0,'shore',-17,65,'shore'),unit(0,'shore',22,73,'shore'),unit(0,'shore',57,72,'shore'),unit(0,'flak',-44,71),unit(0,'flak',-9,67),unit(0,'flak',30,74),unit(0,'flak',49,71),
-    unit(0,'radar',36,38,'radar'),unit(0,'aa',29,44),unit(0,'aa',44,33),unit(0,'tank',38,31),unit(0,'aa',-20,-42),unit(0,'tank',-26,-46),unit(0,'tank',-14,-38),unit(0,'sam',40,-20),unit(0,'aa',-72,8),unit(0,'camp',0,0,'camp',3),unit(0,'aa',8,-7),...road(0,{jeep:3,truck:3,tanker:2}),
+    unit(0,'shore',-52,72,'shore'),unit(0,'shore',-17,65,'shore'),unit(0,'shore',22,73,'shore'),unit(0,'shore',57,68,'shore'),unit(0,'flak',-44,71),unit(0,'flak',-9,67),unit(0,'flak',30,74),unit(0,'flak',50,64),
+    unit(0,'radar',36,38,'radar'),unit(0,'aa',29,44),unit(0,'aa',44,33),unit(0,'tank',38,31),unit(0,'aa',-20,-42),unit(0,'tank',-26,-46),unit(0,'tank',-14,-38),unit(0,'sam',40,-20),unit(0,'aa',-72,8),unit(0,'camp',0,0,'camp',3),unit(0,'aa',8,-7),...road(0,{jeep:5,truck:4,tanker:2}),
     // 2: składy paliwa i więzienie
-    unit(1,'depot',36,38,'depot'),unit(1,'depot',72,-26,'depot'),unit(1,'prison',-60,-68,'prison',3),unit(1,'radar',-20,-42,'radar'),unit(1,'aa',30,43),unit(1,'aa',72,-18),unit(1,'aa',-52,-66),unit(1,'aa',-14,-47),unit(1,'sam',-27,-45),unit(1,'tank',40,30),unit(1,'tank',-68,-62),unit(1,'tank',-50,-72),unit(1,'tank',-14,-36),unit(1,'camp',70,62,'camp',4),unit(1,'tank',62,68),...road(1,{jeep:5,truck:3,tanker:2}),
+    unit(1,'depot',36,38,'depot'),unit(1,'depot',72,-26,'depot'),unit(1,'prison',-60,-68,'prison',3),unit(1,'radar',-20,-42,'radar'),unit(1,'aa',30,43),unit(1,'aa',72,-18),unit(1,'aa',-52,-66),unit(1,'aa',-14,-47),unit(1,'sam',-27,-45),unit(1,'tank',40,30),unit(1,'tank',-68,-62),unit(1,'tank',-50,-72),unit(1,'tank',-14,-36),unit(1,'camp',70,62,'camp',4),unit(1,'tank',62,68),...road(1,{jeep:7,truck:4,tanker:3}),
     // 3: twierdza
-    unit(2,'bunker',62,-68,'bunk',1),unit(2,'boss',50,-70,'boss'),unit(2,'gen',36,38,'gen'),unit(2,'gen',-20,-42,'gen'),unit(2,'radar',-60,-68,'radar'),unit(2,'aa',30,44),unit(2,'aa',-14,-47),unit(2,'aa',70,-60),unit(2,'sam',-72,4),unit(2,'sam',40,-20),unit(2,'sam',72,-26),unit(2,'tank',28,40),unit(2,'tank',-27,-47),unit(2,'tank',58,-60),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:3,tanker:1})],
-   items:[item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
+    unit(2,'bunker',62,-68,'bunk',1),unit(2,'boss',50,-70,'boss'),unit(2,'gen',36,38,'gen'),unit(2,'gen',-20,-42,'gen'),unit(2,'radar',-60,-68,'radar'),unit(2,'aa',30,44),unit(2,'aa',-14,-47),unit(2,'aa',70,-60),unit(2,'sam',-72,4),unit(2,'sam',40,-20),unit(2,'sam',72,-26),unit(2,'tank',28,40),unit(2,'tank',-27,-47),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:2})],
+   items:[item(2,'armor',36,-60),item(2,'armor',-46,-8),item(0,'fuel',50,14),item(0,'ammo',-14,-24),item(1,'fuel',-52,-24),item(1,'ammo',40,-52),item(2,'fuel',-52,-24),item(2,'ammo',14,8),item(2,'fuel',40,-52),
+    item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
     item(1,'fuel',14,8),item(1,'fuel',-30,-76),item(1,'ammo',-46,20),item(1,'ammo',56,-68),item(1,'armor',-72,58),item(1,'armor',10,-12),
     item(2,'fuel',14,8),item(2,'fuel',-46,20),item(2,'fuel',70,58),item(2,'ammo',-72,58),item(2,'ammo',-30,-76),item(2,'armor',70,-36),item(2,'armor',38,52)]})),
  inWorld(1,()=>(
   {name:'Jungle Strike',world:1,text:'W dżungli ukryto bazy śmigłowców szturmowych. Strącaj je w powietrzu, uważaj na szybkostrzelną artylerię na gąsienicach i zniszcz sztab na końcu doliny. Bunkra AH-6 nie przebije.',
    goals:[{t:'Zestrzel śmigłowce wroga',tag:'hind'},{t:'Zniszcz artylerię na gąsienicach',tag:'zsu'},{t:'Zniszcz lądowiska wroga',tag:'hbase'},{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Zniszcz sztab',tag:'bunk'},{t:'Dowieź ludzi na okręt',save:4}],
    set:[
+    // dodatkowe posterunki na poszerzonej mapie
+    unit(0,'tank',-46,-10),unit(0,'aa',16,-46),unit(1,'tank',-46,-12),unit(1,'aa',48,28),unit(2,'tank',-46,-12),unit(2,'aa',48,28),
     // 1: przyczółek
-    unit(0,'hbase',36,38,'hbase'),unit(0,'hind',28,26,'hind'),unit(0,'hind',-24,-30,'hind'),...[0,0].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(0,'radar',40,-20,'radar'),unit(0,'aa',-20,-42),unit(0,'tank',28,44),unit(0,'tank',-60,-68),unit(0,'camp',0,0,'camp',3),unit(0,'tank',9,-8),...road(0,{jeep:3,truck:3,tanker:2}),
+    unit(0,'hbase',36,38,'hbase'),unit(0,'hind',28,26,'hind'),unit(0,'hind',-24,-30,'hind'),...[0,0].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(0,'radar',40,-20,'radar'),unit(0,'aa',-20,-42),unit(0,'tank',28,44),unit(0,'tank',-60,-68),unit(0,'camp',0,0,'camp',3),unit(0,'tank',9,-8),...road(0,{jeep:5,truck:4,tanker:2}),
     // 2: dolina jezior
-    unit(1,'hbase',-20,-42,'hbase'),unit(1,'hind',-14,-30,'hind'),unit(1,'hind',36,20,'hind'),...[1,1].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(1,'radar',36,38,'radar'),unit(1,'sam',72,-26),unit(1,'aa',29,44),unit(1,'tank',42,31),unit(1,'tank',-60,-68),unit(1,'camp',70,62,'camp',3),unit(1,'aa',62,68),...road(1,{jeep:4,truck:3,tanker:2}),
+    unit(1,'hbase',-20,-42,'hbase'),unit(1,'hind',-14,-30,'hind'),unit(1,'hind',36,20,'hind'),...[1,1].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(1,'radar',36,38,'radar'),unit(1,'sam',72,-26),unit(1,'aa',29,44),unit(1,'tank',42,31),unit(1,'tank',-60,-68),unit(1,'camp',70,62,'camp',3),unit(1,'aa',62,68),...road(1,{jeep:6,truck:4,tanker:3}),
     // 3: sztab
-    unit(2,'bunker',62,-68,'bunk',1),unit(2,'hbase',36,38,'hbase'),unit(2,'hind',50,-50,'hind'),unit(2,'hind',28,24,'hind'),...[2,2].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(2,'sam',-20,-42),unit(2,'aa',70,-60),unit(2,'aa',54,-63),unit(2,'tank',50,-71),unit(2,'tank',28,44),unit(2,'sam',72,-26),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:4,truck:3,tanker:2})],
-   items:[item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
+    unit(2,'bunker',62,-68,'bunk',1),unit(2,'hbase',36,38,'hbase'),unit(2,'hind',50,-50,'hind'),unit(2,'hind',28,24,'hind'),...[2,2].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(2,'sam',-20,-42),unit(2,'aa',70,-60),unit(2,'aa',54,-63),unit(2,'tank',50,-71),unit(2,'tank',28,44),unit(2,'sam',72,-26),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:3})],
+   items:[item(0,'fuel',50,14),item(0,'ammo',-14,-24),item(1,'fuel',-52,-24),item(1,'ammo',40,-52),item(2,'fuel',-52,-24),item(2,'ammo',14,8),item(2,'fuel',40,-52),
+    item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
     item(1,'fuel',14,8),item(1,'fuel',-30,-76),item(1,'ammo',-46,20),item(1,'ammo',56,-68),item(1,'armor',-72,58),item(1,'armor',10,-12),
     item(2,'fuel',-46,20),item(2,'fuel',70,58),item(2,'ammo',-72,58),item(2,'ammo',-30,-76),item(2,'armor',70,-36),item(2,'armor',38,52)]}))
 ];
 
 /* ---------- world ---------- */
-const LIM=80,LIMZ=166,LIMN=-STEP*(SECT-1)-82,SEA=-.9,coast=x=>77+4*Math.sin(x*.06)+2.5*Math.sin(x*.13+1),wet=(x,z)=>z>coast(x)+3;
+const LIM=120,LIMZ=166,LIMN=-STEP*(SECT-1)-82,SEA=-.9,coast=x=>77+4*Math.sin(x*.06)+2.5*Math.sin(x*.13+1),wet=(x,z)=>z>coast(x)+3;
 const SHIP={x:4,z:152,deck:4.2},PADS=[{x:14,z:153.8,y:5.36,ship:1}];
 const overShip=(x,z,m=0)=>Math.abs(x-SHIP.x)<29+m&&Math.abs(z-SHIP.z)<7.5+m,nearIsland=(x,z)=>Math.abs(x-SHIP.x-1)<13&&Math.abs(z-SHIP.z+5.3)<6.5;
 const waves={value:0}; let seed=7; const sr=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -620,7 +627,7 @@ function setWorld(w){
   if(!worlds[w]){inWorld(w,()=>{N.length=obst.length=0;N.push(...SEC.flatMap(k=>N0.map(([x,z])=>at(k,x,z))));lakes=THEME[w].lakes.map(k=>[...at(k,-42,-33),k]);obst.push(...lakes.map(([x,z])=>({x,z,r:11})));const g=buildWorld(w,THEME[w]);worlds[w]={g,N:[...N],obst:[...obst],w}})}
   const q=worlds[w];q.g.visible=true;N.splice(0,N.length,...q.N);obst.splice(0,obst.length,...q.obst);baseObst=q.obst.length;setWorld.now=w}
 { // morze: fale liczone w shaderze, kolor zależny od odległości od brzegu i kadłuba
-    const g=new T.PlaneGeometry(420,234,140,78).rotateX(-PI/2).translate(0,SEA,179),p=g.attributes.position,col=[],C=['#f4f1dd','#63cbb8','#2a9da0','#12697a','#0e5468'].map(c=>new T.Color(c));
+    const g=new T.PlaneGeometry(520,234,172,78).rotateX(-PI/2).translate(0,SEA,179),p=g.attributes.position,col=[],C=['#f4f1dd','#63cbb8','#2a9da0','#12697a','#0e5468'].map(c=>new T.Color(c));
     for(let i=0;i<p.count;i++){p.setX(i,p.getX(i)+(sr()-.5)*1.5);p.setZ(i,p.getZ(i)+(sr()-.5)*1.5);const x=p.getX(i),z=p.getZ(i),w=z-coast(x);
       const u=w<4.5?0:w<9?1:w<17?1+(w-9)/8:Math.min(4,2+(w-17)/22);const k=Math.min(3,Math.floor(u));c0.lerpColors(C[k],C[k+1],u-k);
       const h=Math.hypot(Math.max(0,Math.abs(x-SHIP.x)-26),Math.max(0,Math.abs(z-SHIP.z)-6));if(h<4)c0.lerp(C[0],.55*(1-h/4));if(sr()<.025&&w>12)c0.lerp(C[0],.3);col.push(c0.r,c0.g,c0.b)}
@@ -635,8 +642,8 @@ function buildWorld(w,TH){
   if(jungle)for(let i=0;i<1500;i++){const g=sr();x.fillStyle=g<.5?`rgba(20,60,20,${.05+sr()*.14})`:`rgba(255,255,190,${.05+sr()*.16})`;const X=sr()*500,Y=sr()*500,h=4+sr()*9;x.beginPath();x.moveTo(X,Y+h);x.lineTo(X+3+sr()*3,Y);x.lineTo(X+7,Y+h);x.fill()}
   else for(let k=0;k<16;k++)for(const[o,c,w]of[[0,'rgba(120,50,40,.10)',9],[-8,'rgba(255,255,255,.5)',4]]){x.strokeStyle=c;x.lineWidth=w;x.beginPath();for(let i=-10;i<=522;i+=8){const y=k*32+o+9*Math.sin(i/512*PI*4+Math.sin(k*PI/8)*2);i<0?x.moveTo(i,y):x.lineTo(i,y)}x.stroke()}
   for(let i=0;i<260;i++){x.fillStyle=`rgba(110,50,40,${.08+sr()*.16})`;x.fillRect(sr()*508,sr()*508,2+sr()*3,2+sr()*2)}
-  const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(16,38.4);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;
-  const g=new T.PlaneGeometry(420,1010,84,202).rotateX(-PI/2).translate(0,0,-295),p=g.attributes.position,col=[],a=new T.Color(TH.a),b=new T.Color(TH.b),shore=new T.Color(TH.shore),deep=new T.Color(TH.deep);
+  const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(19.8,38.4);tx.colorSpace=T.SRGBColorSpace;tx.anisotropy=4;
+  const g=new T.PlaneGeometry(520,1010,104,202).rotateX(-PI/2).translate(0,0,-295),p=g.attributes.position,col=[],a=new T.Color(TH.a),b=new T.Color(TH.b),shore=new T.Color(TH.shore),deep=new T.Color(TH.deep);
   for(let i=0;i<p.count;i++){const X=p.getX(i),Z=p.getZ(i),n=.5+.28*Math.sin(X*.06+Math.sin(Z*.045)*2)+.24*Math.sin(Z*.09-X*.03);c0.lerpColors(a,b,clamp(n,0,1)).lerp(deep,clamp((-Z-90)/380,0,1)*.6);const w=Z-coast(X);if(w>-9)c0.lerp(shore,clamp((w+9)/9,0,1)*.75);if(w>0)p.setY(i,-Math.min(9,w*.28));col.push(c0.r,c0.g,c0.b)}g.computeVertexNormals();
   g.setAttribute('color',new T.Float32BufferAttribute(col,3));
   const ground=new T.Mesh(g,new T.MeshLambertMaterial({map:tx,vertexColors:true}));ground.receiveShadow=true;G.add(ground);
@@ -658,17 +665,18 @@ function buildWorld(w,TH){
   const mesa=(x,z,r,h)=>{for(const g of rings(10,[[r*1.3,0],[r*1.12,h*.3],[r*1.05,h*.42],[r*.98,h*.62],[r*.9,h]],cols,sr))rock.push(g.translate(x,0,z))};
   for(const k of SEC){
     for(const[a,b,r,h]of[[42,-3,6,4.5],[-40,38,8,6],[0,-40,5,4],[8,38,5,3.6],[-74,-22,8,6],[76,32,8,6],[30,-66,6,5],[-6,24,3.4,2.4],[-70,30,5,4],...(k?[]:[[-30,66.5,4.2,3.6]]),...(TH.lakes.includes(k)?[]:[[-42,-33,8,6.5]])]){const[x,z]=at(k,a,b),q=r*(.85+sr()*.25);mesa(x,z,q,h*(1+k*.08));obst.push({x,z,r:q*1.35})}
-    for(let z=(k?80:52)-STEP*k;z>-80-STEP*k;z-=21)for(const s of[1,-1])mesa(s*(108+sr()*9),z+sr()*6,9+sr()*5,6+sr()*9+k*1.5);
-    if(k===SECT-1)for(let x=-120;x<=120;x+=22)mesa(x+sr()*5,LIMN-30-sr()*8,10+sr()*5,9+sr()*9);
+    for(let z=(k?80:52)-STEP*k;z>-80-STEP*k;z-=21)for(const s of[1,-1])mesa(s*(LIM+29+sr()*9),z+sr()*6,9+sr()*5,6+sr()*9+k*1.5);
+    if(k===SECT-1)for(let x=-165;x<=165;x+=22)mesa(x+sr()*5,LIMN-30-sr()*8,10+sr()*5,9+sr()*9);
     G.add(mesh(merge(rock)));rock=[];
   }
 
   // keep the mission sites clear
   const site=(x,z)=>MISSIONS.some(m=>m.world===w&&[...m.set,...m.items].some(o=>(o[1]||o[2])&&Math.hypot(x-o[1],z-o[2])<(KIND[o[0]]?.fix?5.5:2.5)));
   // scattered scenery
-  const put=(geo,list)=>{const im=new T.InstancedMesh(geo,mat,list.length);im.castShadow=im.receiveShadow=true;list.forEach(([x,z,s,a],i)=>im.setMatrixAt(i,m0.compose(v0.set(x,0,z),q0.setFromEuler(e0.set(0,a,0)),v1.setScalar(s))));im.computeBoundingSphere();G.add(im)};
+  const put=(geo,all)=>{for(const list of[all.filter(p=>p[0]<-40),all.filter(p=>Math.abs(p[0])<=40),all.filter(p=>p[0]>40)])if(list.length)patch(geo,list)}; // trzy pasy, żeby nie rysować tego, czego nie widać
+  const patch=(geo,list)=>{const im=new T.InstancedMesh(geo,mat,list.length);im.castShadow=im.receiveShadow=true;list.forEach(([x,z,s,a],i)=>im.setMatrixAt(i,m0.compose(v0.set(x,0,z),q0.setFromEuler(e0.set(0,a,0)),v1.setScalar(s))));im.computeBoundingSphere();G.add(im)};
   const free=(x,z,g)=>roadDist(x,z)>g&&obst.every(o=>Math.hypot(x-o.x,z-o.z)>o.r+1);
-  const spots=(k,n,g,s0,s1)=>{const l=[];while(l.length<n){const x=(sr()-.5)*200,z=80-sr()*STEP-STEP*k;if(z<69&&free(x,z,g)&&!site(x,z))l.push([x,z,s0+sr()*(s1-s0),sr()*6.28])}return l};
+  const spots=(k,n,g,s0,s1)=>{const l=[];n=Math.round(n*1.45);while(l.length<n){const x=(sr()-.5)*284,z=80-sr()*STEP-STEP*k;if(z<69&&free(x,z,g)&&!site(x,z))l.push([x,z,s0+sr()*(s1-s0),sr()*6.28])}return l};
   const leaf=(a,l)=>loft([[0,.06,.06,0,.05],[l*.45,.32,.02,.22,.36],[l,.02,.01,-.55,-.5]],jungle?(a%2>1?'#3f8a35':'#62ab42'):a%2>1?'#5d7a3a':'#7c9442',0,4.3,0,0,a);
   const palm=merge([cyl(.13,.2,2.3,6,'#8a5a3c',.07,1.1,0,0,0,-.07),cyl(.11,.14,2.2,6,'#9c6a45',.12,3.25,0,0,0,.02),...[0,.9,1.8,2.7,3.6,4.5,5.4].map(a=>leaf(a,2.1))]);
   // village
@@ -901,7 +909,7 @@ function launchStrike(){
   $('stGo').onclick=launchStrike;$('stX').onclick=closeStrike}
 function hoist(dt,spd){ // zwolnij nad ładunkiem, żeby go zaczepić; potem możesz lecieć, ładunek już się nie zerwie
   if(winch&&!items.includes(winch))winch=null;
-  if(winch&&me.dead){const i=winch,p=i.g.position;i.x=clamp(p.x,-74,74);i.z=wet(p.x,p.z)?coast(i.x)-6:p.z;p.x=i.x;p.z=i.z;i.w=0;winch=null} // śmigłowiec spadł: ładunek zostaje na lądzie
+  if(winch&&me.dead){const i=winch,p=i.g.position;i.x=clamp(p.x,6-LIM,LIM-6);i.z=wet(p.x,p.z)?coast(i.x)-6:p.z;p.x=i.x;p.z=i.z;i.w=0;winch=null} // śmigłowiec spadł: ładunek zostaje na lądzie
   if(!winch&&mode==='play'&&!me.dead&&!me.landed&&spd<8){let bd=4.4;for(const i of items){const d=Math.hypot(i.x-me.x,i.z-me.z);if(d<bd&&!(i.kind==='man'&&me.men>=cr.men)){bd=d;winch=i}}if(winch)snd.ping()}
   for(const i of items)if(i!==winch){const p=i.g.position;p.y=Math.max(0,p.y-14*dt);i.g.rotation.y+=dt*.6}
   if(winch){const i=winch,k=i.kind,p=i.g.position;i.w+=dt/REEL;
@@ -957,8 +965,8 @@ function chart(){
   $('mName').textContent=m.name;const G=live?goals:m.goals.map(g=>({...g,n:g.save||m.set.filter(o=>o[3]===g.tag).length}));
   $('intel').innerHTML=(live?'':`<p>${m.text}</p>`)+'<ol>'+G.map((g,i)=>{const l=live?left(g):g.n;return`<li class="${l?'':'ok'}"><b>${i+1}</b><span>${g.t}</span>${g.n-l}/${g.n}</li>`}).join('')+`<li><b>${G.length+1}</b><span>Wróć na okręt</span></li></ol>`+(live?`<p>Życia: ${lives}. Na pokładzie: ${me.men}/${cr.men}. ${radarOn()?'Radary działają, więc wróg strzela z większej odległości.':''}</p>`:'');
   const c=$('chart'),w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);
-  const q=Math.min(w/500,h/535),X=(a,b)=>w/2+((a-b)*.7071-108)*q,Y=(a,b)=>h/2+((a+b)*.7071+101)*q,poly=(l,f)=>{x.beginPath();l.forEach(([a,b],i)=>i?x.lineTo(X(a,b),Y(a,b)):x.moveTo(X(a,b),Y(a,b)));if(f){x.fillStyle=f;x.fill()}},cir=(a,b,r,f)=>{x.beginPath();x.arc(X(a,b),Y(a,b),r,0,7);x.fillStyle=f;x.fill()};
-  x.fillStyle='#17606c';x.fillRect(0,0,w,h);const co=[];for(let a=-700;a<=700;a+=6)co.push([a,coast(a)]);poly([[-700,-1500],...co,[700,-1500]],jg?'#3f6d38':'#c98650');poly([[-83,LIMN-3],...co.filter(p=>Math.abs(p[0])<85),[83,LIMN-3]],jg?'#7fa957':'#e8b676');
+  const q=Math.min(w/545,h/545),X=(a,b)=>w/2+((a-b)*.7071-116)*q,Y=(a,b)=>h/2+((a+b)*.7071+112)*q,poly=(l,f)=>{x.beginPath();l.forEach(([a,b],i)=>i?x.lineTo(X(a,b),Y(a,b)):x.moveTo(X(a,b),Y(a,b)));if(f){x.fillStyle=f;x.fill()}},cir=(a,b,r,f)=>{x.beginPath();x.arc(X(a,b),Y(a,b),r,0,7);x.fillStyle=f;x.fill()};
+  x.fillStyle='#17606c';x.fillRect(0,0,w,h);const co=[];for(let a=-700;a<=700;a+=6)co.push([a,coast(a)]);poly([[-700,-1500],...co,[700,-1500]],jg?'#3f6d38':'#c98650');poly([[-LIM-3,LIMN-3],...co.filter(p=>Math.abs(p[0])<LIM+5),[LIM+3,LIMN-3]],jg?'#7fa957':'#e8b676');
   for(const o of obst.slice(0,baseObst))if(o.r>3&&o.r!==8)cir(o.x,o.z,o.r*q,o.r===11?'#2f9d9b':jg?'#4b6b3c':'#b06a45');
   x.lineCap='round';x.lineWidth=Math.max(1.6,5*q);x.strokeStyle='#755a50';for(const[a,b]of EDG){poly([N[a],N[b]]);x.stroke()}
   const S=PADS[0];poly([[S.x-37,S.z-7],[S.x+10,S.z-7],[S.x+20,S.z-1],[S.x+10,S.z+5],[S.x-37,S.z+5]],'#3a4247');
@@ -1019,7 +1027,7 @@ window.heliUpdate=u=>{upd=u;const n=u.state==='available'||u.state==='shell';$('
 function back(){if(!$('saves').hidden){closeSaves();return 1}if(!$('opt').hidden){closeOpt();return 1}if(mode==='aim'){closeStrike();return 1}if(mode==='pick'){takeCraft();return 1}if(!$('map').hidden){closeMap();return 1}if(mode==='play'){menu('pause');return 1}if(mode!=='menu'){$('mLobby').onclick();return 1}return 0}
 
 /* ---------- zapisy kampanii ---------- */
-const RUN=2,copy=o=>JSON.parse(JSON.stringify(o)); // RUN: podnieś, gdy zmieni się układ misji i stare zapisy misji przestaną pasować
+const RUN=3,copy=o=>JSON.parse(JSON.stringify(o)); // RUN: podnieś, gdy zmieni się układ misji i stare zapisy misji przestaną pasować
 const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 function writeSlots(){try{localStorage.setItem('apache-slots',JSON.stringify(slots));localStorage.setItem('apache-slot',cur);return true}catch(e){return false}}
 function syncSlot(){if(!slots[cur]){if(!stats.pts&&!stats.kills)return;slots[cur]={run:null}}Object.assign(slots[cur],{stats:copy(stats),prog:copy(prog),t:Date.now()});writeSlots()}
@@ -1159,7 +1167,7 @@ function flyFoe(f,dt){ // śmigłowiec wroga: patroluje okolicę, a gdy cię zob
   f.ang+=dt*f.dir*(hunt?.45:.3);const R=hunt?15:16,wx=(hunt?me.x:h[0])+Math.sin(f.ang)*R-f.x,wz=(hunt?me.z:h[1])+Math.cos(f.ang)*R-f.z,w=Math.hypot(wx,wz)||1,v=Math.min(k.spd,w*1.1);
   const ox=f.vx,oz=f.vz;f.vx=damp(f.vx,wx/w*v,1.5,dt);f.vz=damp(f.vz,wz/w*v,1.5,dt);
   for(const o of foes)if(o!==f&&o.k.air){const ex=f.x-o.x,ez=f.z-o.z,e=Math.hypot(ex,ez);if(e<7&&e>.01){f.vx+=ex/e*(7-e)*dt*6;f.vz+=ez/e*(7-e)*dt*6}}
-  f.x=clamp(f.x+f.vx*dt,-78,78);f.z=clamp(f.z+f.vz*dt,LIMN,coast(f.x)+14);f.sp=Math.hypot(f.vx,f.vz);f.y=9.6+Math.sin(time*1.7+f.ang)*.25;
+  f.x=clamp(f.x+f.vx*dt,2-LIM,LIM-2);f.z=clamp(f.z+f.vz*dt,LIMN,coast(f.x)+14);f.sp=Math.hypot(f.vx,f.vz);f.y=9.6+Math.sin(time*1.7+f.ang)*.25;
   f.yaw+=clamp(wrap((hunt?Math.atan2(dx,dz):Math.atan2(f.vx,f.vz))-f.yaw)*3,-2.2,2.2)*dt;
   const s=Math.sin(f.yaw),c=Math.cos(f.yaw),fw=f.vx*s+f.vz*c,sd=f.vx*c-f.vz*s;f.g.position.set(f.x,f.y,f.z);f.g.rotation.set(clamp(fw*.02,-.25,.25),f.yaw,clamp(-sd*.025,-.35,.35),'YXZ');f.top.rotation.y+=dt*29;
   if(f.hitT>0){f.hitT-=dt;f.g.scale.setScalar(1.05)}else f.g.scale.setScalar(1);
@@ -1173,7 +1181,7 @@ function driveFoe(f,dt){
   if(k.road){const n=N[f.to],p=N[f.from],l=Math.hypot(n[0]-p[0],n[1]-p[1]);f.tx=n[0]-(n[1]-p[1])/l*1.1;f.tz=n[1]+(n[0]-p[0])/l*1.1;
     if(Math.hypot(f.x-n[0],f.z-n[1])<3.2){const o=adj[f.to].filter(i=>i!==f.from),nx=o[Math.floor(rnd(o.length))];f.from=f.to;f.to=nx}}
   else if(f.stop>0)f.stop-=dt;
-  else if(Math.hypot(f.x-f.tx,f.z-f.tz)<3||(f.nav=(f.nav||0)-dt)<0){f.nav=12;f.stop=rnd(.5,3);const a=rnd(6.28);const h=f.home,R=h?9:22;f.tx=clamp((h?h[0]:f.x)+Math.cos(a)*R,-74,74);f.tz=clamp((h?h[1]:f.z)+Math.sin(a)*R,LIMN+4,68)}
+  else if(Math.hypot(f.x-f.tx,f.z-f.tz)<3||(f.nav=(f.nav||0)-dt)<0){f.nav=12;f.stop=rnd(.5,3);const a=rnd(6.28);const h=f.home,R=h?9:22;f.tx=clamp((h?h[0]:f.x)+Math.cos(a)*R,6-LIM,LIM-6);f.tz=clamp((h?h[1]:f.z)+Math.sin(a)*R,LIMN+4,68)}
   const da=wrap(Math.atan2(f.tx-f.x,f.tz-f.z)-f.yaw),go=f.stop>0?0:k.spd*Math.max(.25,Math.cos(da));
   f.sp=damp(f.sp,go,2.5,dt);if(!(f.stop>0))f.yaw+=clamp(da,-1,1)*(k.road?3.4:1.5)*dt;
   f.x+=Math.sin(f.yaw)*f.sp*dt;f.z+=Math.cos(f.yaw)*f.sp*dt;
@@ -1221,7 +1229,7 @@ function update(dt){
   }else if(me.dead){
     me.dead+=dt;me.yaw+=7*dt;me.y-=(2+me.dead*7)*dt;if(heli.visible&&rnd()<dt*40)puff(me.x,me.y,me.z,rnd(-1,1),rnd(1,3),rnd(-1,1),rnd(.4,.8),rnd(.6,1.4),FIRE,-1,1);
     if(me.y<1&&heli.visible){heli.visible=false;me.y=1;me.vx=me.vz=0;boom(me.x,1,me.z,2.4);mark(me.x,me.z,4)}
-    if(me.dead>3.2&&mode==='play'){if(camp&&--lives>0){for(let i=0;i<me.men;i++){const w=wet(me.x,me.z);drop('man',w?clamp(me.x,-70,70)+i*3:me.x+i*3,w?coast(me.x)-6:me.z+3)}shots.length=0;ready();me.flown=1;if(draw.p)draw.p.set(me.x,4,me.z);autoT=.5;banner('Nowy śmigłowiec',`Pozostałe życia: ${lives}`)}else menu('over')}
+    if(me.dead>3.2&&mode==='play'){if(camp&&--lives>0){for(let i=0;i<me.men;i++){const w=wet(me.x,me.z);drop('man',w?clamp(me.x,10-LIM,LIM-10)+i*3:me.x+i*3,w?coast(me.x)-6:me.z+3)}shots.length=0;ready();me.flown=1;if(draw.p)draw.p.set(me.x,4,me.z);autoT=.5;banner('Nowy śmigłowiec',`Pozostałe życia: ${lives}`)}else menu('over')}
   }else if(mode==='menu'){gun.rotation.set(.3,Math.sin(time*.8)*.6,0)}
   const s=Math.sin(me.yaw),c=Math.cos(me.yaw),acx=(me.vx-ox)/dt*.5+me.vx,acz=(me.vz-oz)/dt*.5+me.vz;
   me.pitch=damp(me.pitch,clamp((acx*s+acz*c)*.018,-.38,.38),5,dt);me.roll=damp(me.roll,clamp(-(acx*c-acz*s)*.02,-.42,.42),5,dt);
