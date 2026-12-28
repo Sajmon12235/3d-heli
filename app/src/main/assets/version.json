@@ -1,10 +1,10 @@
 {
-  "code": 28,
-  "name": "4.7",
+  "code": 29,
+  "name": "4.8",
   "shell": 1,
-  "notes": "Zaczepiony ładunek nie zrywa się w locie.",
+  "notes": "Nowa punktacja misji i ładunek, który nie zrywa się w locie.",
   "files": {
-    "index.html": "92efcdaf66f8a6e113b42ac65ea05bb4b27cab93676d3ae2afb1c6380b4fd73b",
+    "index.html": "2d1e93090995cde029c8d9c216068d10e40fb0b4ddfeb677e712fd9dbc3388cf",
     "three.min.js": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
   }
 }
