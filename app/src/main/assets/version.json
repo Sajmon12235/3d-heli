@@ -1,9 +1,9 @@
 {
-  "code": 53,
-  "name": "8.1",
+  "code": 54,
+  "name": "8.2",
   "shell": 1,
-  "notes": "Comanche szerszy o 18%.",
+  "notes": "Działka Apache'a i Comanche'a słabsze o 18%.",
   "files": {
-    "index.html": "012c9e9e8488555e8348d0b677d13a1048326d50b2596862b543e203231c39c1"
+    "index.html": "003317170d3a1d3c26ff007fba37796e108a14204b0eb6df1890b45f888bece1"
   }
 }
