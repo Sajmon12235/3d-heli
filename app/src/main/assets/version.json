@@ -1,9 +1,9 @@
 {
-  "code": 59,
-  "name": "8.7",
+  "code": 60,
+  "name": "8.8",
   "shell": 1,
-  "notes": "Jungle Strike ma nowy układ: rzeka, mosty i inne drogi. Wszystkie śmigłowce latają tak szybko jak AH-6.",
+  "notes": "Śmigłowce wznoszą się nad wzgórzami. Cel misji pod wskaźnikami, na czerwono.",
   "files": {
-    "index.html": "c5e93d0c2101c8364d0523873a070868b16cc323bd4b283bf94a2efba3b6a49a"
+    "index.html": "7e68b36cb69246e697c25811ac18f37fb68ab20681b62bffc8c8eaa2efdf39a0"
   }
 }
