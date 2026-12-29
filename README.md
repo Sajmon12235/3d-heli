@@ -19,7 +19,7 @@ Gra studia SG-Tech. Logo studia nie jest objęte licencjami bibliotek wymieniony
 
 Na telefonie z Androidem 8.0 lub nowszym pobierz [3d-heli.apk](https://github.com/Sajmon12235/3d-heli/releases/download/apk/3d-heli.apk), otwórz plik i zezwól na instalację z tego źródła.
 
-Od wersji 1.2 grę aktualizujesz w niej samej: lobby, przycisk **Aktualizacja**. Rekord i ustawienia zostają. Internet jest potrzebny tylko do aktualizacji.
+Gra sama sprawdza, czy jest nowa wersja. Gdy jest, przycisk w lobby miga na czerwono. Po stuknięciu widać listę zmian, a aktualizacja rusza po **OK**. Rekord i ustawienia zostają. Internet jest potrzebny tylko do aktualizacji.
 
 Plik APK instaluj ponownie tylko wtedy, gdy gra o to poprosi. Każdy APK ma nowy klucz testowy, więc najpierw trzeba odinstalować stary (rekord przepadnie).
 

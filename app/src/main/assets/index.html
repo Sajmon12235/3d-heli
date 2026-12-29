@@ -221,7 +221,12 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #go{position:relative;font-size:26px;gap:12px;padding:8px 40px}#go::before{width:34px;height:34px;background:#fff}
 #go::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(135deg,#efb13d 0 8px,#231d14 8px 16px);-webkit-mask:linear-gradient(90deg,#000 0 18px,transparent 18px calc(100% - 18px),#000 calc(100% - 18px));mask:linear-gradient(90deg,#000 0 18px,transparent 18px calc(100% - 18px),#000 calc(100% - 18px))}
 #fly,#take{font-size:20px}#take{padding:10px 16px}
-.btn.new{--p1:#6fe3d8;--p2:#3bb3a9;--p3:#257e77;--hi:#c4fff8;color:#10211f;text-shadow:none}.row>.btn.new[id^=m]:not(#mapX)::before{background:#10211f}
+.btn.new{--p1:#ff6a50;--p2:#e03a24;--p3:#a81c0c;--hi:#ffc2b4;color:#fff;animation:blink 1s ease-in-out infinite}.row>.btn.new[id^=m]:not(#mapX)::before{background:#fff}
+@keyframes blink{0%,100%{filter:none;opacity:1}50%{filter:brightness(1.55) saturate(1.2);opacity:.55}}
+#updDlg{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:12px;background:rgb(20 14 12/.72)}#updDlg[hidden]{display:none}
+#updDlg>div{display:flex;flex-direction:column;gap:10px;width:min(100%,460px);max-height:100%;padding:16px 18px;background:linear-gradient(#343a28,#1c1f15);box-shadow:inset 0 2px 0 rgb(163 170 132/.55),inset 0 -2px 0 rgb(0 0 0/.5);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+#updDlg h2{margin:0;font:400 25px/1.1 "Saira Stencil One",Impact,sans-serif;color:#efb13d}#updTxt{overflow:auto;min-height:0;font-size:16px;line-height:1.35}#updTxt p{margin:0 0 6px}#updTxt ul{margin:0 0 6px;padding-left:1.2em}#updTxt li{margin-bottom:3px}#updTxt small{display:block;font-size:14px;color:#cfc9b4}
+#updDlg .row{display:flex;gap:8px}#updDlg .btn{flex:1;min-height:46px}#updOk{--p1:#ff6a50;--p2:#e03a24;--p3:#a81c0c;--hi:#ffc2b4;color:#fff}
 #menu .col{filter:drop-shadow(0 4px 3px rgb(0 0 0/.4))}
 #rec{background:linear-gradient(#3a3f2f,#262a1e)!important;box-shadow:inset 0 2px 0 #6b7253,inset 0 -2px 0 rgb(0 0 0/.5);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 #rec div+div{border-left:2px solid rgb(0 0 0/.35);padding-left:14px}#rec dd{color:#efb13d}
@@ -251,6 +256,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 <section id="map" role="dialog" aria-label="Mapa" hidden><div class="box"><canvas id="chart"></canvas><div id="brief"><div id="pick"></div><h2 id="mName"></h2><div id="intel"></div><div class="row"><button class="btn" id="mapX">Wróć</button><button id="fly">Startuj</button></div></div></div></section>
 <section id="saves" role="dialog" aria-label="Zapisy kampanii" hidden><div class="box"><h2 id="svT"></h2><div id="svMode"></div><div id="svList"></div><button class="btn" id="svX">Wróć</button></div></section>
 <div id="toast" aria-live="polite"></div>
+<div id="updDlg" hidden role="dialog" aria-modal="true" aria-labelledby="updH"><div><h2 id="updH"></h2><div id="updTxt"></div><div class="row"><button class="btn" id="updNo">Później</button><button class="btn" id="updOk">OK</button></div></div></div>
 <section id="opt" role="dialog" aria-label="Opcje" hidden><div class="box"><div id="tabs" role="tablist"></div><div id="page"></div></div></section>
 </div>
 
@@ -263,7 +269,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:64,name:'9.2'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:65,name:'9.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,view:0,fps:0,saveMode:'auto',mute:0,master:8,music:6,sfx:10,engine:7,dev:0});
@@ -1368,7 +1374,7 @@ const introGo=()=>{introGo.on=1};window.introGo=introGo;
 addEventListener('pointerdown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});addEventListener('keydown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});
 
 function show(){const p=mode==='play';if(mode!=='menu')endIntro();setView(mode==='menu');$('hud').hidden=!p;$('menu').hidden=p;$('menu').classList.toggle('over',mode==='pause'||mode==='over'||mode==='win');document.body.classList.toggle('touch',touch);
-  const lob=mode==='menu';$('menu').classList.toggle('lob',lob);$('mLobby').hidden=lob;$('mHelp').hidden=!lob;$('mWave').hidden=!lob;$('mUpd').hidden=!lob||!APP;$('mLobby').textContent='Lobby';sure=0;const any=slots.some(Boolean);$('mNew').hidden=!lob||!any;$('mLoad').hidden=!(lob&&any||mode==='over'&&camp&&runOk(slots[cur]));$('mSave').hidden=!(mode==='pause'&&camp);$('mRow').hidden=!lob&&$('mLoad').hidden&&$('mSave').hidden;$('rec').hidden=mode==='pause';$('info').hidden=lob&&(!slots[cur]||!!resume);
+  const lob=mode==='menu';$('menu').classList.toggle('lob',lob);if(lob)setTimeout(autoUpd,0);$('mLobby').hidden=lob;$('mHelp').hidden=!lob;$('mWave').hidden=!lob;$('mUpd').hidden=!lob||!APP;$('mLobby').textContent='Lobby';sure=0;const any=slots.some(Boolean);$('mNew').hidden=!lob||!any;$('mLoad').hidden=!(lob&&any||mode==='over'&&camp&&runOk(slots[cur]));$('mSave').hidden=!(mode==='pause'&&camp);$('mRow').hidden=!lob&&$('mLoad').hidden&&$('mSave').hidden;$('rec').hidden=mode==='pause';$('info').hidden=lob&&(!slots[cur]||!!resume);
   $('mMis').hidden=!lob||!runOk(slots[cur]);
   if(lob){$('info').textContent=slots[cur]?`Zapis ${cur+1}: ${nf(stats.pts||0)} pkt`:'';if(!resume)$('go').textContent=runOk(slots[cur])?'Kontynuuj misję':slots[cur]?'Kampania':'Nowa gra'}
   $('rBest').textContent=best;$('rWave').textContent=prog.done+'/'+MISSIONS.length;$('rKill').textContent=stats.kills;
@@ -1421,7 +1427,7 @@ $('mLobby').onclick=()=>{
   if(mode==='pause'&&camp&&opts.saveMode==='manual'&&!sure){sure=1;$('mLobby').textContent='Wyjść bez zapisu?';return}
   if(mode==='pause'&&camp)autoSave();
   if(mode==='pause'&&!camp&&score>best){best=score;try{localStorage.setItem('apache-best',best)}catch(e){}}menu('menu')};
-$('mOpt').onclick=()=>openOpt('gra');$('mHelp').onclick=()=>openOpt('help');$('mUpd').onclick=()=>openOpt('upd');
+$('mOpt').onclick=()=>openOpt('gra');$('mHelp').onclick=()=>openOpt('help');$('mUpd').onclick=()=>ready4upd()?openUpd():openOpt('upd');
 
 /* ---------- options ---------- */
 const APP=window.HeliApp||null; // most do aplikacji na Androida; w przeglądarce go nie ma
@@ -1442,14 +1448,14 @@ function page(){
   else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lecą szybko i prosto w cel. AH-6 ich nie ma.'],['Ciężkie','Mają je Apache i Comanche. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
       :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.'],['Paliwo','Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota AH-6 nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obrona okrętu','Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Wyrzutni bronią działka przeciwlotnicze. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.'],['Atak z okrętu',`Niebieski przycisk${touch?'':' lub R'} zatrzymuje grę. Wskaż cel, a okręt wystrzeli 5 rakiet za ${nf(STRIKE)} punktów. Punkty odejmują się od sumy na nowe śmigłowce.`],['Śmigłowce wroga','Na radarze to różowe trójkąty. Broń celuje w nie sama, a flary mylą ich rakiety.'],['Eskorta','W Air Force Down pilnuj paska Samolot. Pojazdy strzelają do niego, chyba że podlecisz tuż obok: wtedy celują w ciebie.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Zapis','W lobby masz trzy miejsca na zapis kampanii. Tryb automatyczny zapisuje sam, w ręcznym użyj przycisku Zapisz w pauzie.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
-    h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna wersja ${esc(u.name)}. ${esc(u.notes||'')} Rekord i ustawienia zostaną.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zaktualizuj teraz':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
+    h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna jest wersja ${esc(u.name)}.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zobacz zmiany i zaktualizuj':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
   $('page').innerHTML=h;
 }
 $('opt').addEventListener('click',e=>{
   if(e.target===$('opt'))return closeOpt();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.close)return closeOpt();
   if(d.tab){tab=d.tab;page();$('page').scrollTop=0;if(tab==='upd'&&upd.state==='idle')checkUpd();return}
-  if(b.id==='updGo'){if(upd.state==='available'){upd={...upd,state:'loading'};page();APP.install()}else if(upd.state==='shell')APP.openDownload();else checkUpd();return}
+  if(b.id==='updGo'){if(ready4upd())openUpd();else checkUpd();return}
   if(!d.k)return;
   opts[d.k]=d.d?clamp(opts[d.k]+ +d.d,0,10):/^\d$/.test(d.v)?+d.v:d.v;
   if(d.k==='gfx')opts.shadow=d.v==='low'?0:1;
@@ -1457,10 +1463,24 @@ $('opt').addEventListener('click',e=>{
   page();const q=$('page').querySelector(`[data-k="${d.k}"]`+(d.d?`[data-d="${d.d}"]`:`[data-v="${d.v}"]`));if(q)q.focus({preventScroll:true});
   if(d.d){if(d.k==='engine'&&rotorG)rotorG.gain.setTargetAtTime(.42*(opts.engine/10)**1.5,ac.currentTime,.05);else if(d.k!=='music')snd.gun(cr.big)}
 });
-function checkUpd(){if(!APP)return;upd={state:'checking'};if(!$('opt').hidden)page();APP.check()}
-window.heliUpdate=u=>{upd=u;const n=u.state==='available'||u.state==='shell';$('mUpd').classList.toggle('new',n);$('mUpd').textContent=n?'Nowa wersja '+u.name:'Aktualizacja';if(!$('opt').hidden&&tab==='upd')page()};
+/* Aktualizacje sprawdzają się same: przy starcie, po powrocie do gry lub internetu i co kilka minut w lobby.
+   Instalacja rusza dopiero po OK w oknie z listą zmian. */
+const ready4upd=()=>upd.state==='available'||upd.state==='shell';let updAt=0,updKeep=null;
+function checkUpd(){if(!APP||upd.state==='loading'||upd.state==='checking'&&Date.now()-updAt<40000)return;updKeep=ready4upd()?upd:null;updAt=Date.now();upd={state:'checking'};if(!$('opt').hidden)page();APP.check()}
+function autoUpd(gap=180000){if(APP&&mode==='menu'&&$('updDlg').hidden&&Date.now()-updAt>gap)checkUpd()}
+setInterval(autoUpd,60000);addEventListener('online',()=>autoUpd(5000));document.addEventListener('visibilitychange',()=>{if(!document.hidden)autoUpd(20000)});
+const verNo=v=>String(v).split('.').reduce((a,n)=>a*1000+(+n||0),0);
+// opis to linie „9.3: tekst”; pokazuje tylko wersje nowsze od tej w telefonie
+function updNotes(t){const l=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\d+(?:\.\d+)+):\s*(.*)$/);return m?[m[1],m[2]]:['',x]}).filter(([v])=>!v||verNo(v)>verNo(GAME.name));
+  return l.map(([v,x])=>(l.length>1&&v?`<p><b>Wersja ${esc(v)}</b></p>`:'')+'<ul>'+x.split(/(?<=[.!])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>').join('')||'<p>Poprawki i ulepszenia.</p>'}
+function openUpd(){const sh=upd.state==='shell';$('updH').textContent='Nowa wersja '+upd.name;$('updTxt').innerHTML='<p>Co się zmieni:</p>'+updNotes(upd.notes)+`<small>${sh?'Ta wersja wymaga pobrania nowej aplikacji.':`Masz wersję ${esc(GAME.name)}. Punkty, śmigłowce i zapisy zostaną.`}</small>`;$('updOk').textContent='OK';$('updOk').disabled=false;$('updNo').hidden=false;$('updDlg').hidden=false;$('updOk').focus({preventScroll:true})}
+const closeUpd=()=>{if(upd.state!=='loading')$('updDlg').hidden=true};
+$('updNo').onclick=closeUpd;$('updOk').onclick=()=>{if(upd.state==='shell'){APP.openDownload();closeUpd();return}if(upd.state!=='available')return;
+  updKeep=upd;upd={...upd,state:'loading'};$('updOk').disabled=true;$('updOk').textContent='Pobieram…';$('updNo').hidden=true;if(!$('opt').hidden)page();APP.install()};
+window.heliUpdate=u=>{const was=upd.state;if(u.state==='error'&&updKeep){upd=updKeep;if(was==='loading'&&!$('updDlg').hidden){openUpd();$('updTxt').insertAdjacentHTML('afterbegin',`<p style="color:#ff9a86"><b>${esc(u.msg||'Nie udało się pobrać aktualizacji.')}</b> Naciśnij OK, aby spróbować ponownie.</p>`)}}else upd=u;
+  const n=ready4upd();$('mUpd').classList.toggle('new',n);$('mUpd').textContent=n?'Nowa wersja '+upd.name:'Aktualizacja';if(!$('opt').hidden&&tab==='upd')page()};
 // przycisk Wstecz w telefonie: 1 = obsłużony w grze, 0 = można zamknąć aplikację
-function back(){if(!$('saves').hidden){closeSaves();return 1}if(!$('opt').hidden){closeOpt();return 1}if(mode==='aim'){closeStrike();return 1}if(mode==='pick'){takeCraft();return 1}if(!$('map').hidden){closeMap();return 1}if(mode==='play'){menu('pause');return 1}if(mode!=='menu'){$('mLobby').onclick();return 1}return 0}
+function back(){if(!$('updDlg').hidden){closeUpd();return 1}if(!$('saves').hidden){closeSaves();return 1}if(!$('opt').hidden){closeOpt();return 1}if(mode==='aim'){closeStrike();return 1}if(mode==='pick'){takeCraft();return 1}if(!$('map').hidden){closeMap();return 1}if(mode==='play'){menu('pause');return 1}if(mode!=='menu'){$('mLobby').onclick();return 1}return 0}
 
 /* ---------- zapisy kampanii ---------- */
 const RUNS=[5,6,5,1],copy=o=>JSON.parse(JSON.stringify(o)); // RUN: podnieś, gdy zmieni się układ misji i stare zapisy misji przestaną pasować

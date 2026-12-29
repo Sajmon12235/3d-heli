@@ -22,7 +22,11 @@ if sys.argv[1:] == ['--sprawdz']:
 else:
     if old.get('files') not in (None, sums) and old['code'] >= int(code):
         sys.exit(f"Pliki gry się zmieniły. Podnieś numer GAME.code w index.html powyżej {old['code']}.")
+    # Historia ostatnich zmian. Gra pokazuje z niej tylko wersje nowsze od zainstalowanej.
+    log = [e for e in old.get('log', []) if e[0] != name]
+    text = ' '.join(sys.argv[1:]) or next((e[1] for e in old.get('log', []) if e[0] == name), '')
+    log = [[name, text]] + log[:7]
     new = {'code': int(code), 'name': name, 'shell': old.get('shell', 1),
-           'notes': ' '.join(sys.argv[1:]) or old.get('notes', ''), 'files': sums}
+           'notes': '\n'.join(f'{v}: {t}' for v, t in log), 'log': log, 'files': sums}
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=2) + '\n', 'utf-8')
     print('Wersja', name, 'gotowa')
