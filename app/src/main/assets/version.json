@@ -1,9 +1,9 @@
 {
-  "code": 65,
-  "name": "9.3",
+  "code": 66,
+  "name": "9.4",
   "shell": 1,
-  "notes": "9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
+  "notes": "9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
   "files": {
-    "index.html": "ef30aac2be9a778fc470bda1df815c4c14f55fce4d4aaa03557429fd185f684c"
+    "index.html": "0c940edf76375e317d43bb67cf1a70619b94f87d3931964ab4144fa398417522"
   }
 }
