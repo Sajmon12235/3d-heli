@@ -1,9 +1,9 @@
 {
-  "code": 50,
-  "name": "7.5",
+  "code": 51,
+  "name": "7.6",
   "shell": 1,
-  "notes": "Tytuł w lobby jako śmigłowiec z kręcącym się wirnikiem. Comanche szczuplejszy, Apache grubszy.",
+  "notes": "Tytuł w lobby ze stalowych, nitowanych płyt, przy samej lewej krawędzi.",
   "files": {
-    "index.html": "f49ba970063efaa54cae3ce6c6101fd63cf306c8dc02c3fad4be2edde5027522"
+    "index.html": "e909a2b5a9f4ff6213dd7b8f4ff79a7a8bdcc5645148550789a921f8560856d5"
   }
 }
