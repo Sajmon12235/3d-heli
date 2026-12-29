@@ -1,9 +1,9 @@
 {
-  "code": 54,
-  "name": "8.2",
+  "code": 55,
+  "name": "8.3",
   "shell": 1,
-  "notes": "Działka Apache'a i Comanche'a słabsze o 18%.",
+  "notes": "City Hit (dawniej City Impact) z nowym bossem: Behemot, czołg na czterech gąsienicach z laserem.",
   "files": {
-    "index.html": "003317170d3a1d3c26ff007fba37796e108a14204b0eb6df1890b45f888bece1"
+    "index.html": "9399cc982d1738ee3117eb001f58ea0e743f127abe268d01e589a6412b78e6b6"
   }
 }
