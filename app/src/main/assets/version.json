@@ -1,9 +1,9 @@
 {
-  "code": 66,
-  "name": "9.4",
+  "code": 67,
+  "name": "9.5",
   "shell": 1,
-  "notes": "9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
+  "notes": "9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
   "files": {
-    "index.html": "0c940edf76375e317d43bb67cf1a70619b94f87d3931964ab4144fa398417522"
+    "index.html": "3fd96a578ed5184086c0e572c92f500aac3fb3f1b2efec405092a1267690a608"
   }
 }
