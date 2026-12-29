@@ -1,9 +1,9 @@
 {
-  "code": 47,
-  "name": "7.2",
+  "code": 48,
+  "name": "7.3",
   "shell": 1,
-  "notes": "Bossowie na środku końca planszy. Comanche szerszy i szary.",
+  "notes": "Comanche smuklejszy o 20%, Apache szerszy o 27%.",
   "files": {
-    "index.html": "f643976030ddf834a03b89b77ece188c4e52a9b2bc657ac04df25994060bd5fc"
+    "index.html": "7cca420c3cf8f0c2b61d85c2a02868ffa2870df0033960377ee28b958a0a7f82"
   }
 }

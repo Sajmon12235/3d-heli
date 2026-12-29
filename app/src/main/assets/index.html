@@ -246,7 +246,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:47,name:'7.2'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:48,name:'7.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
@@ -395,6 +395,7 @@ arotor.add(mesh(merge([cyl(.2,.2,.14,8,AP.k),...[0,1,2,3].flatMap(i=>{const a=i*
 const adisc=disc.clone();adisc.material=disc.material;arotor.add(adisc);
 const atail=new T.Group();atail.position.set(.16,1.75,-6.4);apa.add(atail);
 atail.add(mesh(merge([box(.04,1.7,.14,AP.k),box(.04,.14,1.7,AP.k)])));
+{const g=apa.children[0].geometry;g.scale(1.27,1,1);g.computeVertexNormals();atail.position.x*=1.27;agun.scale.x=1.27} // Apache szerszy o 27%, wirnik zostaje okrągły
 apa.scale.setScalar(.94);
 
 /* ---------- Comanche: kanciasty kadłub z krawędzią na bokach, śmigło ogonowe w obudowie, pięć łopat ---------- */
@@ -424,8 +425,8 @@ const com=new T.Group(),crotor=new T.Group(),ctail=new T.Group(),cgun=new T.Grou
   const d=disc.clone();d.material=disc.material;crotor.add(d);
   ctail.position.set(0,.72,-6);com.add(ctail);ctail.add(mesh(merge([0,1,2,3].map(i=>box(.05,1.3,.13,L.c,0,0,0,i*PI/4)))));
   cgun.position.set(0,-.72,2.8);com.add(cgun);cgun.add(mesh(merge([box(.24,.2,.3,L.k),...[-.05,.05].map(x=>cyl(.045,.045,1.2,6,L.k,x,-.02,.7,PI/2)),box(.2,.1,.12,L.r,0,-.02,1.2)])));
-  // sylwetka: kadłub sporo szerszy i trochę wyższy, skrzydełka odsunięte na boki; obudowa śmigła ogonowego zostaje okrągła
-  const F=1.8,tall=z=>1+.16*clamp((z+5.2)/1.6,0,1),g=com.children[0].geometry,p=g.attributes.position;
+  // sylwetka: kadłub szerszy i trochę wyższy, skrzydełka odsunięte na boki; obudowa śmigła ogonowego zostaje okrągła
+  const F=1.44,tall=z=>1+.16*clamp((z+5.2)/1.6,0,1),g=com.children[0].geometry,p=g.attributes.position;
   for(let i=0;i<p.count;i++){const x=p.getX(i),a=Math.abs(x),z=p.getZ(i);p.setXYZ(i,Math.sign(x)*(a<.8?a*F:a+.8*(F-1)),p.getY(i)*tall(z),z)}
   g.computeVertexNormals();crotor.position.y*=1.16;cgun.position.y*=1.16;cgun.scale.setScalar(1.25);
   com.scale.setScalar(.9);
@@ -1278,11 +1279,11 @@ function shoot(){
   puff(muz.x,muz.y,muz.z,d.x*4,d.y*4,d.z*4,cr.big?.6:.3,cr.big?.1:.07,[FIRE[0],FIRE[1]]);snd.gun(cr.big);
 }
 function hydra(){
-  if(mode!=='play'||me.dead||me.hy<1||me.rt>0)return;me.hy--;me.rt=.16;me.side*=-1;vib(15);const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*(cr===CRAFT.rah?1.6:1.03),x=me.x+c*o,y=me.y-.3,z=me.z-s*o;
+  if(mode!=='play'||me.dead||me.hy<1||me.rt>0)return;me.hy--;me.rt=.16;me.side*=-1;vib(15);const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*(cr===CRAFT.ah64?1.34:cr===CRAFT.rah?1.2:1.03),x=me.x+c*o,y=me.y-.3,z=me.z-s*o;
   v1.set(aim.x+rnd(-.5,.5)-x,(altOf(lock||{})||1)-y,aim.z+rnd(-.5,.5)-z).normalize();shots.push({k:'h',x,y,z,vx:v1.x*52,vy:v1.y*52,vz:v1.z*52,t:1.6});snd.rocket();
 }
 function rocket(){
-  if(mode!=='play'||me.dead||me.rk<1||me.rt>0)return;me.rk--;me.rt=.22;vib(25);me.side*=-1;const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*1.5;
+  if(mode!=='play'||me.dead||me.rk<1||me.rt>0)return;me.rk--;me.rt=.22;vib(25);me.side*=-1;const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*(cr===CRAFT.ah64?2.1:1.5);
   shots.push({k:'r',x:me.x+c*o,y:me.y-.4,z:me.z-s*o,vx:s*16,vy:-1,vz:c*16,t:4,sp:18,f:lock,ax:aim.x,az:aim.z});snd.rocket();
 }
 function flare(){if(mode!=='play'||me.dead||me.fl>0)return;me.fl=7;for(let i=0;i<8;i++){const a=i/8*PI*2;flares.push({x:me.x,y:me.y-.5,z:me.z,vx:Math.cos(a)*9+me.vx*.4,vy:3,vz:Math.sin(a)*9+me.vz*.4,t:2.2})}for(const s of shots)if(s.k==='s')s.fl=flares[flares.length-1-Math.floor(rnd(8))];snd.n(3000,.5,.2,'bandpass',900)}
