@@ -246,7 +246,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:46,name:'7.1'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:47,name:'7.2'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
@@ -400,7 +400,7 @@ apa.scale.setScalar(.94);
 /* ---------- Comanche: kanciasty kadłub z krawędzią na bokach, śmigło ogonowe w obudowie, pięć łopat ---------- */
 const com=new T.Group(),crotor=new T.Group(),ctail=new T.Group(),cgun=new T.Group();tilt.add(com);
 {
-  const L={a:'#5d5b45',b:'#434233',c:'#74725a',k:'#1f201b',g:'#1e4450',gl:'#86c3cf',r:'#e23a2c'};
+  const L={a:'#7d848a',b:'#575e65',c:'#a0a7ac',k:'#1d2023',g:'#1e4450',gl:'#86c3cf',r:'#e23a2c'}; // szary
   // z, połowa szerokości, dół, krawędź, góra
   const Q=[[3.65,.07,-.22,-.1,0],[3.05,.36,-.52,-.05,.2],[2,.6,-.74,0,.5],[.5,.76,-.8,.08,.95],[-1,.78,-.74,.12,1.05],[-2.4,.54,-.42,.22,.9],[-4.2,.32,.02,.38,.72],[-5.4,.2,.3,.6,.85]];
   com.add(mesh(merge([
@@ -424,6 +424,10 @@ const com=new T.Group(),crotor=new T.Group(),ctail=new T.Group(),cgun=new T.Grou
   const d=disc.clone();d.material=disc.material;crotor.add(d);
   ctail.position.set(0,.72,-6);com.add(ctail);ctail.add(mesh(merge([0,1,2,3].map(i=>box(.05,1.3,.13,L.c,0,0,0,i*PI/4)))));
   cgun.position.set(0,-.72,2.8);com.add(cgun);cgun.add(mesh(merge([box(.24,.2,.3,L.k),...[-.05,.05].map(x=>cyl(.045,.045,1.2,6,L.k,x,-.02,.7,PI/2)),box(.2,.1,.12,L.r,0,-.02,1.2)])));
+  // sylwetka: kadłub sporo szerszy i trochę wyższy, skrzydełka odsunięte na boki; obudowa śmigła ogonowego zostaje okrągła
+  const F=1.8,tall=z=>1+.16*clamp((z+5.2)/1.6,0,1),g=com.children[0].geometry,p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const x=p.getX(i),a=Math.abs(x),z=p.getZ(i);p.setXYZ(i,Math.sign(x)*(a<.8?a*F:a+.8*(F-1)),p.getY(i)*tall(z),z)}
+  g.computeVertexNormals();crotor.position.y*=1.16;cgun.position.y*=1.16;cgun.scale.setScalar(1.25);
   com.scale.setScalar(.9);
 }
 
@@ -650,7 +654,7 @@ const MISSIONS=[inWorld(0,()=>(
     // 2: składy paliwa i więzienie
     unit(1,'depot',36,38,'depot'),unit(1,'depot',72,-26,'depot'),unit(1,'prison',-60,-68,'prison',3),unit(1,'radar',-20,-42,'radar'),unit(1,'aa',30,43),unit(1,'aa',72,-18),unit(1,'aa',-52,-66),unit(1,'aa',-14,-47),unit(1,'sam',-27,-45),unit(1,'tank',40,30),unit(1,'tank',-68,-62),unit(1,'tank',-50,-72),unit(1,'tank',-14,-36),unit(1,'camp',70,62,'camp',4),unit(1,'tank',62,68),...road(1,{jeep:7,truck:4,tanker:3}),
     // 3: twierdza
-    unit(2,'fort',62,-71,'fort'),...[[-7,-7.5],[7,-7.5],[-7,7.5],[7,7.5]].map(([a,b])=>unit(2,'fgun',62+a,-71+b,'tur')),unit(2,'frak',62,-59.500,'tur'),unit(2,'frak',70.5,-71,'tur'),unit(2,'boss',42,-64),unit(2,'gen',36,38,'gen'),unit(2,'gen',-20,-42,'gen'),unit(2,'radar',-60,-68,'radar'),unit(2,'aa',30,44),unit(2,'aa',-14,-47),unit(2,'sam',-72,4),unit(2,'sam',40,-20),unit(2,'sam',72,-26),unit(2,'tank',28,40),unit(2,'tank',-27,-47),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:2})],
+    unit(2,'fort',0,-72,'fort'),...[[-7,-7.5],[7,-7.5],[-7,7.5],[7,7.5]].map(([a,b])=>unit(2,'fgun',a,-72+b,'tur')),unit(2,'frak',0,-60.5,'tur'),unit(2,'frak',8.5,-72,'tur'),unit(2,'boss',-24,-68),unit(2,'gen',36,38,'gen'),unit(2,'gen',-20,-42,'gen'),unit(2,'radar',-60,-68,'radar'),unit(2,'aa',30,44),unit(2,'aa',-13,-41),unit(2,'sam',-72,4),unit(2,'sam',40,-20),unit(2,'sam',72,-26),unit(2,'tank',28,40),unit(2,'tank',-28,-36),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:2})],
    items:[item(2,'armor',36,-60),item(2,'armor',-46,-8),item(0,'fuel',50,14),item(0,'ammo',-14,-24),item(1,'fuel',-52,-24),item(1,'ammo',40,-52),item(2,'fuel',-52,-24),item(2,'ammo',14,8),item(2,'fuel',40,-52),
     item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
     item(1,'fuel',14,8),item(1,'fuel',-30,-76),item(1,'ammo',-46,20),item(1,'ammo',56,-68),item(1,'armor',-72,58),item(1,'armor',10,-12),
@@ -666,7 +670,7 @@ const MISSIONS=[inWorld(0,()=>(
     // 2: dolina jezior
     unit(1,'hbase',-20,-42,'hbase'),unit(1,'hind',-14,-30,'hind'),unit(1,'hind',36,20,'hind'),...[1,1].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(1,'radar',36,38,'radar'),unit(1,'sam',72,-26),unit(1,'aa',29,44),unit(1,'tank',42,31),unit(1,'tank',-60,-68),unit(1,'camp',70,62,'camp',3),unit(1,'aa',62,68),...road(1,{jeep:6,truck:4,tanker:3}),
     // 3: sztab
-    unit(2,'mega',62,-69,'mega'),unit(2,'hbase',36,38,'hbase'),unit(2,'hind',50,-50,'hind'),unit(2,'hind',28,24,'hind'),...[2,2].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(2,'sam',-20,-42),unit(2,'aa',76,-58),unit(2,'aa',46,-60),unit(2,'tank',42,-70),unit(2,'tank',28,44),unit(2,'sam',72,-26),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:3})],
+    unit(2,'mega',0,-70,'mega'),unit(2,'hbase',36,38,'hbase'),unit(2,'hind',32,-42,'hind'),unit(2,'hind',28,24,'hind'),...[2,2].map(k=>unit(k,'zsu',undefined,0,'zsu')),unit(2,'sam',-20,-42),unit(2,'aa',17,-65),unit(2,'aa',-17,-65),unit(2,'tank',-24,-72),unit(2,'tank',28,44),unit(2,'sam',72,-26),unit(2,'camp',0,0,'camp',4),unit(2,'aa',-9,-6),...road(2,{jeep:6,truck:4,tanker:3})],
    items:[item(0,'fuel',50,14),item(0,'ammo',-14,-24),item(1,'fuel',-52,-24),item(1,'ammo',40,-52),item(2,'fuel',-52,-24),item(2,'ammo',14,8),item(2,'fuel',40,-52),
     item(0,'fuel',-46,20),item(0,'fuel',56,-70),item(0,'ammo',72,-28),item(0,'armor',-28,-76),
     item(1,'fuel',14,8),item(1,'fuel',-30,-76),item(1,'ammo',-46,20),item(1,'ammo',56,-68),item(1,'armor',-72,58),item(1,'armor',10,-12),
@@ -680,7 +684,7 @@ const MISSIONS=[inWorld(0,()=>(
     // 2: śródmieście
     unit(1,'prison',40,-26,'prison',3),unit(1,'aa',49,-26),unit(1,'tank',30,-26),unit(1,'tos',0,27,'mlrs'),unit(1,'radar',0,-26,'radar'),unit(1,'aa',8,-26),unit(1,'dump',40,27,'dump'),unit(1,'aa',33,24),unit(1,'sam',48,28),unit(1,'camp',-40,27,'camp',4),unit(1,'aa',-32,24),...[1,1,1].map(k=>unit(k,'grad',undefined,0,'mlrs')),...road(1,{zsu:2,jeep:5,truck:4,tanker:3}),
     // 3: dzielnica rządowa
-    unit(2,'bunker',40,-68,'bunk',1),unit(2,'boss',27,-68,'boss'),unit(2,'boss',40,-22,'boss'),unit(2,'aa',50,-68),unit(2,'tos',40,27,'mlrs'),unit(2,'tos',0,-26,'mlrs'),unit(2,'dump',-41,27,'dump'),unit(2,'aa',-33,24),unit(2,'radar',0,27,'radar'),unit(2,'camp',0,-68,'camp',4),unit(2,'aa',8,-62),unit(2,'sam',49,-30),unit(2,'grad',undefined,0,'mlrs'),unit(2,'grad',undefined,0,'mlrs'),unit(2,'grad',undefined,0,'mlrs'),...road(2,{zsu:2,jeep:5,truck:4,tanker:3})],
+    unit(2,'bunker',0,-68,'bunk',1),unit(2,'boss',-13,-68,'boss'),unit(2,'boss',0,-22,'boss'),unit(2,'aa',11,-68),unit(2,'tos',40,27,'mlrs'),unit(2,'tos',40,-24,'mlrs'),unit(2,'dump',-41,27,'dump'),unit(2,'aa',-33,24),unit(2,'radar',0,27,'radar'),unit(2,'camp',40,-68,'camp',4),unit(2,'aa',48,-64),unit(2,'sam',49,-30),unit(2,'grad',undefined,0,'mlrs'),unit(2,'grad',undefined,0,'mlrs'),unit(2,'grad',undefined,0,'mlrs'),...road(2,{zsu:2,jeep:5,truck:4,tanker:3})],
    items:[item(0,'fuel',-72,14),item(0,'fuel',72,-20),item(0,'fuel',8,-79),item(0,'ammo',72,28),item(0,'ammo',-72,-40),item(0,'armor',14,-26),item(0,'armor',40,-79),
     item(1,'fuel',-72,14),item(1,'fuel',72,-20),item(1,'fuel',8,-79),item(1,'ammo',72,28),item(1,'ammo',-72,-40),item(1,'ammo',-14,27),item(1,'armor',-13,-26),item(1,'armor',40,-79),
     item(2,'fuel',-72,14),item(2,'fuel',72,-14),item(2,'fuel',-40,-70),item(2,'ammo',72,28),item(2,'ammo',-72,-40),item(2,'ammo',14,27),item(2,'armor',-13,-26),item(2,'armor',72,-44),item(2,'armor',14,-26)]}))
@@ -708,7 +712,7 @@ const worlds=[];
 function setWorld(w){
   for(const q of worlds)if(q)q.g.visible=false;
   setRoads(w);
-  if(!worlds[w]){inWorld(w,()=>{N.length=obst.length=0;N.push(...SEC.flatMap(k=>(w===2?CN:N0).map(([x,z])=>at(k,x,z))));lakes=THEME[w].lakes.map(k=>[...at(k,...(w===2?[-40,-26]:[-42,-33])),k]);obst.push(...lakes.map(([x,z])=>({x,z,r:11})));const g=buildWorld(w,THEME[w]);worlds[w]={g,N:[...N],obst:[...obst],w}})}
+  if(!worlds[w]){inWorld(w,()=>{N.length=obst.length=0;N.push(...SEC.flatMap(k=>(w===2?CN:N0).map(([x,z])=>at(k,x,w<2&&k===SECT-1&&z===-62?-52:z))));lakes=THEME[w].lakes.map(k=>[...at(k,...(w===2?[-40,-26]:[-42,-33])),k]);obst.push(...lakes.map(([x,z])=>({x,z,r:11})));const g=buildWorld(w,THEME[w]);worlds[w]={g,N:[...N],obst:[...obst],w}})}
   const q=worlds[w];q.g.visible=true;N.splice(0,N.length,...q.N);obst.splice(0,obst.length,...q.obst);baseObst=q.obst.length;setWorld.now=w}
 { // morze: fale liczone w shaderze, kolor zależny od odległości od brzegu i kadłuba
     const g=new T.PlaneGeometry(520,234,172,78).rotateX(-PI/2).translate(0,SEA,179),p=g.attributes.position,col=[],C=['#f4f1dd','#63cbb8','#2a9da0','#12697a','#0e5468'].map(c=>new T.Color(c));
@@ -758,7 +762,7 @@ function buildWorld(w,TH){
   let rock=[];const cols=TH.rock;
   const mesa=(x,z,r,h)=>{for(const g of rings(10,[[r*1.3,0],[r*1.12,h*.3],[r*1.05,h*.42],[r*.98,h*.62],[r*.9,h]],cols,sr))rock.push(g.translate(x,0,z))};
   if(!city)for(const k of SEC){
-    for(const[a,b,r,h]of[[42,-3,6,4.5],[-40,38,8,6],[0,-40,5,4],[8,38,5,3.6],[-74,-22,8,6],[76,32,8,6],[30,-66,6,5],[-6,24,3.4,2.4],[-70,30,5,4],...(k?[]:[[-30,66.5,4.2,3.6]]),...(TH.lakes.includes(k)?[]:[[-42,-33,8,6.5]])]){const[x,z]=at(k,a,b),q=r*(.85+sr()*.25);mesa(x,z,q,h*(1+k*.08));obst.push({x,z,r:q*1.35})}
+    for(const[a,b,r,h]of[[42,-3,6,4.5],[-40,38,8,6],...(k===SECT-1?[]:[[0,-40,5,4]]),[8,38,5,3.6],[-74,-22,8,6],[76,32,8,6],[30,-66,6,5],[-6,24,3.4,2.4],[-70,30,5,4],...(k?[]:[[-30,66.5,4.2,3.6]]),...(TH.lakes.includes(k)?[]:[[-42,-33,8,6.5]])]){const[x,z]=at(k,a,b),q=r*(.85+sr()*.25);mesa(x,z,q,h*(1+k*.08));obst.push({x,z,r:q*1.35})}
     for(let z=(k?80:52)-STEP*k;z>-80-STEP*k;z-=21)for(const s of[1,-1])mesa(s*(LIM+29+sr()*9),z+sr()*6,9+sr()*5,6+sr()*9+k*1.5);
     if(k===SECT-1)for(let x=-165;x<=165;x+=22)mesa(x+sr()*5,LIMN-30-sr()*8,10+sr()*5,9+sr()*9);
     G.add(mesh(merge(rock)));rock=[];
@@ -1171,7 +1175,7 @@ window.heliUpdate=u=>{upd=u;const n=u.state==='available'||u.state==='shell';$('
 function back(){if(!$('saves').hidden){closeSaves();return 1}if(!$('opt').hidden){closeOpt();return 1}if(mode==='aim'){closeStrike();return 1}if(mode==='pick'){takeCraft();return 1}if(!$('map').hidden){closeMap();return 1}if(mode==='play'){menu('pause');return 1}if(mode!=='menu'){$('mLobby').onclick();return 1}return 0}
 
 /* ---------- zapisy kampanii ---------- */
-const RUNS=[4,4,3],copy=o=>JSON.parse(JSON.stringify(o)); // RUN: podnieś, gdy zmieni się układ misji i stare zapisy misji przestaną pasować
+const RUNS=[5,5,4],copy=o=>JSON.parse(JSON.stringify(o)); // RUN: podnieś, gdy zmieni się układ misji i stare zapisy misji przestaną pasować
 const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
 function writeSlots(){try{localStorage.setItem('apache-slots',JSON.stringify(slots));localStorage.setItem('apache-slot',cur);return true}catch(e){return false}}
 function syncSlot(){if(!slots[cur]){if(!stats.pts&&!stats.kills)return;slots[cur]={run:null}}Object.assign(slots[cur],{stats:copy(stats),prog:copy(prog),t:Date.now()});writeSlots()}
@@ -1274,7 +1278,7 @@ function shoot(){
   puff(muz.x,muz.y,muz.z,d.x*4,d.y*4,d.z*4,cr.big?.6:.3,cr.big?.1:.07,[FIRE[0],FIRE[1]]);snd.gun(cr.big);
 }
 function hydra(){
-  if(mode!=='play'||me.dead||me.hy<1||me.rt>0)return;me.hy--;me.rt=.16;me.side*=-1;vib(15);const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*1.03,x=me.x+c*o,y=me.y-.3,z=me.z-s*o;
+  if(mode!=='play'||me.dead||me.hy<1||me.rt>0)return;me.hy--;me.rt=.16;me.side*=-1;vib(15);const s=Math.sin(me.yaw),c=Math.cos(me.yaw),o=me.side*(cr===CRAFT.rah?1.6:1.03),x=me.x+c*o,y=me.y-.3,z=me.z-s*o;
   v1.set(aim.x+rnd(-.5,.5)-x,(altOf(lock||{})||1)-y,aim.z+rnd(-.5,.5)-z).normalize();shots.push({k:'h',x,y,z,vx:v1.x*52,vy:v1.y*52,vz:v1.z*52,t:1.6});snd.rocket();
 }
 function rocket(){
