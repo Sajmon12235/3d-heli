@@ -1,9 +1,9 @@
 {
-  "code": 48,
-  "name": "7.3",
+  "code": 49,
+  "name": "7.4",
   "shell": 1,
-  "notes": "Comanche smuklejszy o 20%, Apache szerszy o 27%.",
+  "notes": "Nowe logo SG-Tech studio z napisem presents. Większy, podziurawiony kulami tytuł i mniejsze przyciski w lobby.",
   "files": {
-    "index.html": "7cca420c3cf8f0c2b61d85c2a02868ffa2870df0033960377ee28b958a0a7f82"
+    "index.html": "e308bf97cc0ef1e58f5f4cc203695e6e0fb6065122b7412ea079d31586648aeb"
   }
 }
