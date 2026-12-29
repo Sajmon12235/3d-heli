@@ -1,9 +1,9 @@
 {
-  "code": 60,
-  "name": "8.8",
+  "code": 61,
+  "name": "8.9",
   "shell": 1,
-  "notes": "Śmigłowce wznoszą się nad wzgórzami. Cel misji pod wskaźnikami, na czerwono.",
+  "notes": "Nowy, niższy dźwięk działka Apache'a i Comanche'a.",
   "files": {
-    "index.html": "7e68b36cb69246e697c25811ac18f37fb68ab20681b62bffc8c8eaa2efdf39a0"
+    "index.html": "b40b3c6ce59d1b2b69f2ce2fef69d8ef728228bb88c32303d88d07ec3ee1c64b"
   }
 }

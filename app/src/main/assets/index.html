@@ -263,7 +263,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:60,name:'8.8'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:61,name:'8.9'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,view:0,fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
@@ -1069,14 +1069,28 @@ function rotorLoop(ctx){
     top=Math.max(top,Math.abs(d[i]))}
   for(let i=0;i<n;i++)d[i]*=.8/top;return b;
 }
+// Wystrzał działka 30 mm, liczony raz przy starcie: trzask wylotowy, niski huk, praca zamka i echo od terenu.
+// Nasycenie (tanh) dodaje huku wyższe składowe, dzięki którym słychać go też z małego głośnika telefonu.
+function cannonShot(ctx){
+  const sr=ctx.sampleRate,n=Math.floor(sr*.62),b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0),q=f=>1-Math.exp(-2*PI*f/sr);
+  let l1=0,l2=0,m1=0,m2=0,e1=0,e2=0,ph=0,top=0;const v=.94+Math.random()*.12,slap=.085+Math.random()*.03;
+  for(let i=0;i<n;i++){const t=i/sr,w=Math.random()*2-1,at=Math.min(1,t/.0012);
+    ph+=2*PI*v*(64+150*Math.exp(-t/.02))/sr;const boom=Math.sin(ph)*Math.exp(-t/.05)+.6*Math.sin(ph*2.02)*Math.exp(-t/.05);
+    const kb=q(380+1700*Math.exp(-t/.02));l1+=(w-l1)*kb;l2+=(l1-l2)*kb;const blast=l2*Math.exp(-t/.06)*5.2;
+    const km=q(3200);m1+=(w-m1)*km;const crack=(m1-l1*.5)*Math.exp(-t/.007)*1.1;
+    const u=t-.052,bolt=u>0?(Math.sin(2*PI*640*v*u)+.6*Math.sin(2*PI*1130*v*u))*Math.exp(-u/.012)*.07:0;
+    const ke=q(230);e1+=(w-e1)*ke;e2+=(e1-e2)*ke;const echo=e2*((t>.02?Math.exp(-(t-.02)/.16)*.9:0)+(t>slap?Math.exp(-(t-slap)/.11)*1.1:0));
+    d[i]=Math.tanh((boom*.95+blast+crack)*at*2.3)*.8+bolt+echo;d[i]*=Math.min(1,(n-i)/(sr*.05));top=Math.max(top,Math.abs(d[i]))}
+  for(let i=0;i<n;i++)d[i]*=.95/top;return b;
+}
 const snd={
   init(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
     master=ac.createGain();master.connect(ac.destination);sfx=ac.createGain();sfx.connect(master);applySound();
-    noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    this.shots=[0,1,2,3].map(()=>cannonShot(ac));noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     rotorS=ac.createBufferSource();rotorS.buffer=rotorLoop(ac);rotorS.loop=true;rotorG=ac.createGain();rotorG.gain.value=0;rotorS.connect(rotorG).connect(master);rotorS.start();ac.resume()}, // na Androidzie nowy kontekst bywa uśpiony, więc trzeba go obudzić od razu
   n(freq,dur,vol,type='lowpass',end=freq){if(!ac||muted||vol<.01)return;const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=type;const t=ac.currentTime;f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(end,t+dur);const g=ac.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(sfx);s.start(t,rnd(.5),dur)},
   tone(f,dur,vol,type='square',e=f){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(e,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(sfx);o.start();o.stop(t+dur)},
-  gun(big){if(big){this.n(900,.16,.34,'lowpass',120);this.tone(95,.12,.12,'square',38);return}this.n(1500,.08,.22,'lowpass',300);this.tone(150,.05,.07,'square',60)},
+  gun(big){if(big){if(!ac||muted)return;const s=ac.createBufferSource(),g=ac.createGain();this.i=((this.i||0)+1+Math.floor(rnd(3)))%4;s.buffer=this.shots[this.i];s.playbackRate.value=rnd(.96,1.04);g.gain.value=rnd(.44,.5);s.connect(g).connect(sfx);s.start();return}this.n(1500,.08,.22,'lowpass',300);this.tone(150,.05,.07,'square',60)},
   boom(k,d){const v=clamp(1-d/70,.1,1)*.55*Math.min(1.3,k);this.n(900,.9*k**.5,v,'lowpass',50);this.tone(90,.4,v*.5,'sine',30)},
   rocket(){this.n(700,.7,.25,'bandpass',2600)},ping(){this.tone(880,.09,.05)},good(){[523,659,784].forEach((f,i)=>setTimeout(()=>this.tone(f,.18,.07,'triangle'),i*90))},hit(){this.n(2600,.09,.2,'bandpass',900)}
 };
@@ -1362,7 +1376,7 @@ $('opt').addEventListener('click',e=>{
   if(d.k==='gfx')opts.shadow=d.v==='low'?0:1;
   save('apache-opts',opts);applyGfx();snd.init();applySound();if(d.k==='vib')vib(40);if(d.k==='dev'){dropDev();craft();save('apache-stats',stats);if(mode==='pause')show();else if(mode==='menu')menu('menu')}
   page();const q=$('page').querySelector(`[data-k="${d.k}"]`+(d.d?`[data-d="${d.d}"]`:`[data-v="${d.v}"]`));if(q)q.focus({preventScroll:true});
-  if(d.d){if(d.k==='engine'&&rotorG)rotorG.gain.setTargetAtTime(.42*(opts.engine/10)**1.5,ac.currentTime,.05);else snd.gun()}
+  if(d.d){if(d.k==='engine'&&rotorG)rotorG.gain.setTargetAtTime(.42*(opts.engine/10)**1.5,ac.currentTime,.05);else snd.gun(cr.big)}
 });
 function checkUpd(){if(!APP)return;upd={state:'checking'};if(!$('opt').hidden)page();APP.check()}
 window.heliUpdate=u=>{upd=u;const n=u.state==='available'||u.state==='shell';$('mUpd').classList.toggle('new',n);$('mUpd').textContent=n?'Nowa wersja '+u.name:'Aktualizacja';if(!$('opt').hidden&&tab==='upd')page()};
@@ -1718,7 +1732,7 @@ function frame(t){
   if(rotorG){const t=ac.currentTime;rotorG.gain.setTargetAtTime(mode!=='play'||!heli.visible?0:.42*(opts.engine/10)**1.5*(.35+me.spin*.65),t,.12);rotorS.playbackRate.setTargetAtTime((.55+.45*me.spin)*cr.hum*(1+Math.min(1,Math.hypot(me.vx,me.vz)/cr.spd)*.06),t,.2)}
   if(raw<.2&&++cnt){slow+=raw;if(cnt===70){const avg=slow/cnt;cnt=slow=0;if($('fps').textContent=Math.round(1/avg)+' kl./s',opts.gfx==='auto'&&avg>.026){if(ratio>1.1){ratio=Math.max(1,ratio-.4);resize()}else if(sun.castShadow&&avg>.045)sun.castShadow=false}}}
 }
-window.apacheGame={renderer,hills,hillAt,endIntro,get intro(){return intro},get plane(){return plane},setWorld,MISSIONS,strike,sight,openStrike,launchStrike,pointAt,get pts(){return stats.pts},rotorLoop,get slots(){return slots},saveRun,loadSlot,get lives(){return lives},wrecks,get ship(){return shipHp},damage,PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
+window.apacheGame={renderer,cannonShot,hills,hillAt,endIntro,get intro(){return intro},get plane(){return plane},setWorld,MISSIONS,strike,sight,openStrike,launchStrike,pointAt,get pts(){return stats.pts},rotorLoop,get slots(){return slots},saveRun,loadSlot,get lives(){return lives},wrecks,get ship(){return shipHp},damage,PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
 ready();$('go').textContent='Kampania';applyGfx();applySound();show();introStage(0);
 const hot=window.claude&&window.claude.hot;
 if(hot){hot.snapshot&&hot.snapshot(()=>!camp&&(mode==='play'||mode==='pause')?{wave,score}:{});const boot=d=>{if(d&&d.wave>0){resume={wave:+d.wave,score:+d.score||0};menu('menu')}};hot.ready?hot.ready(boot):boot(hot.data)}
