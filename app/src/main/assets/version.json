@@ -1,9 +1,9 @@
 {
-  "code": 63,
-  "name": "9.1",
+  "code": 64,
+  "name": "9.2",
   "shell": 1,
-  "notes": "Nowa muzyka: wojskowa i filmowa, z bębnami, werblem, waltorniami i gitarami.",
+  "notes": "Komunikaty o braku paliwa i amunicji z podpowiedzią, co zrobić.",
   "files": {
-    "index.html": "7735b8695664940ba14c843e867af20fe2d7e19fd56a48425a8b4718e3de4f2c"
+    "index.html": "27d2361dc00c921bbfd55aeb23109f077baf895cd40e87076b2448c28a96d90c"
   }
 }
