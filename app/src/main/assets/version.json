@@ -3,12 +3,6 @@
   "name": "9.3",
   "shell": 1,
   "notes": "9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
-  "log": [
-    [
-      "9.3",
-      "Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK."
-    ]
-  ],
   "files": {
     "index.html": "ef30aac2be9a778fc470bda1df815c4c14f55fce4d4aaa03557429fd185f684c"
   }

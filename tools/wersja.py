@@ -23,10 +23,10 @@ else:
     if old.get('files') not in (None, sums) and old['code'] >= int(code):
         sys.exit(f"Pliki gry się zmieniły. Podnieś numer GAME.code w index.html powyżej {old['code']}.")
     # Historia ostatnich zmian. Gra pokazuje z niej tylko wersje nowsze od zainstalowanej.
-    log = [e for e in old.get('log', []) if e[0] != name]
-    text = ' '.join(sys.argv[1:]) or next((e[1] for e in old.get('log', []) if e[0] == name), '')
-    log = [[name, text]] + log[:7]
+    log = [x.split(': ', 1) for x in old.get('notes', '').split('\n') if re.match(r'\d+(\.\d+)+: ', x)]
+    text = ' '.join(sys.argv[1:]) or dict(log).get(name, '')
+    log = [[name, text]] + [e for e in log if e[0] != name][:7]
     new = {'code': int(code), 'name': name, 'shell': old.get('shell', 1),
-           'notes': '\n'.join(f'{v}: {t}' for v, t in log), 'log': log, 'files': sums}
+           'notes': '\n'.join(f'{v}: {x}' for v, x in log), 'files': sums}
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=2) + '\n', 'utf-8')
     print('Wersja', name, 'gotowa')
