@@ -1,9 +1,9 @@
 {
-  "code": 56,
-  "name": "8.4",
+  "code": 57,
+  "name": "8.5",
   "shell": 1,
-  "notes": "Nowe wejście do lobby: przylot śmigłowca na okręt, tytuł i menu wjeżdżające z lewej. Mniejszy tytuł.",
+  "notes": "Comanche szybszy o 15%.",
   "files": {
-    "index.html": "d19104401e62d1b617c4485c8c5193cbfb476957cbf2a62a5132dd24e326c390"
+    "index.html": "0a99bd0053d4ff922c445073b9a06a411585d3a3f4db26ca9d34c0d1225855bc"
   }
 }
