@@ -1,9 +1,9 @@
 {
-  "code": 49,
-  "name": "7.4",
+  "code": 50,
+  "name": "7.5",
   "shell": 1,
-  "notes": "Nowe logo SG-Tech studio z napisem presents. Większy, podziurawiony kulami tytuł i mniejsze przyciski w lobby.",
+  "notes": "Tytuł w lobby jako śmigłowiec z kręcącym się wirnikiem. Comanche szczuplejszy, Apache grubszy.",
   "files": {
-    "index.html": "e308bf97cc0ef1e58f5f4cc203695e6e0fb6065122b7412ea079d31586648aeb"
+    "index.html": "f49ba970063efaa54cae3ce6c6101fd63cf306c8dc02c3fad4be2edde5027522"
   }
 }
