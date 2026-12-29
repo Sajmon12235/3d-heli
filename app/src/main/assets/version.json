@@ -1,9 +1,9 @@
 {
-  "code": 44,
-  "name": "6.4",
+  "code": 45,
+  "name": "7.0",
   "shell": 1,
-  "notes": "Poziom trudności niższy o jeden stopień: normalny.",
+  "notes": "Trzecia misja: City Impact w mieście, wyrzutnie strzelające salwami rakiet. Tryb deweloperski w opcjach.",
   "files": {
-    "index.html": "79afc31554de90ac4c77bfb833d142d964bf197d07120b10e593b133da531761"
+    "index.html": "ef566af3dee8cf9232b5b8994fcb5ff1d80727a8ff9478cf564d7b668e1cb1ef"
   }
 }

@@ -1,15 +1,15 @@
 # Heli Attack
 
-Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustyni i w dżungli. Działa bez internetu, zawsze w poziomie.
+Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustyni, w dżungli i w mieście. Działa bez internetu, zawsze w poziomie.
 
-- **Kampania:** dwie misje przez trzy linie obrony w głąb lądu i z powrotem: „Desert Impact” na pustyni i „Jungle Strike” w dżungli (odblokowuje się po ukończeniu pierwszej; śmigłowce szturmowe wroga i szybkostrzelna artyleria przeciwlotnicza na gąsienicach), z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. W każdej linii jest obóz jeńców: za każdego dowiezionego na okręt dostajesz 1000 punktów.
+- **Kampania:** trzy misje przez trzy linie obrony w głąb lądu i z powrotem: „Desert Impact” na pustyni, „Jungle Strike” w dżungli (odblokowuje się po ukończeniu pierwszej; śmigłowce szturmowe wroga i szybkostrzelna artyleria przeciwlotnicza na gąsienicach) i „City Impact” w mieście (po ukończeniu drugiej; wyrzutnie wieloprowadnicowe strzelające salwami rakiet), z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. W każdej linii jest obóz jeńców: za każdego dowiezionego na okręt dostajesz 1000 punktów.
 - **Pięć śmigłowców:** AH-6 na początek (lekkie karabiny, bez rakiet, nie przebija bunkra ani ciężkiego czołgu), Black Hawk od 20 000 punktów (karabiny po obu stronach, 10 rakiet, 8 miejsc), Cobra od 60 000 punktów (mocniejsze karabiny, 20 rakiet), Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich) i Comanche od 500 000 (najlepiej opancerzony i najwolniejszy, ciężkie działko, 28 rakiet lekkich, 14 ciężkich). Maszynę wybierasz po lądowaniu na okręcie.
 - **Obrona okrętu:** „Desert Impact” zaczyna się od ostrzału z plaży. Działka okrętu zestrzeliwują część rakiet, a gracz musi zniszczyć cztery wyrzutnie bronione przez działka przeciwlotnicze, zanim okręt zatonie.
 - **Punkty:** jedna misja daje najwyżej 60 000 punktów, czyli tyle, ile kosztuje Cobra. Cele w głębi lądu są warte więcej.
 - **Atak z okrętu:** za 2000 punktów okręt wystrzeliwuje pięć rakiet w cel wskazany palcem.
 - **Zapisy:** trzy miejsca na kampanię, zapis automatyczny albo ręczny, także w środku misji.
 - **Fale:** tryb przetrwania na rekord.
-- Jeden, normalny poziom trudności. Lobby oraz opcje grafiki, dźwięku i sterowania.
+- Jeden, normalny poziom trudności. Lobby oraz opcje grafiki, dźwięku i sterowania. Tryb deweloperski w opcjach odblokowuje do testów wszystkie misje i śmigłowce.
 
 Wersja 1.2 sprzed kampanii jest w gałęzi `oryginalna`. Kampania czerpie z zasad klasycznych strzelanek śmigłowcowych z lat 90., a kod, modele i misje są własne.
 
