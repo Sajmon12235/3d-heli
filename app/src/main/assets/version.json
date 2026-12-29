@@ -1,9 +1,9 @@
 {
-  "code": 45,
-  "name": "7.0",
+  "code": 46,
+  "name": "7.1",
   "shell": 1,
-  "notes": "Trzecia misja: City Impact w mieście, wyrzutnie strzelające salwami rakiet. Tryb deweloperski w opcjach.",
+  "notes": "Finałowi bossowie: twierdza z wysuwanymi działami na pustyni i Kolos z podziemnego hangaru w dżungli.",
   "files": {
-    "index.html": "ef566af3dee8cf9232b5b8994fcb5ff1d80727a8ff9478cf564d7b668e1cb1ef"
+    "index.html": "8afc50a91dd7532c881c7e2cbcdedff17bfe3af5a5e024afa7580363ef3118ea"
   }
 }
