@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <script>
 { // logo, napis presents i lobby po 4,7 sekundy, a przy wolnym wczytywaniu gdy gra jest gotowa (najpóźniej po 10 s)
   const el=document.getElementById('splash'),t0=performance.now();let gone=false;
-  const hide=()=>{if(gone)return;gone=true;el.classList.add('off');setTimeout(()=>el.remove(),700)};
+  const hide=()=>{if(gone)return;gone=true;el.classList.add('off');window.introGo&&introGo();setTimeout(()=>el.remove(),700)};
   window.splashReady=()=>{setTimeout(hide,Math.max(0,4700-(performance.now()-t0)));const skip=e=>{if(!gone){e.preventDefault();hide()}};el.addEventListener('pointerdown',skip);addEventListener('keydown',skip,{once:true})};
   setTimeout(hide,10000);
 }
@@ -140,7 +140,11 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #menu.over{background:rgb(43 28 26/.4)}
 #menu{gap:12px}.low #menu{gap:8px}
 /* lobby: duży stalowy tytuł przy samej lewej krawędzi, przyciski mniejsze */
-#title .logo{display:block;width:min(84cqw,172cqh,960px);height:auto;font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;text-shadow:none;overflow:visible}
+#title .logo{display:block;width:min(67.2cqw,137.6cqh,768px);height:auto;font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;text-shadow:none;overflow:visible}
+/* wejście do lobby: sam okręt, przylatuje śmigłowiec, tytuł, na końcu menu wjeżdża z lewej */
+#menu.in0 h1,#menu.in0 .col,#menu.in1 .col{visibility:hidden;pointer-events:none}#menu.in1 h1{animation:slam .55s cubic-bezier(.2,.8,.3,1) both}
+#menu.in2 .col{pointer-events:none;animation:drive .8s cubic-bezier(.16,.9,.3,1) both}
+@keyframes slam{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}@keyframes drive{from{transform:translateX(calc(-100% - 60px))}to{transform:none}}
 #menu.lob{padding-top:10px;padding-bottom:10px}#menu.lob h1{align-self:flex-start;margin-left:calc(max(2px,env(safe-area-inset-left)) - max(5cqw,18px));line-height:0;text-shadow:none}
 .lob .col{width:min(100%,384px);gap:10px}.lob #go{min-height:52px;font-size:22.5px;padding:6px 34px}.lob #go::before{width:29px;height:29px}.lob .btn{min-height:42px;font-size:14px;padding:5px 8px}.lob .row{gap:7px}.lob .row>.btn[id^=m]:not(#mapX)::before{width:17px;height:17px}
 .lob #rec{padding:6px 12px}.lob #rec dt{font-size:12.5px}.lob #rec dd{font-size:21px}
@@ -258,7 +262,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:55,name:'8.3'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:56,name:'8.4'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
@@ -1234,7 +1238,25 @@ function start(from){
   clear();setWorld(0);ready();camp=false;goals=[];lights('day',1);
   wave=from?from.wave-1:0;score=banked=from?from.score:0;combo=0;gap=0;mode='play';show();nextWave();snd.init();
 }
-function show(){const p=mode==='play';$('hud').hidden=!p;$('menu').hidden=p;$('menu').classList.toggle('over',mode==='pause'||mode==='over'||mode==='win');document.body.classList.toggle('touch',touch);
+/* ---------- wejście do lobby ---------- */
+// intro: -1 czeka na koniec ekranu startowego, 0 i więcej to sekundy, null znaczy zakończone
+let intro=matchMedia('(prefers-reduced-motion:reduce)').matches?null:-1,stage=0;
+function introStage(n){stage=n;for(let i=0;i<3;i++)$('menu').classList.toggle('in'+i,intro!==null&&n===i)}
+function endIntro(){if(intro===null)return;const seen=stage;intro=null;if(mode==='menu'){Object.assign(me,{x:PADS[0].x,y:PADS[0].y,z:PADS[0].z,yaw:PI*.75,vx:0,vz:0,spin:.3,landed:1})}
+  introStage(-1);if(mode==='menu'&&seen<2){$('menu').classList.add('in2');setTimeout(()=>$('menu').classList.remove('in2'),820)}}
+function flyIn(dt){
+  if(intro<0){me.y=60;heli.visible=false;if(!document.getElementById('splash')||introGo.on)intro=0;return}
+  intro+=dt;heli.visible=true;const P=PADS[0],t=intro-.5,u=clamp(t/3.3,0,1),k=Math.pow(1-u,2.1),ox=me.px??P.x-50,oz=me.pz??P.z+50;
+  // z lewej strony ekranu, łukiem nad wodą, na koniec pionowo na pokład
+  const w=clamp((t-2.3)/1.9,0,1),e=w*w*(3-2*w),arc=13*k*Math.sin(u*PI*.9+.5);me.x=P.x-46*k-arc*.7;me.z=P.z+46*k-arc*.7;me.y=P.y+7.5*(1-e);
+  if(t>0){me.vx=(me.x-ox)/dt;me.vz=(me.z-oz)/dt}else me.vx=me.vz=0;me.px=me.x;me.pz=me.z;me.yaw=PI*.75+.5*k;me.spin=1-.7*clamp((t-4.4)/1.2,0,1);me.landed=0;
+  if(w>.35&&w<1&&rnd()<dt*46){const a=rnd(6.28);puff(me.x+Math.cos(a)*2.5,P.y+.2,me.z+Math.sin(a)*2.5,Math.cos(a)*8,rnd(.3,1),Math.sin(a)*8,rnd(.3,.6),rnd(.4,.8),WHITE,0,1.4)}
+  if(stage===0&&t>3.7){introStage(1);shake=.35}if(stage===1&&t>4.500)introStage(2);if(t>5.7){intro=null;introStage(-1);me.vx=me.vz=0;me.landed=1}
+}
+const introGo=()=>{introGo.on=1};window.introGo=introGo;
+addEventListener('pointerdown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});addEventListener('keydown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});
+
+function show(){const p=mode==='play';if(mode!=='menu')endIntro();$('hud').hidden=!p;$('menu').hidden=p;$('menu').classList.toggle('over',mode==='pause'||mode==='over'||mode==='win');document.body.classList.toggle('touch',touch);
   const lob=mode==='menu';$('menu').classList.toggle('lob',lob);$('mLobby').hidden=lob;$('mHelp').hidden=!lob;$('mWave').hidden=!lob;$('mUpd').hidden=!lob||!APP;$('mLobby').textContent='Lobby';sure=0;const any=slots.some(Boolean);$('mNew').hidden=!lob||!any;$('mLoad').hidden=!(lob&&any||mode==='over'&&camp&&runOk(slots[cur]));$('mSave').hidden=!(mode==='pause'&&camp);$('mRow').hidden=!lob&&$('mLoad').hidden&&$('mSave').hidden;$('rec').hidden=mode==='pause';$('info').hidden=lob&&(!slots[cur]||!!resume);
   $('mMis').hidden=!lob||!runOk(slots[cur]);
   if(lob){$('info').textContent=slots[cur]?`Zapis ${cur+1}: ${nf(stats.pts||0)} pkt`:'';if(!resume)$('go').textContent=runOk(slots[cur])?'Kontynuuj misję':slots[cur]?'Kampania':'Nowa gra'}
@@ -1579,7 +1601,7 @@ function update(dt){
     me.dead+=dt;me.yaw+=7*dt;me.y-=(2+me.dead*7)*dt;if(heli.visible&&rnd()<dt*40)puff(me.x,me.y,me.z,rnd(-1,1),rnd(1,3),rnd(-1,1),rnd(.4,.8),rnd(.6,1.4),FIRE,-1,1);
     if(me.y<1&&heli.visible){heli.visible=false;me.y=1;me.vx=me.vz=0;boom(me.x,1,me.z,2.4);mark(me.x,me.z,4)}
     if(me.dead>3.2&&mode==='play'){if(camp&&--lives>0){for(let i=0;i<me.men;i++){const w=wet(me.x,me.z);drop('man',w?clamp(me.x,10-LIM,LIM-10)+i*3:me.x+i*3,w?coast(me.x)-6:me.z+3)}if(me.quest)drop(me.quest,clamp(me.x,10-LIM,LIM-10),wet(me.x,me.z)?coast(me.x)-6:me.z);shots.length=0;ready();me.flown=1;if(draw.p)draw.p.set(me.x,4,me.z);autoT=.5;banner('Nowy śmigłowiec',`Pozostałe życia: ${lives}`)}else menu('over')}
-  }else if(mode==='menu'){gun.rotation.set(.3,Math.sin(time*.8)*.6,0)}
+  }else if(mode==='menu'){gun.rotation.set(.3,Math.sin(time*.8)*.6,0);if(intro!==null)flyIn(dt)}
   const s=Math.sin(me.yaw),c=Math.cos(me.yaw),acx=(me.vx-ox)/dt*.5+me.vx,acz=(me.vz-oz)/dt*.5+me.vz;
   me.pitch=damp(me.pitch,clamp((acx*s+acz*c)*.018,-.38,.38),5,dt);me.roll=damp(me.roll,clamp(-(acx*c-acz*s)*.02,-.42,.42),5,dt);
   heli.position.set(me.x,me.y+Math.sin(time*2)*.12*clamp((me.y-(overShip(me.x,me.z,1)?5.3:1.3))/2,0,1),me.z);heli.rotation.y=me.yaw;tilt.rotation.set(me.pitch,0,me.roll);
@@ -1627,7 +1649,7 @@ function draw(){
     else if(a<140){const w=s.k==='t'?.42:s.k==='e'?.24:s.big?.24:.13;tracer.setColorAt(a,c0.set(TC[s.k]));tracer.setMatrixAt(a++,m0.compose(v0,q0,v1.set(w,w,s.k==='t'?1.1:s.k==='e'?1.1:2.2)))}}
   tracer.count=a;mis.count=b;tracer.instanceMatrix.needsUpdate=mis.instanceMatrix.needsUpdate=true;tracer.instanceColor.needsUpdate=true;
   const k=!opts.shake?0:Math.min(1.2,shake)**2*1.1,tx=me.x+me.vx*.16+rnd(-k,k),ty=4+clamp(me.y-9,-4,8)*.5+rnd(-k,k),tz=me.z+me.vz*.16+rnd(-k,k);
-  if(!draw.p)draw.p=new T.Vector3(tx,ty,tz);const p=draw.p;if(mode==='menu')p.set(me.x-W/H*4.2,3,me.z+W/H*4.2);p.x+=(tx-p.x)*.14;p.y+=(ty-p.y)*.14;p.z+=(tz-p.z)*.14;
+  if(!draw.p)draw.p=new T.Vector3(tx,ty,tz);const p=draw.p;if(mode==='menu')p.set(PADS[0].x-W/H*4.2,3,PADS[0].z+W/H*4.2);p.x+=(tx-p.x)*.14;p.y+=(ty-p.y)*.14;p.z+=(tz-p.z)*.14;
   cam.position.copy(p).add(CAMDIR);cam.lookAt(p);cam.updateMatrixWorld();
   const g=2;sun.target.position.set(Math.round(p.x/g)*g,0,Math.round(p.z/g)*g);sun.position.copy(sun.target.position).add(v0.set(-34,62,44));
   if(mode==='pick')minis();
@@ -1675,8 +1697,8 @@ function frame(t){
   if(rotorG){const t=ac.currentTime;rotorG.gain.setTargetAtTime(mode!=='play'||!heli.visible?0:.42*(opts.engine/10)**1.5*(.35+me.spin*.65),t,.12);rotorS.playbackRate.setTargetAtTime((.55+.45*me.spin)*cr.hum*(1+Math.min(1,Math.hypot(me.vx,me.vz)/cr.spd)*.06),t,.2)}
   if(raw<.2&&++cnt){slow+=raw;if(cnt===70){const avg=slow/cnt;cnt=slow=0;if($('fps').textContent=Math.round(1/avg)+' kl./s',opts.gfx==='auto'&&avg>.026){if(ratio>1.1){ratio=Math.max(1,ratio-.4);resize()}else if(sun.castShadow&&avg>.045)sun.castShadow=false}}}
 }
-window.apacheGame={renderer,get plane(){return plane},setWorld,MISSIONS,strike,sight,openStrike,launchStrike,pointAt,get pts(){return stats.pts},rotorLoop,get slots(){return slots},saveRun,loadSlot,get lives(){return lives},wrecks,get ship(){return shipHp},damage,PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
-ready();$('go').textContent='Kampania';applyGfx();applySound();show();
+window.apacheGame={renderer,endIntro,get intro(){return intro},get plane(){return plane},setWorld,MISSIONS,strike,sight,openStrike,launchStrike,pointAt,get pts(){return stats.pts},rotorLoop,get slots(){return slots},saveRun,loadSlot,get lives(){return lives},wrecks,get ship(){return shipHp},damage,PADS,obst,EDG,N,KIND,startMission,goalSpots,items,open,me,opts,back,step1:update,step(n,dt=1/60){for(let i=0;i<n;i++)update(dt);if(mode==='play')hud();for(let i=0;i<40;i++)if(draw.p){draw.p.x+=(me.x-draw.p.x)*.2;draw.p.z+=(me.z-draw.p.z)*.2}draw()},stop(){auto=false},foes,shots,inp,get shake(){return shake},get mode(){return mode},get score(){return score}};
+ready();$('go').textContent='Kampania';applyGfx();applySound();show();introStage(0);
 const hot=window.claude&&window.claude.hot;
 if(hot){hot.snapshot&&hot.snapshot(()=>!camp&&(mode==='play'||mode==='pause')?{wave,score}:{});const boot=d=>{if(d&&d.wave>0){resume={wave:+d.wave,score:+d.score||0};menu('menu')}};hot.ready?hot.ready(boot):boot(hot.data)}
 requestAnimationFrame(frame);
