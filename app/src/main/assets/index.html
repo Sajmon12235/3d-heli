@@ -66,7 +66,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #tools{position:absolute;right:14px;top:124px;display:flex;gap:8px}
 #tools button{pointer-events:auto;width:48px;height:44px;color:#efb13d;background:linear-gradient(#5b6245,#343a28 52%,#434a33);box-shadow:inset 0 2px 0 #a3aa84,inset 0 -3px 0 rgb(0 0 0/.45);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);display:grid;place-items:center}
 svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#tools svg{width:22px}
+#tools svg{width:22px}#bView{line-height:1;align-content:center;gap:1px}#bView small{font-size:12px;font-weight:700;color:#fff3dc}#bView b{font:400 18px/1 "Saira Stencil One",Impact,sans-serif}
 #banner{position:absolute;left:0;right:0;top:24%;text-align:center;opacity:0;transition:opacity .3s;text-shadow:0 2px 0 var(--dark),0 0 18px var(--dark)}
 #banner.on{opacity:1}#banner b{display:block;font:400 clamp(32px,8cqw,52px)/1.05 "Saira Stencil One",Impact,sans-serif}#banner span{font-weight:700;font-size:17px}
 #warn{position:absolute;left:50%;top:176px;transform:translateX(-50%);background:var(--red);color:#fff;font-weight:700;padding:5px 14px;white-space:nowrap}
@@ -97,13 +97,14 @@ svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-l
 .pad.empty{filter:grayscale(.8) brightness(.75)}
 #deck{position:absolute;right:16px;bottom:16px;display:flex;gap:18px;background:linear-gradient(rgb(52 58 40/.92),rgb(28 31 21/.92));box-shadow:inset 0 2px 0 rgb(163 170 132/.55);padding:9px 14px;font-size:15px}#deck b{font-size:18px}
 body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
-.low #stick{bottom:18px}.low #pads{bottom:12px}.low #warn{top:72px}.low #banner{top:8px}.low #banner b{font-size:29px}.low #tools{top:12px;right:130px}
+.low #stick{bottom:18px}.low #pads{bottom:12px}.low #warn{top:72px}.low #banner{top:8px;left:186px;right:358px}.low #banner b{font-size:clamp(21px,3.3cqw,31px)}.low #banner span{display:block;font-size:15px;line-height:1.15}.low #tools{top:12px;right:130px}
 </style>
 <div id="hud" hidden>
   <div id="hurt"></div>
   <div id="stats"><b id="score">0</b><p id="wave">Fala 1</p><div id="dials"><div class="dial" id="gHp" role="img" aria-label="Pancerz"><svg viewBox="0 0 64 58"><path class="seg" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><path class="val" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><path class="cut" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/></svg><b>100</b><span><svg viewBox="0 0 12 12"><path d="M6 0l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V2z"/></svg>Pancerz</span></div><div class="dial" id="gFuel" role="img" aria-label="Paliwo"><svg viewBox="0 0 64 58"><path class="seg" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><path class="val" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><path class="cut" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><path class="red" pathLength="100" d="M12.700 43.400A25 25 0 1 1 51.300 43.400"/><g class="needle"><path d="M30.800 29 32 8.500 33.200 29z"/><circle cx="32" cy="27.500" r="2.600"/></g></svg><b>100</b><span><svg viewBox="0 0 12 12"><path d="M1 1h6v4h1c1 0 1 1 1 2v2h1V5L9 4l1-1 2 2v5H8V6H7v6H1zM2 2v3h4V2z" fill-rule="evenodd"/></svg>Paliwo</span></div></div><div class="g" id="gShip"><span>Okręt</span><div class="bar" id="shbar" role="img" aria-label="Okręt"><i id="sh"></i></div></div><p id="crew" hidden><svg viewBox="0 0 24 24" role="img" aria-label="Życia"><path d="M2 5h20v2h-9v3h3c3 0 5 2 6 5l-1 2H11c-2 0-3-2-4-4l-5-1V8h2l1 2h6V7H2zM8 19h13v2H8z"/></svg><span id="cL"></span><svg viewBox="0 0 24 24" role="img" aria-label="Ludzie na pokładzie"><path d="M12 2a4 4 0 1 0 .01 0zM5 21c0-6 2-10 7-10s7 4 7 10z"/></svg><span id="cM"></span></p></div>
   <canvas id="radar" width="208" height="208" aria-label="Radar"></canvas>
   <div id="tools">
+    <button id="bView" aria-label="Oddalenie widoku"><small>View</small><b>x1</b></button>
     <button id="bMap" aria-label="Mapa"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 5l6-2.500v16L2 21zM9 2.500l6 2.500v16L9 18.500zM16 5l6-2.500v16L16 21zM12 8.500a3 3 0 1 0 .01 0z"/></svg></button>
     <button id="bSound" aria-label="Dźwięk"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9z"/><path id="waves" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button>
     <button id="bPause" aria-label="Pauza"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
@@ -145,7 +146,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #menu.in0 h1,#menu.in0 .col,#menu.in1 .col{visibility:hidden;pointer-events:none}#menu.in1 h1{animation:slam .55s cubic-bezier(.2,.8,.3,1) both}
 #menu.in2 .col{pointer-events:none;animation:drive .8s cubic-bezier(.16,.9,.3,1) both}
 @keyframes slam{0%{opacity:0;transform:scale(1.9)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}@keyframes drive{from{transform:translateX(calc(-100% - 60px))}to{transform:none}}
-#menu.lob{padding-top:10px;padding-bottom:10px}#menu.lob h1{align-self:flex-start;margin-left:calc(max(2px,env(safe-area-inset-left)) - max(5cqw,18px));line-height:0;text-shadow:none}
+#menu.lob{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:10px;justify-content:flex-start}#menu.lob .col{margin-top:auto;margin-bottom:auto}#menu.lob h1{align-self:flex-start;margin-left:calc(max(2px,env(safe-area-inset-left)) - max(5cqw,18px));line-height:0;text-shadow:none}
 .lob .col{width:min(100%,384px);gap:10px}.lob #go{min-height:52px;font-size:22.5px;padding:6px 34px}.lob #go::before{width:29px;height:29px}.lob .btn{min-height:42px;font-size:14px;padding:5px 8px}.lob .row{gap:7px}.lob .row>.btn[id^=m]:not(#mapX)::before{width:17px;height:17px}
 .lob #rec{padding:6px 12px}.lob #rec dt{font-size:12.5px}.lob #rec dd{font-size:21px}
 .low #menu.lob .col{width:min(100%,374px);gap:6px}.low .lob #go{min-height:47px}.low #menu.lob .btn{min-height:39px}.low #menu.lob{gap:4px}.low .lob #info{font-size:14px;line-height:1.1}.low .lob #rec{padding:4px 12px}
@@ -262,10 +263,10 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:57,name:'8.5'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:58,name:'8.6'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
-const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,zoom:'mid',fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
+const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,view:0,fps:0,saveMode:'auto',mute:0,master:8,sfx:10,engine:7,dev:0});
 const stats=load('apache-stats',{wave:0,kills:0});
 const LEVEL={dmg:1.05,cd:.95,pts:1},dif=()=>LEVEL; // jeden, normalny poziom trudności dla wszystkich (wysoki: 1.65, .7, 1.5)
 const vib=n=>{if(opts.vib&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
@@ -289,12 +290,15 @@ sun.shadow.mapSize.set(touch?1536:2048,touch?1536:2048); sun.shadow.bias=-.0006;
 Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:170});
 scene.add(sun,sun.target);
 let W=1,H=1,rot=false;const coarse=touch,pos=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
+const VIEW=[1,1.32,1.68];let vf=1,vt=1;if(!opts.view)opts.view=opts.zoom==='far'?2:1;delete opts.zoom; // oddalenie: x1, x2, x3
+function setCam(){const a=W/H,h=Math.max(H<480?32:36,27/a)/2*vf;cam.top=h;cam.bottom=-h;cam.left=-h*a;cam.right=h*a;cam.updateProjectionMatrix()}
+function setView(menu){vt=menu?1:VIEW[opts.view-1]||1;const e=46*vt;Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:1-70*(vt-1),far:170+90*(vt-1)});sun.shadow.camera.updateProjectionMatrix();$('bView').lastChild.textContent='x'+opts.view}
 function resize(){
   // na telefonie gra jest zawsze pozioma: gdy ekran stoi w pionie, obracamy całą scenę
   rot=coarse&&innerHeight>innerWidth;W=rot?innerHeight:innerWidth;H=rot?innerWidth:innerHeight;
   const st=$('stage').style;st.width=W+'px';st.height=H+'px';st.transform=rot?`translateX(${H}px) rotate(90deg)`:'';document.body.classList.toggle('low',H<480);
   renderer.setPixelRatio(ratio); renderer.setSize(W,H,false);
-  const a=W/H, h=Math.max(H<480?32:36,27/a)/2*({near:.82,far:1.22}[opts.zoom]||1); cam.top=h;cam.bottom=-h;cam.left=-h*a;cam.right=h*a; cam.updateProjectionMatrix();
+  setCam();
 }
 addEventListener('resize',resize);
 const GFX={low:[1,1024,.35],mid:[1.5,1024,.7],high:[2,2048,1],auto:[2,touch?1536:2048,1]};let partK=1;
@@ -511,8 +515,8 @@ const CRAFT={
   hawk:{name:'Black Hawk',hum:0.95,tank:140,need:20000,spd:20.3,turn:5.1,burn:1,hurt:1.03,gun:1000,hy:10,rk:0,men:8,rate:.065,dmg:.344,kit:'Karabiny po obu stronach, 10 rakiet'},
   cobra:{name:'Cobra',hum:0.82,tank:160,need:60000,spd:18.7,turn:4.8,burn:1,hurt:.92,gun:900,hy:20,rk:0,men:6,rate:.07,dmg:.413,kit:'Karabiny, 20 rakiet'},
   // big: ciężkie działko, wolniejsze, z odłamkami
-  ah64:{name:'Apache',hum:0.98,tank:180,need:200000,spd:16.5,turn:4.2,burn:.95,hurt:.75,gun:400,hy:20,rk:10,men:6,rate:.17,dmg:1.69,big:1,kit:'Ciężkie działko, 20 rakiet lekkich i 10 ciężkich'},
-  rah:{name:'Comanche',hum:1.12,tank:200,need:500000,spd:16.45,turn:3.8,burn:.85,hurt:.55,gun:500,hy:28,rk:14,men:6,rate:.13,dmg:1.86,big:1,kit:'Ciężkie działko, 28 rakiet lekkich i 14 ciężkich'}};
+  ah64:{name:'Apache',hum:0.98,tank:180,need:200000,spd:16.5,turn:4.2,burn:.95,hurt:.75,gun:400,hy:20,rk:10,men:6,rate:.17,dmg:1.352,big:1,kit:'Ciężkie działko, 20 rakiet lekkich i 10 ciężkich'},
+  rah:{name:'Comanche',hum:1.12,tank:200,need:500000,spd:16.45,turn:3.8,burn:.85,hurt:.55,gun:500,hy:28,rk:14,men:6,rate:.13,dmg:1.488,big:1,kit:'Ciężkie działko, 28 rakiet lekkich i 14 ciężkich'}};
 let cr=CRAFT.light;
 // stats.craft = śmigłowiec, który gracz już odebrał na okręcie
 function craft(){cr=CRAFT[stats.craft]||CRAFT.light;$('bHell').hidden=$('dHell').parentNode.hidden=!cr.rk;$('bRock').hidden=$('dRock').parentNode.hidden=!cr.hy;$('dGun').parentNode.firstChild.textContent=(cr.big?'Działko':'Karabiny')+' ';light.visible=cr===CRAFT.light;model.visible=cr===CRAFT.cobra;apa.visible=cr===CRAFT.ah64;com.visible=cr===CRAFT.rah;uh.visible=cr===CRAFT.hawk}
@@ -1256,7 +1260,7 @@ function flyIn(dt){
 const introGo=()=>{introGo.on=1};window.introGo=introGo;
 addEventListener('pointerdown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});addEventListener('keydown',()=>{if(intro!==null&&intro>.3&&mode==='menu')endIntro()});
 
-function show(){const p=mode==='play';if(mode!=='menu')endIntro();$('hud').hidden=!p;$('menu').hidden=p;$('menu').classList.toggle('over',mode==='pause'||mode==='over'||mode==='win');document.body.classList.toggle('touch',touch);
+function show(){const p=mode==='play';if(mode!=='menu')endIntro();setView(mode==='menu');$('hud').hidden=!p;$('menu').hidden=p;$('menu').classList.toggle('over',mode==='pause'||mode==='over'||mode==='win');document.body.classList.toggle('touch',touch);
   const lob=mode==='menu';$('menu').classList.toggle('lob',lob);$('mLobby').hidden=lob;$('mHelp').hidden=!lob;$('mWave').hidden=!lob;$('mUpd').hidden=!lob||!APP;$('mLobby').textContent='Lobby';sure=0;const any=slots.some(Boolean);$('mNew').hidden=!lob||!any;$('mLoad').hidden=!(lob&&any||mode==='over'&&camp&&runOk(slots[cur]));$('mSave').hidden=!(mode==='pause'&&camp);$('mRow').hidden=!lob&&$('mLoad').hidden&&$('mSave').hidden;$('rec').hidden=mode==='pause';$('info').hidden=lob&&(!slots[cur]||!!resume);
   $('mMis').hidden=!lob||!runOk(slots[cur]);
   if(lob){$('info').textContent=slots[cur]?`Zapis ${cur+1}: ${nf(stats.pts||0)} pkt`:'';if(!resume)$('go').textContent=runOk(slots[cur])?'Kontynuuj misję':slots[cur]?'Kampania':'Nowa gra'}
@@ -1314,7 +1318,7 @@ $('mOpt').onclick=()=>openOpt('gra');$('mHelp').onclick=()=>openOpt('help');$('m
 /* ---------- options ---------- */
 const APP=window.HeliApp||null; // most do aplikacji na Androida; w przeglądarce go nie ma
 const YN={1:'Tak',0:'Nie'},OPT={
-  gra:[['saveMode','Zapis kampanii',{auto:'Automatyczny',manual:'Ręczny'}],['left','Drążek lotu',{0:'Po lewej',1:'Po prawej'}],['zoom','Kamera',{near:'Bliżej',mid:'Normalnie',far:'Dalej'}],['shake','Wstrząsy ekranu',YN],['vib','Wibracje',YN],['dev','Tryb deweloperski (wszystkie plansze i śmigłowce)',YN]],
+  gra:[['saveMode','Zapis kampanii',{auto:'Automatyczny',manual:'Ręczny'}],['left','Drążek lotu',{0:'Po lewej',1:'Po prawej'}],['shake','Wstrząsy ekranu',YN],['vib','Wibracje',YN],['dev','Tryb deweloperski (wszystkie plansze i śmigłowce)',YN]],
   gfx:[['gfx','Jakość grafiki',{auto:'Auto',low:'Niska',mid:'Średnia',high:'Wysoka'}],['shadow','Cienie',YN],['fps','Licznik klatek',YN]],
   snd:[['mute','Dźwięk',{0:'Włączony',1:'Wyciszony'}],['master','Głośność ogólna'],['sfx','Strzały i wybuchy'],['engine','Silnik śmigłowca']]};
 const TABS={gra:'Gra',gfx:'Grafika',snd:'Dźwięk',help:'Jak grać',upd:'Aktualizacja'};
@@ -1410,7 +1414,7 @@ function releaseAll(){for(const k in keys)keys[k]=false;inp.x=inp.y=0;inp.gun=fa
 addEventListener('keydown',e=>{if(!$('opt').hidden){if(e.code==='Escape')closeOpt();return}if(!$('saves').hidden){if(e.code==='Escape')closeSaves();return}if(mode==='aim'){if(e.code==='Escape'||e.code==='KeyR')closeStrike();if(e.code==='Enter')launchStrike();return}if(mode==='pick'){if(e.code==='Escape')takeCraft();return}if(!$('map').hidden){if(e.code==='Escape'||e.code==='KeyM')closeMap();return}if(mode==='play'&&/^(Arrow|Space)/.test(e.code))e.preventDefault();if(e.repeat)return;keys[e.code]=true;
   if(e.code==='KeyP'||e.code==='Escape'){if(mode==='play')menu('pause');else if(mode==='pause')$('go').onclick()}
   if(e.code==='KeyN')$('bSound').onclick();
-  if(mode==='play'){if(e.code==='Space')hydra();if(e.code==='KeyQ')rocket();if(e.code==='KeyR')openStrike();if(e.code==='KeyM')$('bMap').onclick();if(e.code==='KeyF'||e.code==='KeyE')flare()}});
+  if(mode==='play'){if(e.code==='Space')hydra();if(e.code==='KeyQ')rocket();if(e.code==='KeyR')openStrike();if(e.code==='KeyM')$('bMap').onclick();if(e.code==='KeyV')$('bView').onclick();if(e.code==='KeyF'||e.code==='KeyE')flare()}});
 addEventListener('keyup',e=>{keys[e.code]=false});
 addEventListener('blur',()=>{if(mode==='play'&&!me.dead)menu('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mode==='play')menu('pause');ac&&ac.suspend()}});
@@ -1434,6 +1438,7 @@ function up(e){if(e.pointerType==='mouse')inp.gun=false;if(inp.stick&&inp.stick.
 addEventListener('pointerup',up);addEventListener('pointercancel',up);
 function pad(id,dn,upf){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();setTouch(e.pointerType!=='mouse'||touch);b.setPointerCapture(e.pointerId);b.classList.add('on');dn()});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,()=>{b.classList.remove('on');upf&&upf()})}
 pad('bGun',()=>inp.gun=true,()=>inp.gun=false);pad('bRock',()=>hydra());pad('bHell',()=>rocket());pad('bFlare',()=>flare());$('bStrike').onclick=openStrike;
+$('bView').onclick=()=>{opts.view=opts.view%3+1;save('apache-opts',opts);setView()};
 $('bPause').onclick=()=>menu('pause');
 $('bSound').onclick=()=>{opts.mute=opts.mute?0:1;save('apache-opts',opts);applySound();if(!$('opt').hidden)page()};
 
@@ -1481,7 +1486,7 @@ function freeCamp(f){ // jeńcom nic się nie dzieje: pada tylko wieżyczka i br
   foes.splice(foes.indexOf(f),1);if(lock===f)lock=null;combo=1;earn(Math.round(worth(f)/10)*10);f.g.scale.setScalar(1);f.g.children[0].geometry=f.k.open;f.t=1e9;f.sm=0;wrecks.push(f);
   boom(f.x+3.2,2.6,f.z-.7,.7);for(let i=0;i<f.men;i++)drop('man',f.x+4+(i%2)*3.4,f.z+4+(i>>1)*3.4);banner('Jeńcy wolni','Zawieź ich na okręt');snd.good();
 }
-function burst(s){for(let i=0;i<5;i++)puff(s.x,Math.max(.4,s.y),s.z,rnd(-4,4),rnd(2,6),rnd(-4,4),rnd(.25,.5),rnd(.25,.45),FIRE,6);blast(s.x,s.z,1.5,.79,s.y);if(s.y<3)mark(s.x,s.z,.7)}
+function burst(s){for(let i=0;i<5;i++)puff(s.x,Math.max(.4,s.y),s.z,rnd(-4,4),rnd(2,6),rnd(-4,4),rnd(.25,.5),rnd(.25,.45),FIRE,6);blast(s.x,s.z,1.5,.632,s.y);if(s.y<3)mark(s.x,s.z,.7)}
 function blast(x,z,r,n,y=0){for(const f of[...foes]){if(!!f.k.air!==y>5)continue; // wybuch na ziemi nie rani śmigłowców i odwrotnie
   const d=Math.hypot(f.x-x,f.z-z)-f.k.r;if(d<r)damage(f,n*(1-Math.max(0,d)/r*.6))}}
 function pop(f,t){const e=document.createElement('div');e.textContent=t;const[x,y]=proj(f.x,f.k&&f.k.air?f.y+2:3,f.z);e.style.cssText=`position:absolute;left:${x}px;top:${y}px;font:400 24px "Saira Stencil One",Impact,sans-serif;text-shadow:0 2px 0 #2b1c1a`;$('hud').append(e);e.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,-46px)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=()=>e.remove()}
@@ -1649,6 +1654,7 @@ function draw(){
     else if(a<140){const w=s.k==='t'?.42:s.k==='e'?.24:s.big?.24:.13;tracer.setColorAt(a,c0.set(TC[s.k]));tracer.setMatrixAt(a++,m0.compose(v0,q0,v1.set(w,w,s.k==='t'?1.1:s.k==='e'?1.1:2.2)))}}
   tracer.count=a;mis.count=b;tracer.instanceMatrix.needsUpdate=mis.instanceMatrix.needsUpdate=true;tracer.instanceColor.needsUpdate=true;
   const k=!opts.shake?0:Math.min(1.2,shake)**2*1.1,tx=me.x+me.vx*.16+rnd(-k,k),ty=4+clamp(me.y-9,-4,8)*.5+rnd(-k,k),tz=me.z+me.vz*.16+rnd(-k,k);
+  if(Math.abs(vt-vf)>.002){vf+=(vt-vf)*.16;setCam()}
   if(!draw.p)draw.p=new T.Vector3(tx,ty,tz);const p=draw.p;if(mode==='menu')p.set(PADS[0].x-W/H*4.2,3,PADS[0].z+W/H*4.2);p.x+=(tx-p.x)*.14;p.y+=(ty-p.y)*.14;p.z+=(tz-p.z)*.14;
   cam.position.copy(p).add(CAMDIR);cam.lookAt(p);cam.updateMatrixWorld();
   const g=2;sun.target.position.set(Math.round(p.x/g)*g,0,Math.round(p.z/g)*g);sun.position.copy(sun.target.position).add(v0.set(-34,62,44));

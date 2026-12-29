@@ -1,9 +1,9 @@
 {
-  "code": 57,
-  "name": "8.5",
+  "code": 58,
+  "name": "8.6",
   "shell": 1,
-  "notes": "Comanche szybszy o 15%.",
+  "notes": "Przycisk View x1, x2, x3 w grze. Działka Apache'a i Comanche'a słabsze o 20%. Tytuł w lobby wyżej.",
   "files": {
-    "index.html": "0a99bd0053d4ff922c445073b9a06a411585d3a3f4db26ca9d34c0d1225855bc"
+    "index.html": "c29977a0aca023ec683022f276661d143d03eac60dc830f199eb106922c9a374"
   }
 }
