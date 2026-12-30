@@ -13,3 +13,4 @@
 1.12: Pociski wroga są dużo mniejsze i trochę szybsze. Pociski śmigłowca bez zmian.
 1.13: Przyciski do strzelania są mniejsze. Nad nimi jest lista z zapasem amunicji i rakiet, a kończący się zapas robi się czerwony. Gra jest trudniejsza: wróg bije o 30% mocniej i ma 15% więcej wytrzymałości.
 1.14: Pociski z działek i karabinów są mniejsze. Ostrzeżenia, na przykład o kończącym się paliwie, to teraz sam czerwony napis bez tła.
+1.15: Lista amunicji ma same ikony i liczby. Ciężkie rakiety mają dużą ikonę, lekkie małą, także na przyciskach.

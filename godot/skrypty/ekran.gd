@@ -363,16 +363,17 @@ func gra(z: Zasady) -> void:
 	var d0 := srodek if drazek >= 0 else Vector2(lewa(210, H) + 72 if g.pr.opcje.lewy else x1 - 88, H - 76); obraz("drazek", d0.x - 66, d0.y - 66, 132, 132); var gk := d0 + wych * 50; obraz("galka", gk.x - 33, gk.y - 33, 66, 66)
 	amunicja(z, 10 + hh); pad(ogien, "", z.amunicja >= 1); pad(lekkie, "", z.lekkie >= 1); if z.s.ciezkie: pad(ciezkie, "", z.ciezkie >= 1)
 	pad(flary, "%d s" % ceili(z.cd_flar) if z.cd_flar > 0 else "Flary", z.cd_flar <= 0); if z.kampania: pad(atak, "2000", z.atak_gotowy())
-func amunicja(z: Zasady, dol: float) -> void: # lista z zapasem broni nad przyciskami; brak miga na czerwono
-	var l := [["i_ogien", "Działko" if z.s.dzialko else "Karabiny", z.amunicja, z.s.pociski], ["i_lekkie", "Lekkie", z.lekkie, z.s.lekkie]]; if z.s.ciezkie: l.append(["i_ciezkie", "Ciężkie", z.ciezkie, z.s.ciezkie])
-	const WW := 124.0; const HW := 19.0; var h := l.size() * HW + 8; var x := x1 - WW - 6; var y := H - 163 - h
-	if not g.pr.opcje.lewy: x = x0 + 80; y = maxf(dol + 3, H - 143 - h)
-	pole(x, y, WW, h, Color(.08, .1, .06, .72)); pole(x, y, 3, h, ZLOTY)
+func amunicja(z: Zasady, dol: float) -> void: # zapas broni nad przyciskami: ikona i liczba; brak miga na czerwono
+	var l := [["i_ogien", 14.0, 20.0, z.amunicja, z.s.pociski], ["i_lekkie", 11.0, 18.0, z.lekkie, z.s.lekkie]]; if z.s.ciezkie: l.append(["i_ciezkie", 25.0, 28.0, z.ciezkie, z.s.ciezkie]) # ikona, jej wysokość, wysokość wiersza, ile, z ilu
+	const WW := 78.0; var h := 6.0; for q in l: h += q[2]
+	var x := x1 - WW - 8; var y := H - 163 - h
+	if not g.pr.opcje.lewy: y = maxf(dol + 3, H - 143 - h); x = x0 + (80 if y + h < H - 138 else 142)
+	pole(x, y, WW, h, Color(.08, .1, .06, .72)); pole(x, y, 3, h, ZLOTY); var ry := y + 3
 	for i in l.size():
-		var q: Array = l[i]; var ry := y + 4 + i * HW; var bez: bool = i == 0 and not z.kampania; var malo: bool = not bez and q[2] < maxf(1, q[3] * .2); var k := CZERWONY.lerp(KREM, .5 + .5 * sin(z.czas * 9)) if malo and q[2] < 1 else ROZ if malo else KREM
-		var t: Texture2D = ob[q[0]]; var ih := 13.0; var iw := ih * t.get_width() / t.get_height(); obraz(q[0], x + 15 - iw / 2, ry + 3, iw, ih); srodek_l(x + 28, ry, HW, q[1], 13.5)
-		if not bez: pisz(x, ry - 2.1, WW - 8, str(int(q[2])), 16, k, 2, true); continue
-		var os := PackedVector2Array(); for j in 33: var u := TAU * j / 32; var m := 1 + sin(u) ** 2; os.append(Vector2(x + WW - 20 + 11 * cos(u) / m, ry + HW / 2 + 13 * sin(u) * cos(u) / m) * S) # znak nieskończoności: w falach amunicja się nie kończy
+		var q: Array = l[i]; var hw: float = q[2]; var bez: bool = i == 0 and not z.kampania; var malo: bool = not bez and q[3] < maxf(1, q[4] * .2); var k := CZERWONY.lerp(KREM, .5 + .5 * sin(z.czas * 9)) if malo and q[3] < 1 else ROZ if malo else KREM
+		var t: Texture2D = ob[q[0]]; var ih: float = q[1]; var iw := ih * t.get_width() / t.get_height(); obraz(q[0], x + 19 - iw / 2, ry + (hw - ih) / 2, iw, ih); ry += hw
+		if not bez: pisz(x, ry - hw / 2 - 11.6, WW - 9, str(int(q[3])), 16, k, 2, true); continue
+		var os := PackedVector2Array(); for j in 33: var u := TAU * j / 32; var m := 1 + sin(u) ** 2; os.append(Vector2(x + WW - 21 + 11 * cos(u) / m, ry - hw / 2 + 13 * sin(u) * cos(u) / m) * S) # znak nieskończoności: w falach amunicja się nie kończy
 		draw_polyline(os, KREM, 2.4 * S, true)
 func pad(b: Guzik, t: String, ok: bool) -> void: var on := b.palec >= 0; var r := b.r * (.95 if on else 1.0) + 8; obraz(b.id, b.c.x - r, b.c.y - r, r * 2, r * 2, Color(1.3, 1.3, 1.3) if on else Color.WHITE if ok else Color(.55, .55, .55, .9)); srodkiem(b.c.x - b.r, b.c.y + b.r * .2, b.r * 2, b.r * .5, t, clampf(b.r * .36, 11.5, 16.5) - (2 if t.length() > 6 else 0), KREM if ok else Color(KREM, .6), true)
 func znacznik(w: Zasady.Wrog) -> void:
