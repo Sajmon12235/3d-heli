@@ -9,3 +9,4 @@
 1.8: Black Hawk zbudowany od nowa według zdjęć: szeroki kadłub, trzy płaskie szyby, duży garb z silnikami, sonda do tankowania, strzelcy i żołnierze w drzwiach. Kolor oliwkowy.
 1.9: Little Bird zbudowany od nowa według zdjęć: przezroczysta kabina z pilotami, otwarte drzwi, duże zasobniki rakiet, głowica z kamerami i śmigło ogonowe w biało-czerwone pasy. Kolor brązowy.
 1.10: Prawdziwa balistyka pocisków z karabinów i działek: opadają, hamują w powietrzu, przejmują prędkość śmigłowca i czasem rykoszetują. Twoje pociski świecą na czerwono, wroga na zielono. Przy trafieniu w ziemię tryska pył.
+1.11: Pociski wroga mają realistyczny kolor rozgrzanej smugi: jasny środek i bursztynowa poświata zamiast zieleni. Wszystkie smugi wyraźniej odcinają się od piasku.

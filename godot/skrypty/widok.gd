@@ -279,10 +279,10 @@ func ustaw(dt: float) -> void:
 			if nr < 80: rakiety.set_instance_transform(nr, Transform3D(b, q.p)); rakiety.set_instance_color(nr, Color.WHITE); nr += 1
 			if puff and absf(q.p.x - g.x) + absf(q.p.z - g.z) < 90: efekty.smuga(q.p, .7 if q.rodzaj == Zasady.P.LEKKA or q.rodzaj == Zasady.P.SALWOWA else 1.2)
 		elif ns < 260:
-			# długość smugi zależy od prędkości; nasze pociski świecą na czerwono, wroga na zielono
+			# długość smugi zależy od prędkości; nasze pociski świecą na czerwono, wroga na bursztynowo
 			var dl := q.v.length() * .021; var r := Vector3(.26, .26, dl); var c := Color(1, .1, .03)
-			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.42, .42, dl * 2.1); c = Color(.04, .85, .12)
-			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.8, .8, dl * 2.4); c = Color(.1, .9, .15)
+			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.52, .52, dl * 2.2); c = Color(1, .58, .02)
+			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.8, .8, dl * 2.4); c = Color(1, .5, .02)
 			elif q.duzy: r = Vector3(.42, .42, dl * 1.25); c = Color(1, .12, .03)
 			elif not q.smugowy: r = Vector3(.1, .1, dl); c = Color(.35, .2, .12, .6)
 			if q.odbity: r *= Vector3(.7, .7, 1.2); c.a = minf(1, q.t * 3)
