@@ -16,7 +16,8 @@ var modele := {}; var rzeczy := {}; var smugi: MultiMesh; var rakiety: MultiMesh
 var punkt := Vector3.ZERO; var polowa := 16.0; var puff_t := 0.0; var fala := 0.0; var logo_t := 0.0; var wejscie := -1.0; var etap := 0; var poprz := Vector3.ZERO; var slychac := [false, false]; var pokaz: Pokaz; var wolno := 0.0; var klatek := 0; var fps := 0; var skala := 1.0
 const KIER := Vector3(.6042, .5196, .6042); const ZOOM := [1.0, 1.32, 1.68]
 
-func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://modele/%s.res" % n); w.material_override = m if m else mat; rodzic.add_child(w); return w
+static func plik(n: String) -> String: var g := "res://grafika/%s.res" % n; return g if ResourceLoader.exists(g) else "res://modele/%s.res" % n # nowe modele mają pierwszeństwo
+func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load(plik(n)); w.material_override = m if m else mat; rodzic.add_child(w); szyby(n, w); return w
 # samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
@@ -37,7 +38,7 @@ func ozyw_samolot(p: Zasady.Samolot, dt: float) -> void:
 	var u := smoothstep(4.0, 11.0, p.y); s_podwozie.position.y = u * 2.3; s_podwozie.scale = Vector3(1 - u * .35, 1 - u * .55, 1); s_podwozie.visible = u < .98
 	for i in s_lampy.size(): s_lampy[i].visible = not zly and (i < 2 or fmod(g.czas + i * .5, 1.2) < .14)
 	var m := mat_wrak if zly else mat; if samolot.material_override != m: samolot.material_override = m; s_podwozie.material_override = m; for w in s_wiatraki: w.material_override = m
-static func jest(n: String) -> bool: return ResourceLoader.exists("res://modele/%s.res" % n)
+static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
 func _ready() -> void:
@@ -252,7 +253,7 @@ func ustaw(dt: float) -> void:
 		if not m.padl:
 			m.padl = true; m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load("res://modele/camp_open.res")
 			else:
-				for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak
+				for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak; for c in q.get_children(): c.material_override = mat_wrak
 				if m.wieza and not w.k.lata: m.wieza.rotation.z = randf_range(-.5, .5); m.wieza.position.y -= .15
 				if w.k.staly and w.k.id != "aa" and w.k.id != "flak": m.korzen.scale.y = .42
 		m.korzen.visible = w_zasiegu(w.x, w.z); m.korzen.position = Vector3(w.x, w.y, w.z); if not w.k.staly or w.spada: m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll)

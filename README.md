@@ -26,10 +26,10 @@ Pobierz [Godot 4.7](https://godotengine.org/download), zaimportuj folder `godot`
 - `skrypty/start.gd` podmienia pliki gry na pobraną aktualizację, `aktualizacja.gd` ją pobiera.
 - `skrypty/zasady.gd` to zasady gry bez grafiki, `widok.gd` scena, `ekran.gd` panel, menu i dotyk, `profil.gd` zapisy i opcje, `efekty.gd` i `shadery/` wybuchy, dym, woda.
 - `modele/`, `ekran/`, `dane/` to modele, grafika i plansze przeniesione z wersji 9.9 w Three.js.
-- `grafika/` to modele zrobione już w Godocie. Budują je `narzedzia/samolot.gd`, `smiglowce.gd` i `okret.gd` na wspólnych klockach z `bryly.gd`.
+- `grafika/` to modele zrobione już w Godocie. Budują je `narzedzia/samolot.gd`, `smiglowce.gd`, `okret.gd` i `wrogowie.gd` na wspólnych klockach z `bryly.gd`.
 - `testy/automat.gd` gra wszystkie misje bez grafiki: `godot --headless --path godot -s testy/automat.gd`.
 - `testy/zdjecia.tscn` przechodzi ekrany i bossów, zapisując zdjęcia, `testy/dotyk.tscn` sprawdza dwa palce naraz.
-- `testy/podglad.tscn` pokazuje modele z bliska: na końcu polecenia dopisz `samolot`, `smiglowce` albo `okret`.
+- `testy/podglad.tscn` pokazuje modele z bliska: na końcu polecenia dopisz `samolot`, `smiglowce`, `okret` albo `wrogowie`.
 
 ## Starsze wersje
 
