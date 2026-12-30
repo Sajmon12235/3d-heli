@@ -73,4 +73,4 @@ func comanche() -> void:
 	pion([[.2, .001, A], [.18, .2, A], [.1, .36, A], [.0, .48, SZ], [-.05, .49, B], [-.12, .42, B], [-.17, .2, B]], Vector3.ZERO, 24); lopaty(5, 4.05, .38, .16, .3, "9a9c86", .46); zapisz("h_rah_r"); smiglo(8, .67, .15); zapisz("h_rah_t")
 	prog = .97; bok([[.3, -.16, .1], [.34, .02, .12], [-.2, .08, .17], [-.26, -.1, .15], [-.05, -.2, .12]], B); prog = .766; for s in [1, -1]: toczone([[1.42, .015, "0e0f0d"], [1.42, .045, CZ], [1.25, .045, CZ], [1.22, .028, "3d413e"], [.6, .032, "3d413e"], [.58, .05, CZ], [.2, .055, CZ]], Vector3(s * .06, -.05, 0), 8)
 	klocek(Vector3(0, -.05, .95), Vector3(.2, .05, .08), CZ); zapisz("h_rah_g")
-func _init() -> void: comanche(); quit()
+func _init() -> void: if get_script().resource_path.ends_with("comanche.gd"): comanche(); quit()

@@ -1,5 +1,5 @@
 extends "res://narzedzia/bryly.gd"
-# Buduje cztery śmigłowce (Comanche jest w comanche.gd): grafika/h_<id>.res (kadłub), _r (wirnik), _t (śmigło ogonowe), _g (działko).
+# Buduje trzy śmigłowce (Comanche jest w comanche.gd, Black Hawk w blackhawk.gd): grafika/h_<id>.res (kadłub), _r (wirnik), _t (śmigło ogonowe), _g (działko).
 # godot --headless --path godot -s narzedzia/smiglowce.gd
 # Wirniki i działka obracają się wokół punktów z dane/wspolne.txt (craft). Płozy i koła kończą się na y = -1.13.
 const DOL := -1.13; const CZERN := "1c1e1d"; const GUMA := "17191a"; const STALOWY := "7d8488"; const ZIEL := "5cff9a"; const CZER := "ff5040"; const PIASEK := "e9b44a"
@@ -70,46 +70,6 @@ func light() -> void:
 	antena(Vector3(0, -.68, .2), -.24, CZERN); antena(Vector3(0, .72, -2.6), .26, B); for s in [1, -1]: pret(Vector3(s * .16, -.3, 2.0), Vector3(s * .16, -.33, 2.36), .02, CZERN, 5)
 	pret(Vector3(.05, .93, 1.02), Vector3(.05, 1.12, 1.1), .025, CZERN); pret(Vector3(.05, -.62, 1.0), Vector3(.05, -.86, 1.12), .025, CZERN) # noże do lin
 	zapisz("h_light"); piasta(.2, "55563a"); lopaty(6, 3.42, .21, .13, .07, PIASEK); zapisz("h_light_r"); smiglo(4, .75, .13, [0.0, PI * .4, PI, PI * 1.4]); zapisz("h_light_t")
-
-# ---------- Black Hawk: szeroka kabina z otwartymi drzwiami, dwa silniki, wysięgniki, pochylone śmigło ogonowe ----------
-func hawk() -> void:
-	const A := "5f5a4e"; const B := "444138"; const C := "7a7466"
-	var T := [[2.98, -.34, .05, .05, .05, 2], [2.92, -.34, .26, .2, .2, 2.2], [2.68, -.32, .52, .38, .36, 2.5], [2.36, -.22, .7, .56, .5, 2.8], [1.98, -.06, .8, .74, .7, 3.1], [1.62, .02, .86, .86, .8, 3.5], [1.2, .03, .88, .89, .84, 3.8], [-1.0, .03, .88, .89, .84, 3.8], [-1.5, .09, .8, .83, .76, 3.4], [-2.1, .22, .58, .64, .58, 2.8], [-2.7, .32, .36, .42, .4, 2.4], [-3.4, .36, .28, .32, .3, 2.2], [-4.6, .42, .19, .22, .2, 2.1], [-5.2, .46, .12, .14, .13, 2]]
-	bryla(T, func(z, st): return "38352e" if st < -58 else B if st < -30 else A)
-	# szyby czołowe z ramą, okna boczne kabiny, okienka w podłodze
-	szyba(T, 2.5, 1.74, func(u): return lerpf(24, 47, u), 86.5); naklejka(T, 1.9, 1.24, -50, 42, C, .008); naklejka(T, 1.87, 1.27, -48, 40, A, .012); szyba(T, 1.82, 1.34, 3, 36)
-	naklejka(T, 2.96, 2.72, -90, 90, B, .008)
-	# otwarte drzwi ładowni: ciemne wnętrze, ławka, strzelec i odsunięte skrzydło drzwi z oknami
-	naklejka(T, 1.12, -.12, -46, 40, "14130f", .01); naklejka(T, 1.16, -.16, 40, 43, C, .02); naklejka(T, 1.16, -.16, -49, -46, C, .02)
-	naklejka(T, -.12, -1.3, -46, 42, C, .02); naklejka(T, -.16, -1.26, -44, 40, A, .03); szyba(T, -.4, -1.0, 2, 32)
-	for s in [1, -1]:
-		kula(Vector3(s * .82, .3, .52), .17, "6f7550"); klocek(Vector3(s * .76, .0, .5), Vector3(.24, .4, .34), "585d40"); klocek(Vector3(s * .86, .31, .64), Vector3(.12, .09, .1), CZERN); pret(Vector3(s * .84, .05, .56), Vector3(s * 1.05, -.04, .66), .05, "585d40", 6)
-		pret(Vector3(s * .84, -.34, .72), Vector3(s * 1.07, -.16, .72), .035, STALOWY, 6); klocek(Vector3(s * 1.07, -.08, .62), Vector3(.13, .16, .36), "33362f"); klocek(Vector3(s * 1.0, -.2, .56), Vector3(.12, .2, .22), "5c5f45"); karabin(Vector3(s * 1.07, -.07, .82), .66, .045)
-	# grzbiet i dwa silniki z wlotami i tłumikami wydechu
-	var S := [[1.1, .92, .06, .06, .06, 2], [.95, .94, .28, .2, .2, 2.6], [.3, .98, .38, .5, .3, 3], [-.4, 1.0, .38, .54, .3, 3], [-1.2, .96, .34, .48, .3, 2.8], [-1.9, .84, .26, .28, .3, 2.4], [-2.5, .7, .1, .1, .1, 2]]
-	bryla(S, func(_z, st): return A if st < 55 else B)
-	var N := [[.86, 0, .2, .2, .2, 2.2], [.7, 0, .27, .25, .25, 2.4], [.1, 0, .3, .29, .28, 2.6], [-.7, 0, .3, .29, .28, 2.6], [-1.15, .0, .24, .24, .24, 2.3], [-1.35, .0, .2, .2, .2, 2]]
-	for s in [1, -1]:
-		var o := Vector3(s * .56, 1.13, 0); bryla(N, A, o); toczone([[.05, .16, C], [.04, .2, C], [-.05, .21, C]], o + Vector3(0, 0, .86), 14); toczone([[.03, .001, "6a7074"], [-.02, .1, CZERN], [-.02, .17, CZERN]], o + Vector3(0, 0, .88), 14)
-		for z in [.3, .1, -.1]: naklejka(N, z, z - .1, -8, 22, "2c2a24", .012, o, [s]); naklejka(N, .5, .44, -90, 90, C, .008, o, [s])
-		tf = Transform3D(Basis(Vector3.UP, -s * .3), o + Vector3(0, 0, -1.2)); toczone([[.1, .2, B], [-.1, .24, B], [-.52, .24, B], [-.62, .2, CZERN], [-.5, .16, CZERN], [-.5, .001, CZERN]], Vector3.ZERO, 14, Vector3(1, .92, 1)); tf = Transform3D.IDENTITY
-	maszt(Vector3(0, 1.848, -.088), 1.46, .085, B)
-	# ogon: skośna belka, statecznik poziomy, śmigło po prawej
-	pletwa([[.38, -4.2, 1.1, .16], [.7, -4.55, .95, .15], [1.3, -4.95, .78, .13], [1.95, -5.3, .66, .1], [2.12, -5.42, .5, .08]], func(i, j, _g): return B if j > 6 or i == 3 else A); poziomy([[0, .3, -4.72, .86, .08], [.7, .3, -4.74, .82, .07], [1.36, .3, -4.86, .62, .05]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A)
-	naklejka(T, -3.0, -3.16, -90, 90, PIASEK, .006); naklejka(T, -3.24, -3.3, -90, 90, PIASEK, .006); pret(Vector3(.02, 1.76, -5.5), Vector3(.26, 1.778, -5.5), .085, "3a3f41"); rura([Vector3(0, .62, -2.6), Vector3(0, .62, -4.4)], .06, B)
-	# wysięgniki: zasobnik rakiet i zbiornik paliwa
-	for s in [1, -1]:
-		plat([[Vector3(s * .72, .78, -.18), .62, .13, Vector3.UP], [Vector3(s * 2.24, .52, -.22), .5, .09, Vector3.UP]], func(_i, j, _g): return C if j < 2 else A, 1.0); pret(Vector3(s * .84, .1, -.44), Vector3(s * 1.42, .62, -.44), .045, B, 6); pret(Vector3(s * .84, .1, -.62), Vector3(s * 1.42, .62, -.62), .035, B, 6)
-		klocek(Vector3(s * 1.5, .52, -.45), Vector3(.08, .24, .5), CZERN); zasobnik(Vector3(s * 1.5, .27, -.34), .22, 1.25, B, "e8402a")
-		klocek(Vector3(s * 2.1, .44, -.45), Vector3(.07, .24, .5), CZERN); toczone([[.78, .001, A], [.72, .08, A], [.52, .18, A], [.25, .225, A], [.2, .225, C], [.16, .225, A], [-.5, .225, A], [-.85, .13, A], [-1.0, .02, A]], Vector3(s * 2.1, .16, -.4), 16); klocek(Vector3(s * 2.1, .16, -1.22), Vector3(.5, .02, .2), B); klocek(Vector3(s * 2.1, .16, -1.22), Vector3(.02, .5, .2), B)
-	swiatla(2.27, .53, -.4); kula(Vector3(0, 2.16, -5.7), .045, "ffffff", 6); kula(Vector3(0, 1.38, -1.5), .06, CZER, 8)
-	# podwozie
-	for s in [1, -1]: pret(Vector3(s * .72, -.55, 1.3), Vector3(s * .98, -.86, 1.06), .07, STALOWY); pret(Vector3(s * .8, -.2, .98), Vector3(s * .98, -.84, 1.06), .05, "b9bfc3"); kolo(Vector3(s * 1.05, DOL + .22, 1.05), .22, .17)
-	pret(Vector3(0, .2, -4.0), Vector3(0, -.86, -4.12), .055, STALOWY); pret(Vector3(0, .1, -3.7), Vector3(0, -.6, -4.05), .035, STALOWY); kolo(Vector3(.09, DOL + .16, -4.15), .16, .1); kolo(Vector3(-.09, DOL + .16, -4.15), .16, .1); pret(Vector3(-.12, -.96, -4.15), Vector3(.12, -.96, -4.15), .03, STALOWY)
-	glowica(Vector3(0, -.8, 2.35), .16, "2c2f2c"); klocek(Vector3(.62, 1.5, -.1), Vector3(.12, .12, .3), B); pret(Vector3(.3, 1.5, .1), Vector3(1.05, 1.36, .35), .05, B); pion([[.06, .09, CZERN], [-.1, .09, CZERN]], Vector3(1.05, 1.3, .35), 10) # wciągarka ratownicza
-	antena(Vector3(0, .8, -2.0), .3, B); antena(Vector3(0, -.76, -.4), -.2, CZERN); rura([Vector3(.42, -.52, 1.3), Vector3(.42, -.6, 3.2)], .035, C) # sonda do tankowania
-	pret(Vector3(0, .84, 1.55), Vector3(0, 1.12, 1.68), .025, CZERN)
-	zapisz("h_hawk"); piasta(.26, B); lopaty(4, 4.36, .33, .2, .16, PIASEK, .5); zapisz("h_hawk_r"); smiglo(4, .9, .16); zapisz("h_hawk_t")
 
 # ---------- Cobra: piaskowa AH-1F według zdjęcia: wąski, wysoki kadłub, płaskie szyby, czarny wydech, trzylufowe działko ----------
 const PIA := "c4ab7c"; const PIA2 := "a89066"; const PIA3 := "d4be92"
@@ -237,4 +197,4 @@ func ah64() -> void:
 	toczone([[1.66, .02, CZ], [1.66, .08, "2a2a26"], [1.46, .08, "2a2a26"], [1.43, .045, MET], [.7, .05, MET], [.68, .08, "2a2a26"], [.3, .09, "2a2a26"]], Vector3(0, -.06, 0), 12); zapisz("h_ah64_g")
 
 func _init() -> void:
-	if glowny and get_script().resource_path.ends_with("smiglowce.gd"): light(); hawk(); cobra(); ah64(); quit()
+	if glowny and get_script().resource_path.ends_with("smiglowce.gd"): light(); cobra(); ah64(); quit()
