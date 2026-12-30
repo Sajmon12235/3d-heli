@@ -111,35 +111,65 @@ func hawk() -> void:
 	pret(Vector3(0, .84, 1.55), Vector3(0, 1.12, 1.68), .025, CZERN)
 	zapisz("h_hawk"); piasta(.26, B); lopaty(4, 4.36, .33, .2, .16, PIASEK, .5); zapisz("h_hawk_r"); smiglo(4, .9, .16); zapisz("h_hawk_t")
 
-# ---------- Cobra: wąski kadłub, długa kabina na dwie osoby, skrzydełka, płozy ----------
+# ---------- Cobra: piaskowa AH-1F według zdjęcia: wąski, wysoki kadłub, płaskie szyby, czarny wydech, trzylufowe działko ----------
+const PIA := "c4ab7c"; const PIA2 := "a89066"; const PIA3 := "d4be92"
+const LITERY := {"S": [[1, 2], [0, 2], [0, 1], [1, 1], [1, 0], [0, 0]], "G": [[1, 2], [0, 2], [0, 0], [1, 0], [1, 1], [.5, 1]], "-": [[.1, 1], [.9, 1]], "T": [[0, 2], [1, 2], [.5, 2], [.5, 0]], "E": [[1, 2], [0, 2], [0, 1], [.8, 1], [0, 1], [0, 0], [1, 0]], "C": [[1, 2], [0, 2], [0, 0], [1, 0]], "H": [[0, 2], [0, 0], [0, 1], [1, 1], [1, 2], [1, 0]], "0": [[0, 0], [1, 0], [1, 2], [0, 2], [0, 0]], "7": [[0, 2], [1, 2], [.35, 0]]}
+func napis_bok(T: Array, t: String, z: float, st: float, h: float, k: String) -> void: # napis na obu burtach, z to jego środek
+	for s in [1, -1]: for i in t.length():
+		var p: Array = LITERY[t[i]]; for j in p.size() - 1:
+			var f := func(q: Array) -> Vector3: var zz: float = z - s * ((i * 1.5 + q[0]) - t.length() * .75 + .25) * h * .42; var a := pkt(T, zz, st, .012); return Vector3(s * a.x, a.y + (q[1] - 1) * h / 2, zz)
+			var a: Vector3 = f.call(p[j]); var b: Vector3 = f.call(p[j + 1]); var u := (b - a).normalized() * h * .07; var n := Vector3(0, -u.z, u.y); a -= u; b += u; sciana([a - n, a + n, b + n, b - n], k, Vector3(s, 0, 0))
 func cobra_kadlub() -> void:
-	const A := "6d7248"; const B := "515635"; const C := "868b60"
-	var T := [[3.02, -.02, .05, .05, .05, 2], [2.94, -.02, .2, .17, .18, 2.2], [2.6, .0, .37, .3, .36, 2.5], [1.9, .03, .5, .46, .5, 2.8], [1.1, .05, .57, .58, .57, 3], [.2, .07, .61, .7, .6, 3], [-.8, .11, .61, .74, .58, 3], [-1.45, .2, .51, .62, .48, 2.8], [-1.95, .32, .39, .44, .38, 2.4], [-2.6, .4, .3, .33, .31, 2.2], [-3.8, .52, .21, .23, .21, 2], [-5.0, .64, .14, .15, .14, 2], [-5.2, .66, .06, .06, .06, 2]]
-	bryla(T, func(_z, st): return B if st < -34 else A)
-	naklejka(T, 1.7, .95, -30, 14, C, .008); naklejka(T, 1.66, .99, -28, 12, A, .013); naklejka(T, .3, -.5, -28, 6, C, .008); naklejka(T, .26, -.46, -26, 4, A, .013); naklejka(T, -1.0, -1.5, -10, 20, C, .01); naklejka(T, -2.3, -2.44, -90, 90, PIASEK, .006); naklejka(T, -4.4, -4.52, -90, 90, B, .006)
-	# kabina w dwóch stopniach: strzelec niżej z przodu, pilot wyżej z tyłu
-	var K := [[2.42, .38, .05, .04, .05, 2], [2.3, .4, .22, .12, .2, 2.4], [2.0, .46, .36, .34, .3, 2.8], [1.6, .5, .42, .54, .4, 3], [1.22, .52, .44, .62, .4, 3], [.9, .54, .46, .78, .4, 3], [.55, .56, .47, .93, .4, 3], [.0, .58, .46, .96, .4, 3], [-.4, .58, .43, .88, .4, 2.8], [-.7, .56, .3, .66, .3, 2.4]]
-	bryla(K, A); szyba(K, 2.26, 1.86, func(u): return lerpf(24, -2, u), 86.5); szyba(K, 1.78, 1.02, -4, 82); szyba(K, .94, -.1, -4, 80)
-	# silnik: wloty po bokach, żaluzje, jedna dysza z tyłu
-	var S := [[-.25, .9, .2, .3, .2, 2.4], [-.45, .92, .44, .6, .3, 2.8], [-.9, .92, .48, .66, .32, 2.8], [-1.4, .86, .42, .54, .32, 2.6], [-1.9, .78, .3, .34, .28, 2.3], [-2.15, .76, .26, .27, .26, 2]]
-	bryla(S, func(_z, st): return B if st < 58 else "474b2f"); for z in [-.95, -1.1, -1.25, -1.4]: naklejka(S, z, z - .08, 8, 40, "26281b", .012)
-	var N := [[.12, .0, .1, .13, .13, 2.2], [-.1, .0, .15, .2, .2, 2.5], [-.7, .0, .15, .2, .2, 2.5], [-1.15, .0, .05, .08, .08, 2]]
-	for s in [1, -1]: bryla(N, A, Vector3(s * .56, .86, 0)); toczone([[.02, .001, CZERN], [.02, .11, CZERN], [-.04, .13, C]], Vector3(s * .56, .86, .12), 12, Vector3(.8, 1, 1))
-	toczone([[.1, .25, B], [-.05, .27, STALOWY], [-.4, .24, STALOWY], [-.42, .19, CZERN], [-.2, .18, CZERN], [-.2, .001, CZERN]], Vector3(0, .8, -2.1), 16); maszt(Vector3(0, 2.322, -.392), 1.66, .085, B)
-	# ogon
-	pletwa([[.55, -4.35, .95, .1], [1.0, -4.72, .72, .1], [1.7, -5.18, .58, .08], [2.42, -5.62, .46, .05], [2.52, -5.72, .34, .03]], func(i, j, _g): return B if j > 6 or i == 3 else A); pletwa([[.6, -4.5, .6, .06], [.2, -4.8, .42, .05], [-.05, -5.0, .24, .03]], B); poziomy([[.1, .52, -3.5, .55, .06], [1.3, .54, -3.62, .42, .04]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A)
-	pret(Vector3(.03, 1.96, -5.55), Vector3(.27, 1.977, -5.568), .08, "3a3f41"); kula(Vector3(0, 2.52, -5.95), .04, "ffffff", 6); rura([Vector3(0, .78, -2.4), Vector3(0, .78, -4.7)], .045, B)
-	# skrzydełka: lekkie rakiety bliżej, ciężkie na końcach
+	const A := PIA; const B := PIA2; const C := PIA3; const SZEW := "97805a"
+	var T := [[3.0, .16, .2, .17, .2, 3], [2.93, .14, .31, .27, .32, 3], [2.55, .06, .41, .46, .5, 3.4], [1.9, .02, .48, .6, .6, 3.8], [.9, .02, .52, .68, .66, 4], [-.3, .06, .54, .76, .7, 4], [-1.0, .1, .51, .72, .68, 3.6], [-1.6, .16, .44, .56, .58, 3], [-2.2, .24, .34, .4, .45, 2.6], [-2.9, .32, .26, .3, .33, 2.3], [-4.4, .47, .18, .21, .2, 2.1], [-5.3, .58, .13, .15, .14, 2], [-5.5, .6, .05, .06, .06, 2]]
+	bryla(T, func(_z, st): return B if st < -52 else A)
+	for q in [[1.55, .75, -30, 12], [.6, -.25, -34, 10], [2.35, 1.7, -30, 4]]: naklejka(T, q[0], q[1], q[2], q[3], SZEW, .006); naklejka(T, q[0] - .025, q[1] + .025, q[2] + 1.5, q[3] - 1.5, A, .011)
+	naklejka(T, -.45, -.95, -12, 14, SZEW, .006); naklejka(T, -.475, -.925, -10.5, 12.5, C, .011); for z in [-2.6, -4.0]: naklejka(T, z, z - .03, -90, 90, SZEW, .006)
+	# wał napędu śmigła wzdłuż grzbietu belki
+	rura([Vector3(0, .62, -2.3), Vector3(0, .69, -4.8)], .06, A); napis_bok(T, "SG-TECH", -3.12, 0, .19, "2a2721")
+	# kabina z płaskich tafli: czołowa, strzelca, pilota i jedna dachowa
+	var y := .5; var S0 := Vector3(.3, y, 2.5); var S2 := Vector3(.49, y + .1, 1.02); var S3 := Vector3(.51, y + .14, .02); var S4 := Vector3(.46, y + .2, -.6); var T1 := Vector3(.29, 1.2, 1.78); var T2 := Vector3(.34, 1.36, .96); var T3 := Vector3(.35, 1.46, .02); var T4 := Vector3(.33, 1.5, -.6); var L := Vector3(-1, 1, 1)
+	tafla([S0, S0 * L, T1 * L, T1], Vector3(0, .6, 1), .045, A); tafla([T1, T1 * L, T2 * L, T2], Vector3.UP, .045, A); sciana([T2, T2 * L, T3 * L, T3], A, Vector3.UP); sciana([T3, T3 * L, T4 * L, T4], A, Vector3.UP); sciana([S0, S0 * L, S0 * L - Vector3(0, .3, -.1), S0 - Vector3(0, .3, -.1)], A, Vector3.BACK)
 	for s in [1, -1]:
-		plat([[Vector3(s * .4, .2, .3), .82, .14, Vector3.UP], [Vector3(s * 2.12, .14, .08), .56, .08, Vector3.UP]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A, 1.0)
-		klocek(Vector3(s * 1.22, .02, -.12), Vector3(.08, .2, .5), CZERN); zasobnik(Vector3(s * 1.22, -.22, -.02), .22, 1.3, C, "e8402a"); klocek(Vector3(s * 1.95, .0, -.12), Vector3(.07, .16, .4), CZERN); pocisk(Vector3(s * 1.95, -.17, -.05), .125, 1.5, "3a3f3a", "e8402a")
-	swiatla(2.16, .15, -.15)
-	plozy(.96, 1.85, -1.35, [[.95, .4, -.45], [-.75, .4, -.42]], "2a2c24"); glowica(Vector3(0, -.12, 2.98), .19, "2f332e"); pion([[.12, .3, B], [-.1, .26, B], [-.14, .2, CZERN]], Vector3(0, -.46, 2.175), 14)
-	antena(Vector3(0, .66, -2.9), .26, B); antena(Vector3(0, -.46, -.2), -.2, CZERN); rura([Vector3(.28, .28, 2.72), Vector3(.28, .3, 3.12)], .018, CZERN, 5); pret(Vector3(0, 1.48, .2), Vector3(0, 1.7, .3), .025, CZERN)
+		var m := Vector3(s, 1, 1); var k := Vector3(s, .2, 0); tafla([S0 * m, S2 * m, T2 * m, T1 * m], k, .045, A); tafla([S2 * m, S3 * m, T3 * m, T2 * m], k, .045, A); sciana([S3 * m, S4 * m, T4 * m, T3 * m], A, k)
+		for q in [[S0, S2], [S2, S3], [S3, S4]]: sciana([q[0] * m, q[1] * m, q[1] * m - Vector3(0, .35, 0), q[0] * m - Vector3(0, .35, 0)], A, Vector3(s, 0, 0))
+		pret(S2 * m, T2 * m, .022, B, 5); pret(S0 * m, T1 * m, .022, B, 5)
+	pret(T1, T1 * L, .022, B, 5)
+	# wysoka obudowa przekładni przechodząca w silnik
+	var P := [[-.05, 1.05, .28, .36, .3, 3], [-.2, 1.08, .36, .54, .4, 3.4], [-.6, 1.08, .4, .64, .5, 3.6], [-1.05, 1.02, .4, .62, .5, 3.4], [-1.45, .94, .38, .46, .5, 3], [-1.9, .88, .36, .4, .42, 2.5], [-2.3, .86, .33, .34, .36, 2.1]]
+	bryla(P, A); naklejka(P, -.62, -.65, -40, 70, SZEW, .006); naklejka(P, -1.38, -1.41, -60, 90, SZEW, .006)
+	for s in [1, -1]: # gondola silnika z pionowym wlotem i szewronem
+		var N := [[-.82, .0, .12, .3, .3, 3], [-.9, .0, .19, .36, .36, 3.2], [-1.5, .0, .21, .37, .38, 3], [-2.0, .01, .17, .33, .33, 2.6], [-2.3, .02, .1, .26, .26, 2.2]]
+		var o := Vector3(s * .28, .84, 0); bryla(N, A, o); naklejka(N, -.9, -1.1, -58, 58, "14130f", .012, o, [s]); naklejka(N, -.87, -.9, -62, 62, C, .02, o, [s]); naklejka(N, -1.1, -1.13, -62, 62, C, .02, o, [s])
+		naklejka(N, -1.36, -1.56, func(u): return lerpf(-46, 34, u), func(u): return lerpf(-18, 58, u), "23211c", .012, o, [s]); naklejka(N, -1.56, -1.76, func(u): return lerpf(34, -46, u), func(u): return lerpf(58, -18, u), "23211c", .012, o, [s])
+		for z in [-1.88, -1.97, -2.06]: naklejka(N, z, z - .05, -14, 34, "4a4130", .012, o, [s])
+	# duży czarny wydech
+	toczone([[.12, .3, B], [.0, .34, "2c2a27"], [-.1, .36, "211f1d"], [-.5, .36, "1b1a18"], [-.56, .33, "2c2a27"], [-.56, .27, "0d0c0b"], [-.2, .25, "0d0c0b"], [-.2, .001, "0d0c0b"]], Vector3(0, .88, -2.3), 20); for i in 6: var a := TAU * i / 6; pret(Vector3(cos(a) * .06, .88 + sin(a) * .06, -2.8), Vector3(cos(a) * .27, .88 + sin(a) * .27, -2.8), .02, "2c2a27", 4)
+	maszt(Vector3(0, 2.322, -.392), 1.72, .085, A)
+	for q in [[.0, .3, .12], [-.12, .22, .1]]: rura([Vector3(q[2], 1.48, q[0]), Vector3(q[2], 1.48 + q[1] * .7, q[0] + .1), Vector3(q[2], 1.48 + q[1], q[0] + .26)], .02, "2c2a27", 5) # przecinaki lin
+	# ogon: szeroki, skośny statecznik, płyta pozioma, podpórka i długa antena
+	pletwa([[.5, -4.42, .95, .1], [.8, -4.6, .86, .1], [1.5, -5.06, .78, .09], [2.2, -5.5, .7, .07], [2.36, -5.64, .54, .05]], func(_i, j, _g): return B if j > 6 else A); napis_bok([[-4, 1.2, .1, .1, .1, 2], [-7, 1.2, .1, .1, .1, 2]], "07", -5.28, 0, .26, "2a2721")
+	poziomy([[.1, .46, -3.78, .58, .06], [1.25, .46, -3.88, .48, .04]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A); pret(Vector3(0, .45, -5.1), Vector3(0, .02, -5.72), .03, "3a372f"); pret(Vector3(.0, .7, -4.3), Vector3(.0, 2.5, -4.75), .012, "3a372f", 4)
+	pret(Vector3(.03, 1.96, -5.55), Vector3(.27, 1.977, -5.568), .09, B); kula(Vector3(0, 2.38, -5.9), .04, CZER, 6)
+	# skrzydełka: duży zasobnik lekkich rakiet przy kadłubie, wyrzutnia ciężkiej rakiety na końcu
+	for s in [1, -1]:
+		plat([[Vector3(s * .4, .14, .02), .95, .15, Vector3.UP], [Vector3(s * 1.75, .06, -.12), .66, .1, Vector3.UP]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A, 1.0)
+		klocek(Vector3(s * 1.02, -.06, -.4), Vector3(.09, .22, .6), B); zasobnik(Vector3(s * 1.02, -.34, -.3), .25, 1.5, A, "e8402a")
+		klocek(Vector3(s * 1.6, -.02, -.4), Vector3(.08, .16, .5), B); toczone([[.78, .1, "2c2a27"], [.78, .155, C], [.7, .17, C], [-.7, .17, C], [-.8, .1, "2c2a27"], [-.8, .001, "2c2a27"]], Vector3(s * 1.6, -.24, -.3), 14); toczone([[.92, .001, "e8402a"], [.84, .07, "e8402a"], [.7, .1, "e8402a"]], Vector3(s * 1.6, -.24, -.3), 10); toczone([[.35, .175, SZEW], [.31, .175, SZEW]], Vector3(s * 1.6, -.24, -.3), 14)
+	swiatla(1.78, .06, -.3)
+	# celownik w nosie, kołnierz działka, płozy
+	klocek(Vector3(0, .24, 3.0), Vector3(.36, .3, .2), B); klocek(Vector3(.05, .24, 3.11), Vector3(.2, .2, .02), "20414f"); klocek(Vector3(-.1, .2, 3.11), Vector3(.07, .1, .02), "8c4a30"); pion([[.12, .33, "3a372f"], [-.06, .3, "2c2a27"], [-.12, .24, "2c2a27"]], Vector3(0, -.44, 2.175), 16)
+	for s in [1, -1]:
+		rura([Vector3(s * .92, DOL + .36, 2.02), Vector3(s * .92, DOL + .16, 1.86), Vector3(s * .92, DOL + .06, 1.6), Vector3(s * .92, DOL + .06, -1.5)], .055, B)
+		for z in [1.0, -.8]: rura([Vector3(s * .3, -.6, z), Vector3(s * .62, -.68, z), Vector3(s * .82, -.84, z), Vector3(s * .92, DOL + .08, z)], .06, A); klocek(Vector3(s * .92, DOL + .08, z), Vector3(.14, .12, .24), A)
+	kula(Vector3(.12, -.74, 1.25), .08, "e9e3cf", 8); pion([[.0, .04, B], [-.1, .06, B]], Vector3(.12, -.6, 1.25), 8); antena(Vector3(0, -.64, -.3), -.2, "3a372f"); swiatla(.55, .5, -.75)
+func cobra_dzialko(o: Vector3) -> void: # trzylufowe
+	pion([[.1, .2, "2c2a27"], [-.08, .22, "2c2a27"], [-.14, .14, "2c2a27"]], o, 14); klocek(o + Vector3(0, -.04, .16), Vector3(.24, .2, .4), "33302a"); klocek(o + Vector3(.13, .02, .05), Vector3(.12, .16, .34), "3f3b33")
+	for i in 3: var a := TAU * i / 3 + .5; pret(o + Vector3(cos(a) * .05, -.04 + sin(a) * .05, .3), o + Vector3(cos(a) * .05, -.04 + sin(a) * .05, 1.42), .028, "4a4842", 6)
+	for z in [.36, .8, 1.3]: toczone([[.03, .05, "26241f"], [.03, .092, "26241f"], [-.03, .092, "26241f"], [-.03, .05, "26241f"]], o + Vector3(0, -.04, z), 12)
 func cobra() -> void:
 	cobra_kadlub(); zapisz("h_cobra")
-	piasta(.17, "515635"); klocek(Vector3(0, .0, 0), Vector3(1.3, .12, .22), "474b2f"); lopaty(2, 4.28, .46, .4, .06, PIASEK, .66); zapisz("h_cobra_r"); smiglo(2, .88, .22); zapisz("h_cobra_t")
-	kula(Vector3(0, .0, 0), .19, "474b2f"); klocek(Vector3(0, -.03, .16), Vector3(.2, .18, .24), "2b2f31"); karabin(Vector3(0, -.03, .3), 1.0, .06); zapisz("h_cobra_g")
+	piasta(.17, "3a372f"); klocek(Vector3(0, .0, 0), Vector3(1.3, .13, .24), "3a372f"); klocek(Vector3(0, .13, 0), Vector3(.14, .1, .9), "3a372f"); lopaty(2, 4.28, .54, .5, .04, PIASEK, .66); zapisz("h_cobra_r"); smiglo(2, .88, .24); zapisz("h_cobra_t"); cobra_dzialko(Vector3.ZERO); zapisz("h_cobra_g")
 
 # ---------- Apache: szeroki, płaskie szyby, gondole silników po bokach, radar nad wirnikiem, koła ----------
 func ah64() -> void:

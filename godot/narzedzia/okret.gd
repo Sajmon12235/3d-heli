@@ -162,7 +162,7 @@ func wyposazenie() -> void:
 	tf = Transform3D.IDENTITY
 func zaparkowane() -> void: # dwie Cobry ze złożonymi łopatami
 	for q in [[-6.0, .5], [-19.0, .5]]:
-		var b := tr.size(); var bs := szklo.size(); mniej = .55; cobra_kadlub(); kula(Vector3(0, -.56, 2.175), .19, "474b2f"); karabin(Vector3(0, -.59, 2.45), 1.0, .06); klocek(Vector3(0, 2.32, -.39), Vector3(.24, .14, 1.3), "474b2f"); for s in [1, -1]: klocek(Vector3(0, 2.3, -.39 + s * 2.4), Vector3(.44, .05, 3.6), "26292a"); klocek(Vector3(0, 2.3, -.39 + s * 4.3), Vector3(.44, .05, .3), PIASEK)
+		var b := tr.size(); var bs := szklo.size(); mniej = .55; cobra_kadlub(); cobra_dzialko(Vector3(0, -.56, 2.175)); klocek(Vector3(0, 2.32, -.39), Vector3(.24, .14, 1.3), "3a372f"); for s in [1, -1]: klocek(Vector3(0, 2.3, -.39 + s * 2.4), Vector3(.44, .05, 3.6), "26292a"); klocek(Vector3(0, 2.3, -.39 + s * 4.3), Vector3(.44, .05, .3), PIASEK)
 		mniej = 1.0; klocek(Vector3(.32, 1.977, -5.568), Vector3(.03, 1.7, .2), "262a2b", Basis(Vector3.RIGHT, .5))
 		var P := Transform3D(Basis(Vector3.UP, q[1]), Vector3(-1.8, D + 1.13, q[0] + .6)); for t in tr.slice(b) + szklo.slice(bs): for j in 3: t[j] = P * t[j]; t[3][j] = P.basis * t[3][j]
 func _init() -> void:

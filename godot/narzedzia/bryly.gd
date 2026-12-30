@@ -88,6 +88,13 @@ func szyba(T: Array, z0: float, z1: float, a0, a1, o := Vector3.ZERO, strony := 
 	var g := func(a, d: float): return (func(u): return a.call(u) + d) if a is Callable else a + d
 	naklejka(T, z0 + .022, z1 - .022, g.call(a0, -2.0), g.call(a1, 2.0), "191c1d", .019, o, strony); naklejka(T, z0, z1, a0, a1, "szklo", .027, o, strony)
 
+func sciana(p: Array, kolor: String, kier: Vector3) -> void: latka([[p[0], p[1], p[2], kolor], [p[0], p[2], p[3], kolor]], kier)
+func tafla(p: Array, kier: Vector3, rama := .045, blacha := "6b6350") -> void: # płaska szyba w ramie: blacha, uszczelka i szkło
+	sciana(p, blacha, kier); var n: Vector3 = (p[2] - p[0]).cross(p[3] - p[1]).normalized(); n *= signf(n.dot(kier))
+	for q in [[rama - .016, "191c1d", .006], [rama, "szklo", .014]]:
+		var w := []; for i in 4: var a: Vector3 = (p[(i + 1) % 4] - p[i]); var b: Vector3 = (p[(i + 3) % 4] - p[i]); var si := maxf(a.normalized().cross(b.normalized()).length(), .3); w.append(p[i] + (a.normalized() + b.normalized()) * q[0] / si + n * q[2])
+		sciana(w, q[1], kier)
+
 # ---------- płaty ----------
 const PROFIL := [[0, 0], [.012, .2], [.05, .36], [.13, .47], [.28, .5], [.48, .43], [.7, .27], [.72, .255], [1, .025]]
 # przekroje: [natarcie, cięciwa, grubość, kierunek grubości]
