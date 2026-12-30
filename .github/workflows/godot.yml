@@ -1,0 +1,40 @@
+name: Heli Attack 2 (Godot)
+on:
+  push:
+    branches: [godot]
+    paths: ['godot/**', '.github/workflows/godot.yml']
+permissions:
+  contents: write
+env:
+  WERSJA: 4.7.2-stable
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Godot i szablony (z sumą kontrolną)
+        run: |
+          cd "$RUNNER_TEMP"; U=https://github.com/godotengine/godot/releases/download/$WERSJA
+          for f in Godot_v${WERSJA}_linux.x86_64.zip Godot_v${WERSJA}_export_templates.tpz SHA512-SUMS.txt; do curl -fsSL --retry 4 -O $U/$f; done
+          sha512sum -c --ignore-missing SHA512-SUMS.txt
+          unzip -q Godot_v${WERSJA}_linux.x86_64.zip; sudo mv Godot_v${WERSJA}_linux.x86_64 /usr/local/bin/godot
+          T=~/.local/share/godot/export_templates/${WERSJA/-/.}; mkdir -p $T ~/.config/godot; unzip -qj Godot_v${WERSJA}_export_templates.tpz 'templates/android_*.apk' templates/version.txt -d $T
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.config/godot/editor_settings-4.7.tres
+      # Klucz podpisu zostaje w pamięci podręcznej, żeby nowa wersja dała się zainstalować na starszej
+      - uses: actions/cache@v4
+        with: { path: ~/klucz, key: klucz-heli-attack-2 }
+      - run: mkdir -p ~/klucz; [ -f ~/klucz/heli.jks ] || keytool -genkeypair -keystore ~/klucz/heli.jks -storepass heliattack -keypass heliattack -alias heli -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Heli Attack 2"
+      - run: godot --headless --path godot --import
+      - run: godot --headless --path godot -s testy/automat.gd -- ah64
+      - name: APK
+        run: |
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/klucz/heli.jks GODOT_ANDROID_KEYSTORE_RELEASE_USER=heli GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=heliattack
+          godot --headless --path godot --export-release Android "$PWD/heli-attack-2.apk"
+          B=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1); ${B}apksigner verify --print-certs heli-attack-2.apk; ${B}aapt2 dump badging heli-attack-2.apk | grep -E "^package|application-label:|sdkVersion|targetSdk|native-code"; ls -la heli-attack-2.apk
+      - name: Wydanie
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --prerelease --target godot --title "Heli Attack 2 (próba w Godocie)" --notes "Próbna wersja na Androida 8.0 lub nowszego, telefony 64-bitowe."
+          gh release upload heli-attack-2 heli-attack-2.apk --clobber
