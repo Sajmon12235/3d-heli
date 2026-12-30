@@ -22,11 +22,11 @@ func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var 
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
 func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); szyby(n, w); return w
-static var szklo: ShaderMaterial
+static var szklo: ShaderMaterial; static var szklo_p: ShaderMaterial
 static func szyby(n: String, r: Node) -> void: # szkło leży w osobnej siatce <nazwa>_s
 	if not ResourceLoader.exists("res://grafika/%s_s.res" % n): return
-	if szklo == null: szklo = ShaderMaterial.new(); szklo.shader = load("res://shadery/szklo.gdshader")
-	var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s_s.res" % n); w.material_override = szklo; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.add_child(w)
+	if szklo == null: szklo = ShaderMaterial.new(); szklo.shader = load("res://shadery/szklo.gdshader"); szklo_p = ShaderMaterial.new(); szklo_p.shader = load("res://shadery/szklo_p.gdshader")
+	var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s_s.res" % n); w.material_override = szklo_p if n == "h_light" else szklo; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.add_child(w)
 func nowy_samolot() -> Node3D:
 	var k := grafika_z("samolot", zywe); s_podwozie = grafika_z("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
 	for o in SILNIKI: var w := grafika_z("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)

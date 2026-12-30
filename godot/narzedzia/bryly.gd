@@ -69,11 +69,12 @@ func bryla(T: Array, kolor, o := Vector3.ZERO, gest := .14, ob := 12) -> void: #
 	for i in zz.size() - 1: for j in m - 1: for s in [1, -1]:
 		var sk := Vector3(s, 1, 1); var a := pkt(T, zz[i], st[j]) * sk + o; var b := pkt(T, zz[i], st[j + 1]) * sk + o; var c := pkt(T, zz[i + 1], st[j + 1]) * sk + o; var d := pkt(T, zz[i + 1], st[j]) * sk + o
 		var k: String = kolor.call((zz[i] + zz[i + 1]) / 2, (st[j] + st[j + 1]) / 2) if kolor is Callable else kolor
+		if k == "": continue # otwór
 		if s > 0: t.append_array([[a, b, c, k], [a, c, d, k]])
 		else: t.append_array([[a, c, b, k], [a, d, c, k]])
 	for e in [0, zz.size() - 1]: # denka
 		var sr := Vector3.ZERO; for j in m: sr.y += pkt(T, zz[e], st[j]).y / m
-		sr.z = zz[e]; sr += o; for j in m - 1: for s in [1, -1]: var a := pkt(T, zz[e], st[j]) * Vector3(s, 1, 1) + o; var b := pkt(T, zz[e], st[j + 1]) * Vector3(s, 1, 1) + o; var k: String = kolor.call(zz[e], st[j]) if kolor is Callable else kolor; t.append([sr, a, b, k] if (s > 0) != (e == 0) else [sr, b, a, k])
+		sr.z = zz[e]; sr += o; for j in m - 1: for s in [1, -1]: var a := pkt(T, zz[e], st[j]) * Vector3(s, 1, 1) + o; var b := pkt(T, zz[e], st[j + 1]) * Vector3(s, 1, 1) + o; var k: String = kolor.call(zz[e], st[j]) if kolor is Callable else kolor; if k: t.append([sr, a, b, k] if (s > 0) != (e == 0) else [sr, b, a, k])
 	czesc(t)
 func naklejka(T: Array, z0: float, z1: float, dol, gora, kolor: String, odst := .012, o := Vector3.ZERO, strony := [1, -1]) -> void: # płat dokładnie po krzywiźnie bryły
 	var nz := maxi(1, ceili(absf(z0 - z1) / .16)); var na := maxi(1, ceili(absf((gora.call(.5) if gora is Callable else gora) - (dol.call(.5) if dol is Callable else dol)) / 12.0))

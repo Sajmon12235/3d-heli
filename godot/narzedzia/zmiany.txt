@@ -7,3 +7,4 @@
 1.6: Nowe modele wszystkich jednostek wroga: ciężarówki, cysterny, jeepy, czołgi, wyrzutnie rakiet, działka i śmigłowce. Od nowa zbudowani bossowie: ciężki czołg, Kolos i Behemot.
 1.7: Comanche zbudowany od nowa według zdjęć: płaskie, kanciaste ściany, duże szyby, otwarte komory uzbrojenia, nowy ogon i podwozie chowane w locie.
 1.8: Black Hawk zbudowany od nowa według zdjęć: szeroki kadłub, trzy płaskie szyby, duży garb z silnikami, sonda do tankowania, strzelcy i żołnierze w drzwiach. Kolor oliwkowy.
+1.9: Little Bird zbudowany od nowa według zdjęć: przezroczysta kabina z pilotami, otwarte drzwi, duże zasobniki rakiet, głowica z kamerami i śmigło ogonowe w biało-czerwone pasy. Kolor brązowy.
