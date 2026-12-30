@@ -198,7 +198,7 @@ func logo() -> void:
 # ---------- lobby i przerwy ----------
 func menu() -> void:
 	var t := g.wejscie - .5; var pr := g.pr; if t < 3.7: return
-	var u := clampf((t - 3.7) / .45, 0, 1); var k := 1 + .5 * pow(1 - u, 3); var X := x0; draw_set_transform(Vector2(X + 250, 40) * S * (1 - k), 0, Vector2(k, k)); obraz("tytul", X, 0, 496, 90, Color(1, 1, 1, u)); draw_set_transform(Vector2.ZERO)
+	var u := clampf((t - 3.7) / .45, 0, 1); var k := 1 + .5 * pow(1 - u, 3); var X := x0; draw_set_transform(Vector2(X + 250, 40) * S * (1 - k), 0, Vector2(k, k)); obraz("tytul", X, 0, 540, 97, Color(1, 1, 1, u)); draw_set_transform(Vector2.ZERO)
 	if t < 4.4: return
 	var e := 1 - pow(1 - clampf((t - 4.4) / .6, 0, 1), 3); var x := x0 + 40 - 460 * (1 - e); const w := 374.0; var slot = pr.sloty[pr.slot]; var any := pr.sloty.any(func(q): return q != null); var bieg = pr.bieg(pr.slot)
 	if slot: pisz(x, 102, w, "Zapis %d: %s pkt" % [pr.slot + 1, Profil.nf(pr.stat.pkt)], 14)

@@ -20,10 +20,10 @@ func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var 
 # samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
-func czesc_samolotu(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); return w
+func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); return w
 func nowy_samolot() -> Node3D:
-	var k := czesc_samolotu("samolot", zywe); s_podwozie = czesc_samolotu("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
-	for o in SILNIKI: var w := czesc_samolotu("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)
+	var k := grafika_z("samolot", zywe); s_podwozie = grafika_z("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
+	for o in SILNIKI: var w := grafika_z("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)
 	for o in LAMPY:
 		var w := MeshInstance3D.new(); var q := SphereMesh.new(); q.radius = .16; q.height = .32; q.radial_segments = 8; q.rings = 4; w.mesh = q; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color(o[1]); w.material_override = m; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; w.position = o[0]; k.add_child(w); s_lampy.append(w)
 	return k
@@ -37,8 +37,8 @@ static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D
 
 func _ready() -> void:
 	pr = Profil.new(d); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda")
-	siatka("ship", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = siatka("ship_radar", self); radar_o.position = d.radar_okretu
-	for o in d.dzialka: var h := siatka("ciws", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := siatka("ciws_g", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])
+	grafika_z("okret", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = grafika_z("okret_radar", self); radar_o.position = d.radar_okretu
+	for o in d.dzialka: var h := grafika_z("okret_dzialko", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := grafika_z("okret_dzialko_l", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])
 	slonce = DirectionalLight3D.new(); slonce.shadow_opacity = .8; slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; slonce.shadow_bias = .04; slonce.shadow_normal_bias = 1.0; slonce.shadow_blur = 1.2; add_child(slonce); slonce.look_at_from_position(Vector3.ZERO, Vector3(.36, -.78, -.52))
 	otoczenie = Environment.new(); otoczenie.background_mode = Environment.BG_COLOR; otoczenie.background_color = Color(.07, .33, .39); otoczenie.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; otoczenie.tonemap_mode = Environment.TONE_MAPPER_LINEAR; var e := WorldEnvironment.new(); e.environment = otoczenie; add_child(e); swiatlo("day", 1)
 	kamera = Camera3D.new(); kamera.projection = Camera3D.PROJECTION_ORTHOGONAL; kamera.near = .5; kamera.far = 230; add_child(kamera); kamera.look_at_from_position(KIER, Vector3.ZERO)
@@ -175,10 +175,10 @@ func zmien_smiglowiec(id: String) -> void:
 	if smig: smig.queue_free()
 	smig_id = id; smig = Node3D.new(); zywe.add_child(smig); var o := zbuduj(d, id, smig, mat); przechyl = o[0]; wirnik = o[1]; ogon = o[2]; dzialko = o[3]
 static func zbuduj(dane: Dane, id: String, rodzic: Node3D, m: Material) -> Array:
-	var c := dane.smiglowiec(id); var p := Node3D.new(); rodzic.add_child(p); var r := [p]; var k := MeshInstance3D.new(); k.mesh = load("res://modele/h_%s.res" % id); k.material_override = m; p.add_child(k)
+	var c := dane.smiglowiec(id); var p := Node3D.new(); rodzic.add_child(p); var r := [p]; var k := MeshInstance3D.new(); k.mesh = load("res://grafika/h_%s.res" % id); k.material_override = m; p.add_child(k)
 	for i in 3:
-		var n: String = "h_" + id + ["_r", "_t", "_g"][i]; if not jest(n): r.append(null); continue
-		var q := MeshInstance3D.new(); q.mesh = load("res://modele/%s.res" % n); q.material_override = m; q.position = c.osie[i]; p.add_child(q); r.append(q)
+		var n: String = "h_" + id + ["_r", "_t", "_g"][i]; if not ResourceLoader.exists("res://grafika/%s.res" % n): r.append(null); continue
+		var q := MeshInstance3D.new(); q.mesh = load("res://grafika/%s.res" % n); q.material_override = m; q.position = c.osie[i]; p.add_child(q); r.append(q)
 	return r
 func krec(o: float) -> void: obrot += o; wirnik.rotation.y = obrot * 31; ogon.rotation.x = obrot * 40
 func pokazy(dt: float) -> void: # miniatury śmigłowców na kartach wyboru

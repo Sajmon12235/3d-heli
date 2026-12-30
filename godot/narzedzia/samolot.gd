@@ -1,50 +1,12 @@
-extends SceneTree
+extends "res://narzedzia/bryly.gd"
 # Buduje samolot z misji Air Force Down: grafika/samolot.res, samolot_wentylator.res i samolot_podwozie.res
 # godot --headless --path godot -s narzedzia/samolot.gd
 # Dziób patrzy w +z, koła stoją na y = 0. Wymiary zgadzają się z polem trafienia w zasady.gd (w_samolot).
 const BIEL := "f4f6f5"; const SPOD := "a9bcc8"; const GRANAT := "1f3f6b"; const ZLOTO := "dba53a"; const SKRZYDLO := "dde2e5"; const KLAPY := "bfc7cc"; const METAL := "c4cace"; const CIEMNY := "1b2024"; const SZYBA := "1c2c38"; const STAL := "8a9298"; const OPONA := "1e2123"
 
-# trójkąty jednej siatki; każda część jest wygładzana osobno, krawędzie ostrzejsze niż 40 stopni zostają ostre
-var tr: Array = []
-func czesc(t: Array, na_zewnatrz := true) -> void: # t: [a, b, c, kolor]
-	var s := Vector3.ZERO; for q in t: s += q[0] + q[1] + q[2]
-	s /= t.size() * 3.0; var obj := 0.0; for q in t: obj += (q[0] - s).dot((q[1] - s).cross(q[2] - s))
-	dodaj(t, na_zewnatrz and obj > 0) # przód ściany w Godocie jest zgodny z ruchem wskazówek zegara
-func latka(t: Array, kier: Vector3) -> void: # płat na powierzchni, zwrócony w stronę kier
-	var n := Vector3.ZERO; for q in t: n += (q[1] - q[0]).cross(q[2] - q[0])
-	dodaj(t, n.dot(kier) > 0)
-func dodaj(t: Array, odwroc: bool) -> void:
-	var wpis := {}; var l := []
-	for q in t:
-		var a: Vector3 = q[0]; var b: Vector3 = q[2] if odwroc else q[1]; var c: Vector3 = q[1] if odwroc else q[2]; var n := (c - a).cross(b - a); if n.length() < 1e-7: continue
-		l.append([a, b, c, n, q[3]]); for v in [a, b, c]: var k := Vector3i((v * 500).round()); if not wpis.has(k): wpis[k] = []
-		for v in [a, b, c]: wpis[Vector3i((v * 500).round())].append(n)
-	for q in l:
-		var nn := []; var m: Vector3 = q[3].normalized()
-		for i in 3:
-			var s := Vector3.ZERO; for n in wpis[Vector3i((q[i] * 500).round())]: if n.normalized().dot(m) > .766: s += n
-			nn.append(s.normalized())
-		tr.append([q[0], q[1], q[2], nn, Color(q[4])])
-func zapisz(nazwa: String) -> void:
-	var t := SurfaceTool.new(); t.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for q in tr: for i in 3: t.set_color(q[4]); t.set_normal(q[3][i]); t.add_vertex(q[i])
-	t.index(); var m := t.commit(null, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES); print(nazwa, ": ", tr.size(), " trójkątów, ", m.get_aabb()); ResourceSaver.save(m, "res://grafika/%s.res" % nazwa, ResourceSaver.FLAG_COMPRESS); tr = []
-
 # ---------- kadłub ----------
 const KADLUB := [[20.75, 3.8, .03, .03, .03], [20.6, 3.8, .36, .34, .34], [20.2, 3.83, .78, .74, .72], [19.4, 3.9, 1.26, 1.2, 1.16], [18.2, 4.02, 1.74, 1.68, 1.62], [16.6, 4.16, 2.16, 2.12, 2.06], [14.6, 4.27, 2.42, 2.42, 2.38], [12.0, 4.3, 2.5, 2.5, 2.5], [-9.0, 4.3, 2.5, 2.5, 2.5], [-12.5, 4.42, 2.4, 2.4, 2.32], [-16.0, 4.78, 2.02, 2.08, 1.98], [-19.5, 5.24, 1.42, 1.58, 1.46], [-22.5, 5.62, .84, 1.0, .9], [-24.5, 5.86, .42, .52, .46], [-25.0, 5.92, .2, .24, .22]]
 const GARB := [[19.0, 4.1, .5], [17.9, 4.62, 1.2], [16.9, 5.1, 1.58], [15.8, 5.55, 1.82], [14.4, 5.88, 1.96], [12.6, 6.0, 2.0], [4.0, 6.0, 2.0], [1.0, 5.75, 1.95], [-2.0, 5.2, 1.85], [-5.0, 4.5, 1.7]]
-func z_tabeli(t: Array, z: float) -> Array: # gładkie przejście między wierszami tabeli
-	for i in t.size() - 1:
-		if z >= t[i + 1][0]:
-			var a: Array = t[maxi(i - 1, 0)]; var b: Array = t[i]; var c: Array = t[i + 1]; var d: Array = t[mini(i + 2, t.size() - 1)]; var u: float = clampf((b[0] - z) / (b[0] - c[0]), 0, 1); var w := []
-			for k in range(1, b.size()):
-				var sk: float = (c[k] - b[k]); var h: float = b[0] - c[0]; var m0: float = 0.0 if i == 0 else mono(a[k], b[k], c[k], a[0] - b[0], h) * h; var m1: float = 0.0 if i + 2 >= t.size() else mono(b[k], c[k], d[k], h, c[0] - d[0]) * h
-				if i == 0: m0 = sk * 1.6
-				if i + 2 >= t.size(): m1 = sk
-				w.append(b[k] + m0 * u + (3 * sk - 2 * m0 - m1) * u * u + (m0 + m1 - 2 * sk) * u * u * u)
-			return w
-	return t[-1].slice(1)
-func mono(a: float, b: float, c: float, h0: float, h1: float) -> float: var s0 := (b - a) / h0; var s1 := (c - b) / h1; return 0.0 if s0 * s1 <= 0 else 2 * s0 * s1 / (s0 + s1)
 func pk(z: float, st: float, odst := 0.0) -> Vector3: # punkt kadłuba: st to kąt w stopniach, 0 = burta, 90 = grzbiet
 	var k := z_tabeli(KADLUB, z); var a := deg_to_rad(st); var cx := cos(a); var sy := sin(a); var h: float = k[2] if sy > 0 else k[3]
 	var r: float = 1.0 / sqrt(pow(cx / k[1], 2) + pow(sy / h, 2))
@@ -101,19 +63,6 @@ func malowanie() -> void:
 	for z in [10.6, -13.6]: na_kadlubie(z + .85, z - .85, -66, -36, "8fa3b0", .03, 3, 3) # luki bagażowe
 
 # ---------- płaty ----------
-const PROFIL := [[0, 0], [.012, .2], [.05, .36], [.13, .47], [.28, .5], [.48, .43], [.7, .27], [.72, .255], [1, .025]]
-# przekroje: [natarcie, cięciwa, grubość, kierunek grubości]
-func plat(pr: Array, kolor: Callable, dno := .8) -> void:
-	var obw := []; for i in PROFIL.size(): obw.append([PROFIL[i][0], PROFIL[i][1], i])
-	for i in range(PROFIL.size() - 1, 0, -1): obw.append([PROFIL[i][0], -PROFIL[i][1] * dno, i])
-	var p := []; for q in pr: var w := []; for o in obw: w.append(q[0] + Vector3(0, 0, -o[0] * q[1]) + q[3] * o[1] * q[2] * 2); p.append(w)
-	var t := []; var n := obw.size()
-	for i in p.size() - 1: for j in n:
-		var j2 := (j + 1) % n; var k: String = kolor.call(i, mini(obw[j][2], obw[j2][2]), j < PROFIL.size() - 1); t.append([p[i][j], p[i][j2], p[i + 1][j2], k]); t.append([p[i][j], p[i + 1][j2], p[i + 1][j], k])
-	for e in [[0, true], [p.size() - 1, false]]:
-		var s := Vector3.ZERO; for v in p[e[0]]: s += v / n
-		for j in n: var a: Vector3 = p[e[0]][j]; var b: Vector3 = p[e[0]][(j + 1) % n]; var k: String = kolor.call(mini(e[0], p.size() - 2), 4, true); t.append([s, b, a, k] if e[1] else [s, a, b, k])
-	czesc(t)
 const SKRZ := [[1.2, 7.0, 10.6, 2.75, .62], [2.6, 5.9, 9.7, 2.86, .56], [6.6, 2.7, 6.7, 3.2, .37], [9.4, .55, 5.35, 3.47, .28], [12.0, -1.45, 4.3, 3.74, .22], [15.0, -3.75, 3.3, 4.08, .16], [17.3, -5.5, 2.55, 4.38, .12]] # x, natarcie z, cięciwa, y, grubość
 func skrzydlo_w(x: float) -> Array:
 	for i in SKRZ.size() - 1: if x <= SKRZ[i + 1][0]: var u: float = (x - SKRZ[i][0]) / (SKRZ[i + 1][0] - SKRZ[i][0]); return range(5).map(func(k): return lerpf(SKRZ[i][k], SKRZ[i + 1][k], u))
@@ -132,19 +81,6 @@ func skrzydla() -> void:
 	var fin := [[6.0, -14.4, 9.6, .3], [7.0, -15.9, 8.0, .28], [7.7, -17.0, 6.85, .26], [9.6, -18.45, 5.8, .22], [9.75, -18.55, 5.7, .22], [10.35, -19.0, 5.4, .21], [10.5, -19.12, 5.32, .21], [12.2, -20.4, 4.4, .17], [14.3, -22.0, 3.3, .11], [14.55, -22.35, 2.9, .06]]
 	plat(fin.map(func(q): return [Vector3(0, q[0], q[1]), q[2], q[3], Vector3.RIGHT]), func(i, j, _g): return METAL if j < 1 and i > 2 else "14294a" if j == 6 else ZLOTO if i == 4 else BIEL if i in [3, 5] else GRANAT, 1.0)
 
-# ---------- bryły obrotowe ----------
-func toczone(pr: Array, o: Vector3, n: int, skala := Vector3.ONE, os := Basis.IDENTITY) -> void: # profil [z, r, kolor odcinka], oś z
-	var t := []
-	for i in pr.size() - 1: for j in n:
-		var q := []; for e in [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]]: var a: float = TAU * (e[1] % n) / n; q.append(o + os * (Vector3(cos(a) * pr[e[0]][1], sin(a) * pr[e[0]][1], pr[e[0]][0]) * skala if skala != Vector3.ONE else Vector3(cos(a) * pr[e[0]][1], sin(a) * pr[e[0]][1], pr[e[0]][0])))
-		t.append([q[0], q[1], q[2], pr[i][2]]); t.append([q[0], q[2], q[3], pr[i][2]])
-	dodaj(t, pr[0][0] < pr[-1][0] if absf(pr[0][0] - pr[-1][0]) > 1e-4 else false)
-func pret(a: Vector3, b: Vector3, r: float, k: String, n := 8) -> void: var d := b - a; var z := d.normalized(); var x := (Vector3.UP if absf(z.y) < .9 else Vector3.RIGHT).cross(z).normalized(); toczone([[d.length(), .001, k], [d.length(), r, k], [0, r, k], [0, .001, k]], a, n, Vector3.ONE, Basis(x, z.cross(x), z))
-func klocek(o: Vector3, w: Vector3, k: String, b := Basis.IDENTITY) -> void:
-	var t := []; var h := w / 2
-	for i in 3: for s in [1, -1]:
-		var n := Vector3.ZERO; n[i] = s; var u := Vector3.ZERO; u[(i + 1) % 3] = 1; var v := Vector3.ZERO; v[(i + 2) % 3] = s; var p := [n - u - v, n + u - v, n + u + v, n - u + v].map(func(q): return o + b * (q * h)); t.append([p[0], p[1], p[2], k]); t.append([p[0], p[2], p[3], k])
-	czesc(t)
 const SILNIKI := [Vector3(6.6, 1.98, 5.5), Vector3(12.0, 2.5, 1.5)] # środek wlotu
 func silniki() -> void:
 	for s in [1, -1]: for i in 2:
@@ -166,14 +102,13 @@ func reszta() -> void:
 	klocek(Vector3(0, 1.72, 9.4), Vector3(.05, .4, .4), SPOD)
 	for s in [1, -1]: klocek(Vector3(s * 2.75, 3.05, 6.05), Vector3(.5, .16, .12), "fff7d6") # światła do lądowania w natarciu skrzydła
 func podwozie() -> void:
-	var kolo := func(o: Vector3, r: float, w: float) -> void: toczone([[w / 2 - .06, .001, STAL], [w / 2 - .06, r * .5, METAL], [w / 2, r * .56, OPONA], [w / 2, r * .86, OPONA], [w / 2 - .09, r, OPONA], [.09 - w / 2, r, OPONA], [-w / 2, r * .86, OPONA], [-w / 2, r * .56, METAL], [.06 - w / 2, r * .5, STAL], [.06 - w / 2, .001, STAL]], o, 16, Vector3.ONE, Basis(Vector3.UP, PI / 2))
 	# przednie
 	pret(Vector3(0, 2.5, 14.5), Vector3(0, .95, 14.7), .17, METAL); pret(Vector3(0, 1.2, 14.67), Vector3(0, .5, 14.75), .11, STAL); pret(Vector3(-.5, .5, 14.75), Vector3(.5, .5, 14.75), .09, STAL); pret(Vector3(0, 1.15, 14.7), Vector3(0, 2.3, 13.3), .08, STAL)
-	for s in [1, -1]: kolo.call(Vector3(s * .38, .5, 14.75), .5, .32); klocek(Vector3(s * .62, 1.75, 14.2), Vector3(.06, .95, 1.7), SPOD, Basis(Vector3.BACK, s * .2)); klocek(Vector3(s * .2, 1.42, 14.9), Vector3(.2, .2, .1), "fff7d6")
+	for s in [1, -1]: kolo(Vector3(s * .38, .5, 14.75), .5, .32); klocek(Vector3(s * .62, 1.75, 14.2), Vector3(.06, .95, 1.7), SPOD, Basis(Vector3.BACK, s * .2)); klocek(Vector3(s * .2, 1.42, 14.9), Vector3(.2, .2, .1), "fff7d6")
 	# główne: dwa wózki pod kadłubem i dwa pod skrzydłami, po cztery koła
 	for s in [1, -1]: for q in [[1.5, -2.9, 2.1], [3.7, -.2, 2.8]]:
 		var x: float = s * q[0]; var z: float = q[1]; pret(Vector3(x, q[2], z), Vector3(x, 1.05, z), .21, METAL); pret(Vector3(x, 1.3, z), Vector3(x, .6, z), .14, STAL); pret(Vector3(x, .6, z + .78), Vector3(x, .6, z - .78), .12, STAL); pret(Vector3(x, 1.15, z), Vector3(x - s * .75, 2.2, z + .5), .09, STAL); klocek(Vector3(x + s * .42, 1.62, z), Vector3(.06, .85, 1.3), SPOD, Basis(Vector3.BACK, s * .12))
-		for e in [.68, -.68]: pret(Vector3(x - .55, .6, z + e), Vector3(x + .55, .6, z + e), .09, STAL); for f in [1, -1]: kolo.call(Vector3(x + f * .44, .6, z + e), .6, .4)
+		for e in [.68, -.68]: pret(Vector3(x - .55, .6, z + e), Vector3(x + .55, .6, z + e), .09, STAL); for f in [1, -1]: kolo(Vector3(x + f * .44, .6, z + e), .6, .4)
 func wentylator() -> void:
 	const N := 20
 	for i in N:
