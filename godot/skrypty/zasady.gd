@@ -1,7 +1,7 @@
 class_name Zasady
 # Zasady gry: lot, broń, wrogowie, bossowie, eskorta, cele. Bez grafiki, więc automat z testy/automat.gd może grać sam.
 
-enum Fx { WYBUCH, KURZ, PLUSK, DYM, ISKRY, BLYSK, SLAD, STRZAL, RAKIETA, CZOLG, WROG, PING, DOBRZE, KLIK, NAPIS, BANER, OGIEN, PARA, ALARM, LASER_LADUJ, LASER, SILNIK, DZIALKO, SWIATLO, ZAPIS, WIBRUJ, SALWA }
+enum Fx { WYBUCH, KURZ, PLUSK, DYM, ISKRY, BLYSK, SLAD, STRZAL, RAKIETA, CZOLG, WROG, PING, DOBRZE, KLIK, NAPIS, BANER, OGIEN, PARA, ALARM, LASER_LADUJ, LASER, SILNIK, DZIALKO, SWIATLO, ZAPIS, WIBRUJ, SALWA, PYL, LUSKA }
 enum Faza { GRA, WYBOR, WYGRANA, PRZEGRANA }
 enum P { POCISK, LEKKA, CIEZKA, SERIA, CZOLGOWY, SALWOWA, PRZECIWLOTNICZA, NABRZEZNA, OKRETOWA, DZIALKO }
 
@@ -16,7 +16,7 @@ class Wrog:
 	var spada := false; var vy := 0.0; var padl := 0.0; var t := 0.0; var dym := 0.0
 	func poz() -> Vector3: return Vector3(x, y, z)
 class Pocisk:
-	var rodzaj: int; var p: Vector3; var v: Vector3; var t: float; var rany := 0.0; var sp := 0.0; var a := Vector3.ZERO; var z0 := 0.0; var duzy := false; var cel: Wrog; var flara: Flara; var pl := false; var hp := 0.0; var czekaj := 0.0; var o := Vector3.ZERO
+	var rodzaj: int; var p: Vector3; var v: Vector3; var t: float; var rany := 0.0; var sp := 0.0; var a := Vector3.ZERO; var z0 := 0.0; var duzy := false; var cel: Wrog; var flara: Flara; var pl := false; var hp := 0.0; var czekaj := 0.0; var o := Vector3.ZERO; var opor := 0.0; var smugowy := true; var odbity := false
 class Flara:
 	var p: Vector3; var v: Vector3; var t: float
 class Rzecz:
@@ -196,18 +196,29 @@ func celuj() -> void:
 		if best == null: cel = Vector3(x + sin(yaw) * 16, .5, z + cos(yaw) * 16)
 	namiar = best
 	if best: # z wyprzedzeniem
-		var t := sqrt((best.x - x) ** 2 + y * y + (best.z - z) ** 2) / 75; cel = Vector3(best.x + best.vx * t, best.y, best.z + best.vz * t) if best.k.lata else Vector3(best.x + sin(best.yaw) * best.v * t, 1, best.z + cos(best.yaw) * best.v * t)
+		var t := sqrt((best.x - x) ** 2 + y * y + (best.z - z) ** 2) / ((V_DZIALKO if s.dzialko else V_KARABIN) * .92); cel = Vector3(best.x + best.vx * t, best.y, best.z + best.vz * t) if best.k.lata else Vector3(best.x + sin(best.yaw) * best.v * t, 1, best.z + cos(best.yaw) * best.v * t)
 
 func w_swiecie(o: Vector3) -> Vector3: var a := sin(yaw); var c := cos(yaw); return Vector3(x + c * o.x + a * o.z, y + o.y, z - a * o.x + c * o.z)
 func nowy(rodzaj: int, p: Vector3, v: Vector3, t: float) -> Pocisk: var q := Pocisk.new(); q.rodzaj = rodzaj; q.p = p; q.v = v; q.t = t; pociski.append(q); return q
 
+# balistyka: ciężar ściąga pocisk w dół, opór powietrza go hamuje; celownik i strzelcy biorą na to poprawkę
+const G := 6.0; const V_KARABIN := 96.0; const V_DZIALKO := 84.0; var strzaly := 0
+static func balistyka(p: Vector3, c: Vector3, v0: float, opor: float, wiatr := Vector3.ZERO) -> Vector3: # prędkość wylotowa, z którą pocisk trafi w c; wiatr to prędkość strzelającego
+	var t := p.distance_to(c) / v0; var w := Vector3.ZERO
+	for i in 6: var e := 1 - exp(-opor * t); w = ((c - p) * opor + Vector3(0, G * (t - e / opor), 0)) / e - wiatr; t = clampf(t * w.length() / v0, .01, 4.0)
+	return w.normalized() * v0 + wiatr
+func rozrzut(v: Vector3, k: float) -> Vector3: var l := v.length(); return (v / l + Vector3(rng.randfn(0, k), rng.randfn(0, k * .7), rng.randfn(0, k))).normalized() * l
+func rykoszet(q: Pocisk, n: Vector3, ile: float) -> void: # odbity pocisk leci w bok, wytraca prędkość i nikogo nie rani
+	var o := nowy(q.rodzaj, q.p + n * .3, (q.v.bounce(n) * rnd(.25, .5) + Vector3(rnd(-1, 1), rnd(.2, 1.4), rnd(-1, 1)) * 9) * ile, rnd(.25, .6)); o.odbity = true; o.opor = 1.6; o.duzy = q.duzy
 func strzel() -> void:
 	if kampania:
 		if amunicja < 1: cd_ognia = .4; fx(Fx.KLIK, ja()); return
 		amunicja -= 1; if amunicja < 1: baner("Brak amunicji"); fx(Fx.KLIK, ja(), 2)
 	var o := s.osie[2]; if o == Vector3.ZERO: strona = -strona; o = Vector3(strona * (1.13 if s.id == "light" else 1.07), -.45, 1.4) # karabiny po bokach
-	var p := w_swiecie(o); var q := cel - p; var l := q.length(); q.x += rnd(-.018, .018) * l; q.z += rnd(-.018, .018) * l; q = q.normalized(); p += q * 1.3
-	nowy(P.POCISK, p, q * 75, 1.2).duzy = s.dzialko; fx(Fx.BLYSK, p, .6 if s.dzialko else .3); fx(Fx.STRZAL, p, 1.0 if s.dzialko else 0.0)
+	var p := w_swiecie(o); p += (cel - p).normalized() * 1.3; var v0 := V_DZIALKO if s.dzialko else V_KARABIN; var opor := .45 if s.dzialko else .7; strzaly += 1
+	var q := nowy(P.POCISK, p, rozrzut(balistyka(p, cel, v0, opor, Vector3(vx, 0, vz)), .008 if s.dzialko else .0105), 1.3); q.duzy = s.dzialko; q.opor = opor; q.smugowy = s.dzialko or strzaly % 3 == 0
+	fx(Fx.LUSKA, w_swiecie(o * Vector3(1, 1, .6)), 1.6 if s.dzialko else 1.0); if s.dzialko: wstrzas = maxf(wstrzas, .22)
+	fx(Fx.BLYSK, p, .6 if s.dzialko else .3); fx(Fx.STRZAL, p, 1.0 if s.dzialko else 0.0)
 func lekka() -> void:
 	if faza != Faza.GRA or martwy > 0 or lekkie < 1 or cd_rakiet > 0: return
 	lekkie -= 1; cd_rakiet = .16; strona = -strona; var p := w_swiecie(Vector3(strona * {"ah64": 1.7, "rah": 1.29, "hawk": 1.51}.get(s.id, 1.6), -.3, 0)); var wys := namiar.y if namiar and namiar.k.lata else 1.0
@@ -504,7 +515,8 @@ func rusz(w: Wrog, dt: float) -> void:
 			strzal_wroga(w, P.SALWOWA, k.v + rnd(-1.5, 1.5), k.rany, k.rozrzut, q, na_mnie); w.seria = (w.seria + 1) % k.seria; w.cd = k.odstep if w.seria else k.przerwa; var a := w.yaw + w.wieza; fx(Fx.PARA, Vector3(w.x - sin(a) * 2.8, 2, w.z - cos(a) * 2.8), .8); if w.seria & 1: fx(Fx.SALWA, Vector3(w.x, 2, w.z))
 
 func strzal_wroga(w: Wrog, rodzaj: int, sp: float, rany: float, jit: float, c: Vector3, na_mnie: bool) -> Pocisk:
-	var h := 3.2 if w.k.id == "bunker" else 2.2; var p := Vector3(w.x, h, w.z); var t := c.distance_to(p) / sp * .95; var cv := Vector3(vx, 0, vz) if na_mnie else Vector3(0, 0, samolot.vz); var q := (c + cv * t + Vector3(rnd(-jit, jit), 0, rnd(-jit, jit)) - p).normalized()
+	var h := 3.2 if w.k.id == "bunker" else 2.2; var p := Vector3(w.x, h, w.z); var t := c.distance_to(p) / sp * .95; var cv := Vector3(vx, 0, vz) if na_mnie else Vector3(0, 0, samolot.vz); var gdzie := c + cv * t + Vector3(rnd(-jit, jit), 0, rnd(-jit, jit)); var q := (gdzie - p).normalized()
+	if rodzaj == P.SERIA or rodzaj == P.CZOLGOWY: var l := p + q * Vector3(2.4, 1.5, 2.4); var k := nowy(rodzaj, l, balistyka(l, gdzie, sp * 1.12, .22), 3.2); k.rany = rany; k.pl = not na_mnie; k.opor = .22; return k
 	var o := nowy(rodzaj, p + q * Vector3(2.4, 1.5, 2.4), q * sp, 6.5 if rodzaj == P.PRZECIWLOTNICZA else 3.0); o.rany = rany; o.sp = 15; o.pl = not na_mnie; return o
 
 func jedz(w: Wrog, dt: float) -> void:
@@ -530,7 +542,8 @@ func jedz(w: Wrog, dt: float) -> void:
 
 # strzał z burty: o to miejsce lufy względem środka maszyny
 func z_burty(w: Wrog, rodzaj: int, sp: float, rany: float, jit: float, o: Vector3, wys: float) -> Pocisk:
-	var c := cos(w.yaw); var n := sin(w.yaw); var p := Vector3(w.x + o.x * c + o.z * n, wys, w.z - o.x * n + o.z * c); var t := hyp(x - w.x, z - w.z) / sp * .92; var q := (Vector3(x + vx * t + rnd(-jit, jit), y + rnd(-.6, .6), z + vz * t + rnd(-jit, jit)) - p).normalized()
+	var c := cos(w.yaw); var n := sin(w.yaw); var p := Vector3(w.x + o.x * c + o.z * n, wys, w.z - o.x * n + o.z * c); var t := hyp(x - w.x, z - w.z) / sp * .92; var gdzie := Vector3(x + vx * t + rnd(-jit, jit), y + rnd(-.6, .6), z + vz * t + rnd(-jit, jit)); var q := (gdzie - p).normalized()
+	if rodzaj == P.SERIA: var k := nowy(rodzaj, p, balistyka(p, gdzie, sp * 1.12, .22), 3.0); k.rany = rany; k.opor = .22; return k
 	var e := nowy(rodzaj, p, q * sp, 6.0 if rodzaj == P.PRZECIWLOTNICZA else 2.8); e.rany = rany; e.sp = 15; return e
 
 func hind(w: Wrog, dt: float) -> void: # śmigłowiec wroga: patroluje okolicę, a gdy cię zobaczy, krąży wokół i strzela seriami
@@ -609,6 +622,8 @@ func behemot(w: Wrog, dt: float) -> void: # czołg na czterech gąsienicach z la
 
 # ---------- pociski ----------
 static func steruj(q: Pocisk, a: Vector3, rate: float, sp: float, dt: float) -> void: q.v = q.v.normalized().lerp((a - q.p).normalized(), 1 - exp(-rate * dt)).normalized() * sp
+func ziemia(q: Pocisk) -> void: # trafienie w ziemię albo wodę: fontanna pyłu i czasem rykoszet
+	var w := mokro(q.p.x, q.p.z); fx(Fx.PLUSK if w else Fx.PYL, Vector3(q.p.x, .2, q.p.z), .9 if q.duzy else .5); if q.smugowy and los(.12 if w else .3): rykoszet(q, Vector3.UP, .8)
 func lot_pociskow(dt: float) -> void:
 	alarm = false; var blisko: Array[Wrog] = []
 	for w in wrogowie: if absf(w.z - z) < 130: blisko.append(w)
@@ -637,20 +652,24 @@ func lot_pociskow(dt: float) -> void:
 				q.sp = minf(64, q.sp + 60 * dt); steruj(q, Vector3(q.a.x, 22 if hyp(q.a.x - q.p.x, q.a.z - q.p.z) > 34 else .4, q.a.z), 5, q.sp, dt)
 				if q.p.y < 1.6 or q.t < 0: fx(Fx.WYBUCH, Vector3(q.p.x, .8, q.p.z), 1.3); fx(Fx.SLAD, q.p, 2.4); podmuch(q.p.x, q.p.z, 4, 26); pociski.erase(q); continue
 		if q.rodzaj == P.CIEZKA: steruj(q, q.a if q.cel else Vector3(q.a.x, .8, q.a.z), 5, q.sp, dt)
+		if q.opor > 0: q.v *= exp(-q.opor * dt); q.v.y -= G * dt * (2.5 if q.odbity else 1.0)
 		q.p += q.v * dt
+		if q.odbity: if q.t < 0 or q.p.y < .1: pociski.erase(q)
+		if q.odbity: continue
 		if q.rodzaj <= P.CIEZKA:
 			for w in blisko: if not w.martwy:
 				var r := w.k.r + .25; var ex := w.x - q.p.x; var ez := w.z - q.p.z; if absf(ex) > r + .2 or absf(ez) > r + .2: continue
 				if w.k.lata and w.poz().distance_to(q.p) < w.k.r + .4 or not w.k.lata and q.p.y < w.k.wys and ex * ex + ez * ez < r * r:
-					koniec = true; if q.rodzaj == P.POCISK: zran(w, s.sila * (1.3 if w.k.staly and not w.k.maly else 1.0)); fx(Fx.ISKRY, q.p, 1.0 if q.duzy else .6)
+					koniec = true; if q.rodzaj == P.POCISK: zran(w, s.sila * (1.3 if w.k.staly and not w.k.maly else 1.0)); fx(Fx.ISKRY, q.p, 1.0 if q.duzy else .6); if los(.16 if w.k.pancerny else .06): rykoszet(q, Vector3(q.p.x - w.x, 1.2, q.p.z - w.z).normalized(), 1.0)
 					if q.rodzaj == P.POCISK and q.duzy: podmuch(q.p.x, q.p.z, 1.5, .632, q.p.y)
 					break
-			if q.p.y < .15: koniec = true; if q.rodzaj == P.POCISK: fx(Fx.PLUSK if mokro(q.p.x, q.p.z) else Fx.KURZ, Vector3(q.p.x, .2, q.p.z), .5); if q.duzy: podmuch(q.p.x, q.p.z, 1.5, .632)
+			if q.p.y < .15: koniec = true; if q.rodzaj == P.POCISK: ziemia(q); if q.duzy: podmuch(q.p.x, q.p.z, 1.5, .632)
 			if koniec and q.rodzaj != P.POCISK: var l := q.rodzaj == P.LEKKA; fx(Fx.WYBUCH, Vector3(q.p.x, maxf(.5, q.p.y), q.p.z), .5 if l else 1.0); podmuch(q.p.x, q.p.z, 2.6 if l else 3.6, 7 if l else 22, q.p.y); if q.p.y < 3: fx(Fx.SLAD, Vector3(q.p.x, 0, q.p.z), 1.2 if l else 1.9)
 		elif q.rodzaj <= P.PRZECIWLOTNICZA:
 			if q.pl and samolot and samolot.st < 5 and w_samolot(q.p): koniec = true; zran_samolot(q.rany); fx(Fx.ISKRY, q.p, .7 if q.rodzaj == P.SERIA else 2.0)
 			elif martwy <= 0 and q.p.distance_to(ja()) < (1.5 if q.rodzaj == P.SERIA else 1.6 if q.rodzaj == P.SALWOWA else 1.9): koniec = true; fx(Fx.ISKRY, q.p, .7 if q.rodzaj == P.SERIA else 2.0); ran(q.rany)
-			elif q.p.y < 0: koniec = true
+			elif q.p.y < 0: koniec = true; if q.rodzaj == P.SERIA: ziemia(q)
+			if koniec and q.rodzaj == P.CZOLGOWY: fx(Fx.WYBUCH, Vector3(q.p.x, maxf(.4, q.p.y), q.p.z), .5); if q.p.y < 1: fx(Fx.SLAD, Vector3(q.p.x, 0, q.p.z), 1.0)
 			if koniec and q.rodzaj >= P.SALWOWA: fx(Fx.WYBUCH, Vector3(q.p.x, maxf(.3, q.p.y), q.p.z), .45 if q.rodzaj == P.SALWOWA else .6)
 		if koniec: pociski.erase(q)
 	alarm_t -= dt; if alarm and alarm_t <= 0: alarm_t = .22; fx(Fx.PING, ja())

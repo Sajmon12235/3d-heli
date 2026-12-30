@@ -49,7 +49,7 @@ func _ready() -> void:
 	otoczenie = Environment.new(); otoczenie.background_mode = Environment.BG_COLOR; otoczenie.background_color = Color(.07, .33, .39); otoczenie.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; otoczenie.tonemap_mode = Environment.TONE_MAPPER_LINEAR; var e := WorldEnvironment.new(); e.environment = otoczenie; add_child(e); swiatlo("day", 1)
 	kamera = Camera3D.new(); kamera.projection = Camera3D.PROJECTION_ORTHOGONAL; kamera.near = .5; kamera.far = 230; add_child(kamera); kamera.look_at_from_position(KIER, Vector3.ZERO)
 	zywe = Node3D.new(); add_child(zywe); efekty = Efekty.new(); add_child(efekty); dzwieki = Dzwieki.new(); add_child(dzwieki); dzwieki.ustaw(pr.opcje)
-	smugi = efekty.zrob(siatka_smugi(), Efekty.material("smuga"), 200, 3); smugi.visible_instance_count = 0; rakiety = efekty.zrob(load("res://modele/missile.res"), mat.duplicate(), 80, 0); rakiety.visible_instance_count = 0
+	smugi = efekty.zrob(siatka_smugi(), Efekty.material("pocisk"), 260, 3); smugi.visible_instance_count = 0; rakiety = efekty.zrob(load("res://modele/missile.res"), mat.duplicate(), 80, 0); rakiety.visible_instance_count = 0
 	lina = MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = .05; c.bottom_radius = .05; c.height = 1; c.radial_segments = 5; lina.mesh = c; var ml := StandardMaterial3D.new(); ml.albedo_color = Color(.1, .07, .06); lina.material_override = ml; lina.visible = false; add_child(lina)
 	for k in 2: var w := MeshInstance3D.new(); w.mesh = siatka_smugi(); var m := Efekty.material("smuga"); m.render_priority = 4; w.material_override = m; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; w.visible = false; add_child(w); laser.append(w); m.set_shader_parameter("barwa", Color(1, .22, .12) if k == 0 else Color(1, .85, .75))
 	var mc := mat.duplicate(); mc.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; mc.no_depth_test = true; mc.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mc.render_priority = 10; celownik = siatka("celownik", self, mc); celownik.visible = false
@@ -203,6 +203,8 @@ func zdarzenia() -> void:
 			Zasady.Fx.WYBUCH: if q < 90: efekty.wybuch(p, k); dzwieki.graj("boom", minf(.85, .4 * k + .2) * b, .75 if k > 1.5 else 1.4 if k < .7 else 1.0); g.wstrzas = maxf(g.wstrzas, clampf(k * .75 - q * .012, 0, 1.2))
 			Zasady.Fx.KURZ: if q < 80: efekty.kurz(p, k)
 			Zasady.Fx.PLUSK: efekty.plusk(p, k)
+			Zasady.Fx.PYL: if q < 80: efekty.pyl(p, k)
+			Zasady.Fx.LUSKA: efekty.luska(p, k)
 			Zasady.Fx.DYM: if q < 80: efekty.dymek(p, k)
 			Zasady.Fx.OGIEN: if q < 80: efekty.ognik(p, k)
 			Zasady.Fx.PARA: if q < 80: efekty.para(p, k)
@@ -276,11 +278,14 @@ func ustaw(dt: float) -> void:
 		if q.rodzaj in [Zasady.P.LEKKA, Zasady.P.CIEZKA, Zasady.P.SALWOWA, Zasady.P.PRZECIWLOTNICZA, Zasady.P.NABRZEZNA, Zasady.P.OKRETOWA]:
 			if nr < 80: rakiety.set_instance_transform(nr, Transform3D(b, q.p)); rakiety.set_instance_color(nr, Color.WHITE); nr += 1
 			if puff and absf(q.p.x - g.x) + absf(q.p.z - g.z) < 90: efekty.smuga(q.p, .7 if q.rodzaj == Zasady.P.LEKKA or q.rodzaj == Zasady.P.SALWOWA else 1.2)
-		elif ns < 200:
-			var r := Vector3(.3, .3, 2.2); var c := Color(1, .9, .55)
-			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.5, .5, 1.3); c = Color(1, .28, .14)
-			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.9, .9, 1.6); c = Color(1, .7, .2)
-			elif q.duzy: r = Vector3(.5, .5, 2.2)
+		elif ns < 260:
+			# długość smugi zależy od prędkości; nasze pociski świecą na czerwono, wroga na zielono
+			var dl := q.v.length() * .021; var r := Vector3(.26, .26, dl); var c := Color(1, .1, .03)
+			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.42, .42, dl * 2.1); c = Color(.04, .85, .12)
+			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.8, .8, dl * 2.4); c = Color(.1, .9, .15)
+			elif q.duzy: r = Vector3(.42, .42, dl * 1.25); c = Color(1, .12, .03)
+			elif not q.smugowy: r = Vector3(.1, .1, dl); c = Color(.35, .2, .12, .6)
+			if q.odbity: r *= Vector3(.7, .7, 1.2); c.a = minf(1, q.t * 3)
 			smugi.set_instance_transform(ns, Transform3D(b.scaled_local(r), q.p)); smugi.set_instance_color(ns, c); ns += 1
 	smugi.visible_instance_count = ns; rakiety.visible_instance_count = nr; if puff: for f in g.flary: efekty.blysk(f.p, .7); efekty.smuga(f.p, .7)
 	lina.visible = g.lina != null; if g.lina: var a := Vector3(g.x, g.y - .6, g.z); var b := Vector3(g.lina.x, g.lina.y + 1, g.lina.z); var v := a - b; lina.position = (a + b) / 2; lina.basis = Basis(Quaternion(Vector3.UP, v.normalized())).scaled_local(Vector3(1, maxf(.2, v.length()), 1))

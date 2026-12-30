@@ -32,6 +32,10 @@ func wybuch(p: Vector3, k: float) -> void:
 	var l := swiatla[nl]; nl = (nl + 1) % 3; l.position = p + Vector3.UP * 3; l.omni_range = 16 + 10 * k; l.light_energy = 5; l.visible = true
 func dymek(p: Vector3, k: float) -> void: var g := randf_range(.08, .3); d(p, Vector3(randf_range(-.6, .6), randf_range(1, 2.4), randf_range(-.6, .6)), randf_range(1, 1.8) * k, 2.0, randf_range(.7, 1.4), Color(g + .06, g + .05, g + .04, .42))
 func kurz(p: Vector3, k: float) -> void: d(p, Vector3(randf_range(-1.5, 1.5), randf_range(.5, 1.6), randf_range(-1.5, 1.5)), randf_range(.9, 1.8) * k, 2.0, randf_range(.5, 1.1), Color(.78, .47, .22, .4))
+func pyl(p: Vector3, k: float) -> void: # słupek pyłu i grudki wyrwane przez pocisk
+	d(p, Vector3(randf_range(-.4, .4), randf_range(2.6, 4.2), randf_range(-.4, .4)) * k, 1.0 * k, 2.4, randf_range(.4, .7), Color(.8, .6, .4, .5)); d(p, Vector3(randf_range(-1, 1), .5, randf_range(-1, 1)), 1.3 * k, 1.8, randf_range(.5, .9), Color(.72, .5, .3, .32)); o(p, Vector3.ZERO, 1.5 * k, 1, .05, Color(1, .55, .2))
+	for i in 2: var v := kula(); v.y += .8; o(p, v * randf_range(3, 6), .13, .6, randf_range(.2, .4), Color(.75, .5, .3), true)
+func luska(p: Vector3, k: float) -> void: o(p, Vector3(randf_range(-1.5, 1.5), randf_range(.5, 1.6), randf_range(-1.5, 1.5)), .13 * k, 1, .55, Color(.85, .6, .22), true)
 func plusk(p: Vector3, k: float) -> void: d(p, Vector3(randf_range(-1.5, 1.5), randf_range(.8, 2), randf_range(-1.5, 1.5)), randf_range(.7, 1.4) * k, 1.8, randf_range(.4, .8), Color(.8, .95, .95, .45))
 func smuga(p: Vector3, k: float) -> void: d(p, Vector3(0, .3, 0), .8 * k, 1.9, .8, Color(.75, .68, .62, .5)); o(p, Vector3.ZERO, 1.1 * k, 1, .09, Color(1, .6, .25))
 func iskry(p: Vector3, k: float) -> void: for i in roundi(4 * k + 2): var v := kula(); v.y += .2; o(p, v * randf_range(3, 9), .2, .4, randf_range(.15, .35), Color(1, .8, .4), true)
