@@ -11,3 +11,4 @@
 1.10: Prawdziwa balistyka pocisków z karabinów i działek: opadają, hamują w powietrzu, przejmują prędkość śmigłowca i czasem rykoszetują. Twoje pociski świecą na czerwono, wroga na zielono. Przy trafieniu w ziemię tryska pył.
 1.11: Pociski wroga mają realistyczny kolor rozgrzanej smugi: jasny środek i bursztynowa poświata zamiast zieleni. Wszystkie smugi wyraźniej odcinają się od piasku.
 1.12: Pociski wroga są dużo mniejsze i trochę szybsze. Pociski śmigłowca bez zmian.
+1.13: Przyciski do strzelania są mniejsze. Nad nimi jest lista z zapasem amunicji i rakiet, a kończący się zapas robi się czerwony. Gra jest trudniejsza: wróg bije o 30% mocniej i ma 15% więcej wytrzymałości.

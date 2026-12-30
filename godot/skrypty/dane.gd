@@ -1,6 +1,7 @@
 class_name Dane
 # Śmigłowce, wrogowie i cztery plansze z katalogu dane/ (przeniesione z Heli Attack 9.9)
 
+const PANCERZ := 1.15 # wytrzymałość wrogów
 class Smiglowiec:
 	var id: String; var nazwa: String; var lup: String; var opis: String
 	var bak: float; var predkosc: float; var skret: float; var spalanie: float; var rany: float
@@ -37,7 +38,7 @@ func _init() -> void:
 				s.cena = int(p[26]); s.misja = int(p[27]); s.lup = p[28].replace("_", " "); s.opis = p[29].replace("_", " "); smiglowce.append(s)
 			"kind":
 				var k := Rodzaj.new()
-				k.id = p[1]; k.nazwa = p[2].replace("_", " "); k.staly = p[3] == "1"; k.droga = p[4] == "1"; k.hp = f(p[5]); k.predkosc = f(p[6]); k.r = f(p[7]); k.punkty = int(p[8]); k.zasieg = f(p[9]); k.przerwa = f(p[10])
+				k.id = p[1]; k.nazwa = p[2].replace("_", " "); k.staly = p[3] == "1"; k.droga = p[4] == "1"; k.hp = f(p[5]) * PANCERZ; k.predkosc = f(p[6]); k.r = f(p[7]); k.punkty = int(p[8]); k.zasieg = f(p[9]); k.przerwa = f(p[10])
 				k.ogien = p[11]; k.wybucha = p[12] == "1"; k.kreci = p[13] == "1"; k.skala = f(p[14]); k.wieza = Vector3(f(p[15]), f(p[16]), f(p[17])); k.yaw = f(p[18])
 				k.lata = p[19] == "1"; k.klapa = p[20] == "1"; k.kolos = p[21] == "1"; k.behemot = p[22] == "1"; k.wys = f(p[23]); k.seria = int(p[24]); k.odstep = f(p[25]); k.rany = f(p[26]); k.v = f(p[27]); k.rozrzut = f(p[28])
 				k.pancerny = k.id in ["bunker", "boss", "fort", "mega", "titan"]; k.maly = k.id in ["aa", "flak", "shore"]; rodzaje[k.id] = k

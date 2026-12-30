@@ -30,6 +30,7 @@ class Dzialko:
 
 const LIMX := 120.0; const MINZ := -402.0; const MAXZ := 166.0; const KROK := 160.0
 const OKRET := Vector2(4, 152); const POKLAD := 4.2; const MALO := 28.0; const WCIAGANIE := 2.4; const LIMIT := 60000; const ATAK := 2000; const PHP := 1800.0
+const TRUDNOSC := 1.3 # o tyle mocniej biją wrogowie; ich wytrzymałość podnosi Dane.PANCERZ
 const SILA := [.441, .5775, .7875, 1.05] # w kolejnych misjach gracz ma coraz lepszą maszynę, więc wróg bije coraz mocniej
 const PORY := ["noon", "day", "dusk", "night"]
 const WIRNIKI := [Vector2(6.6, 4.8), Vector2(-6.6, -4.4), Vector2(-6.6, 4.8), Vector2(6.6, -4.4)] # kolejność, w jakiej psują się wirniki Kolosa
@@ -291,7 +292,7 @@ func podmuch(a: float, b: float, r: float, n: float, wys := 0.0) -> void:
 
 func ran(n: float) -> void:
 	if martwy > 0 or faza != Faza.GRA: return
-	n *= sila * s.rany; hp -= n; bol = minf(1, .35 + n / 30); wstrzas = maxf(wstrzas, minf(.8, n / 28)); fx(Fx.WIBRUJ, ja(), 60 if n > 8 else 20); if hp > 0: return
+	n *= TRUDNOSC * sila * s.rany; hp -= n; bol = minf(1, .35 + n / 30); wstrzas = maxf(wstrzas, minf(.8, n / 28)); fx(Fx.WIBRUJ, ja(), 60 if n > 8 else 20); if hp > 0: return
 	hp = 0; martwy = .01; fx(Fx.WYBUCH, ja()); baner("Trafiony!")
 
 # ---------- krok gry ----------
@@ -424,7 +425,7 @@ func obrona(dt: float) -> void: # działka okrętu strzelają do rakiet z plaży
 # ---------- samolot ----------
 func zran_samolot(n: float) -> void:
 	var p := samolot; if p.st > 4 or faza != Faza.GRA: return
-	var a := p.hp; p.hp -= n * sila
+	var a := p.hp; p.hp -= n * sila * TRUDNOSC
 	for q in [.6, .3]: if a > PHP * q and p.hp <= PHP * q: baner("Samolot obrywa" if q > .5 else "Samolot płonie", "Zniszcz pojazdy wokół niego")
 	if p.hp <= 0: p.hp = 0; p.st = 6; p.v = 0; p.vz = 0; baner("Samolot zniszczony"); for i in 14: potem.append([i * .2, Vector3(p.x + rnd(-5, 5), rnd(2, 7), p.z + rnd(-18, 18)), rnd(1.2, 2.4)])
 func w_samolot(q: Vector3) -> bool: var p := samolot; var dx := q.x - p.x; var dz := q.z - p.z; var c := cos(p.yaw); var n := sin(p.yaw); return absf(dx * c - dz * n) < 3.2 and absf(dx * n + dz * c) < 21 and absf(q.y - p.y - 4) < 3.6
@@ -644,7 +645,7 @@ func lot_pociskow(dt: float) -> void:
 				steruj(q, Vector3(q.a.x, 15 if (q.p.z - q.z0) / (OKRET.y - q.z0) < .55 else 3, OKRET.y - 6), 1.7, 17, dt)
 				if q.hp <= 0: fx(Fx.WYBUCH, q.p, .7); pociski.remove_at(i); continue # zestrzelona przez działka okrętu
 				if q.p.z > OKRET.y - 8 and q.p.y < 8:
-					fx(Fx.WYBUCH, q.p, 1.5); okret = maxf(0, okret - 6); if okret < 40 and okret >= 34: baner("Okręt płonie", "Zniszcz wyrzutnie na plaży")
+					fx(Fx.WYBUCH, q.p, 1.5); okret = maxf(0, okret - 6 * TRUDNOSC); if okret < 40 and okret >= 34: baner("Okręt płonie", "Zniszcz wyrzutnie na plaży")
 					if okret <= 0 and tonie <= 0: tonie = 3; baner("Okręt zniszczony")
 					pociski.remove_at(i); continue
 			P.OKRETOWA:

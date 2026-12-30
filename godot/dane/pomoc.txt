@@ -1,7 +1,7 @@
 Lot
 Kciuk na drążku. Wychyl go, aby wystartować z okrętu.
 Karabiny
-Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd. Twoje pociski świecą na czerwono, wroga na żółto.
+Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd. Twoje pociski świecą na czerwono, wroga na żółto. Zapas amunicji i rakiet pokazuje lista nad przyciskami.
 Rakiety
 Lekkie, lecą szybko i prosto w cel. Ma je każdy śmigłowiec.
 Ciężkie
