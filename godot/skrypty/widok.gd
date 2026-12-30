@@ -280,11 +280,11 @@ func ustaw(dt: float) -> void:
 			if puff and absf(q.p.x - g.x) + absf(q.p.z - g.z) < 90: efekty.smuga(q.p, .7 if q.rodzaj == Zasady.P.LEKKA or q.rodzaj == Zasady.P.SALWOWA else 1.2)
 		elif ns < 260:
 			# długość smugi zależy od prędkości; nasze pociski świecą na czerwono, wroga na bursztynowo
-			var dl := q.v.length() * .021; var r := Vector3(.26, .26, dl); var c := Color(1, .1, .03)
-			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.3, .3, dl * 1.25); c = Color(1, .58, .02)
-			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.5, .5, dl * 1.4); c = Color(1, .5, .02)
-			elif q.duzy: r = Vector3(.42, .42, dl * 1.25); c = Color(1, .12, .03)
-			elif not q.smugowy: r = Vector3(.1, .1, dl); c = Color(.35, .2, .12, .6)
+			var dl := q.v.length() * .021; var r := Vector3(.17, .17, dl * .65); var c := Color(1, .1, .03)
+			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.21, .21, dl * .85); c = Color(1, .58, .02)
+			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.34, .34, dl * .95); c = Color(1, .5, .02)
+			elif q.duzy: r = Vector3(.25, .25, dl * .75); c = Color(1, .12, .03)
+			elif not q.smugowy: r = Vector3(.07, .07, dl * .65); c = Color(.35, .2, .12, .6)
 			if q.odbity: r *= Vector3(.7, .7, 1.2); c.a = minf(1, q.t * 3)
 			smugi.set_instance_transform(ns, Transform3D(b.scaled_local(r), q.p)); smugi.set_instance_color(ns, c); ns += 1
 	smugi.visible_instance_count = ns; rakiety.visible_instance_count = nr; if puff: for f in g.flary: efekty.blysk(f.p, .7); efekty.smuga(f.p, .7)

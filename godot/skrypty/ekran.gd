@@ -154,6 +154,8 @@ func pisz(x: float, y: float, w: float, t: String, r: float, c := KREM, wyr := 0
 	var f := czc(naglowek); var px := maxi(8, roundi(r * S)); var p := Vector2(x * S, y * S + f.get_ascent(px)); var a: HorizontalAlignment = [HORIZONTAL_ALIGNMENT_LEFT, HORIZONTAL_ALIGNMENT_CENTER, HORIZONTAL_ALIGNMENT_RIGHT][wyr]
 	if cien: draw_multiline_string(f, p + Vector2(.6, 1.1) * S, t, a, w * S, px, -1, Color(.1, .06, .05, .8 * c.a))
 	draw_multiline_string(f, p, t, a, w * S, px, -1, c)
+func ostrzez(y: float, t: String, r: float, naglowek: bool) -> void: # czerwony napis bez tła; ciemny obrys trzyma go czytelnym na piasku i dachach
+	var f := czc(naglowek); var px := roundi(r * S); var p := Vector2(0, y * S + f.get_ascent(px)); draw_string_outline(f, p, t, HORIZONTAL_ALIGNMENT_CENTER, W * S, px, roundi((2.6 if naglowek else 1.8) * S), Color(.09, .03, .02, .85)); draw_string(f, p, t, HORIZONTAL_ALIGNMENT_CENTER, W * S, px, Color(1, .27, .18))
 func srodkiem(x: float, y: float, w: float, h: float, t: String, r: float, c := KREM, naglowek := false, cien := true) -> void: var f := czc(naglowek); var px := maxi(8, roundi(r * S)); pisz(x, y + (h - (f.get_ascent(px) + f.get_descent(px)) / S) / 2, w, t, r, c, 1, naglowek, cien)
 func szer(t: String, r: float, naglowek: bool) -> float: return czc(naglowek).get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, maxi(8, roundi(r * S))).x / S
 func dotyk(x: float, y: float, w: float, h: float, co: Callable) -> void: pola.append([Rect2(x, y, w, h), co])
@@ -355,8 +357,8 @@ func gra(z: Zasady) -> void:
 	if g.baner_t > 0:
 		var a := clampf(g.baner_t * 2, 0, 1); var bw := tx - 24 - (X + 172); var r := 25.0; while szer(g.baner[0], r, true) > bw and r > 15: r -= 1
 		if g.baner_t > 0: pisz(X + 176, 9, bw, g.baner[0], r, Color(KREM, a), 1, true); pisz(X + 176, 12 + r * 1.25, bw, g.baner[1], 14.5, Color(KREM, a), 1)
-	var t := z.ostrzezenie(); if t: var w := szer(t, 17, false) + 30; pole((W - w) / 2, 72, w, 32, CZERWONY if t != "Wciągam…" else Color(.12, .45, .42, .95)); srodkiem((W - w) / 2, 72, w, 32, t, 17)
-	var bs := boss(z); var b := z.braki(); if b.size() and (t == "" or t == "Wciągam…"): var y := H - 62 - (40 if bs else 0); pole(W / 2 - 148, y, 296, 50, Color(.72, .15, .08, .93)); srodkiem(W / 2 - 146, y + 2, 292, 24, b[0], 17.5, KREM, true); srodkiem(W / 2 - 146, y + 25, 292, 22, b[1], 13.5)
+	var t := z.ostrzezenie(); if t: ostrzez(73, t, 21, true)
+	var bs := boss(z); var b := z.braki(); if b.size() and (t == "" or t == "Wciągam…"): var y := H - 62 - (40 if bs else 0); ostrzez(y - 3, b[0], 22, true); ostrzez(y + 24, b[1], 16.5, false)
 	obsluga(z); if g.stan != Widok.Stan.GRA or okno: return
 	var d0 := srodek if drazek >= 0 else Vector2(lewa(210, H) + 72 if g.pr.opcje.lewy else x1 - 88, H - 76); obraz("drazek", d0.x - 66, d0.y - 66, 132, 132); var gk := d0 + wych * 50; obraz("galka", gk.x - 33, gk.y - 33, 66, 66)
 	amunicja(z, 10 + hh); pad(ogien, "", z.amunicja >= 1); pad(lekkie, "", z.lekkie >= 1); if z.s.ciezkie: pad(ciezkie, "", z.ciezkie >= 1)

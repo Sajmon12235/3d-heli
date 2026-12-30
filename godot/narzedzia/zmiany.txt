@@ -12,3 +12,4 @@
 1.11: Pociski wroga mają realistyczny kolor rozgrzanej smugi: jasny środek i bursztynowa poświata zamiast zieleni. Wszystkie smugi wyraźniej odcinają się od piasku.
 1.12: Pociski wroga są dużo mniejsze i trochę szybsze. Pociski śmigłowca bez zmian.
 1.13: Przyciski do strzelania są mniejsze. Nad nimi jest lista z zapasem amunicji i rakiet, a kończący się zapas robi się czerwony. Gra jest trudniejsza: wróg bije o 30% mocniej i ma 15% więcej wytrzymałości.
+1.14: Pociski z działek i karabinów są mniejsze. Ostrzeżenia, na przykład o kończącym się paliwie, to teraz sam czerwony napis bez tła.
