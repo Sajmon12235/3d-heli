@@ -190,7 +190,7 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #svList button{text-align:left;padding:10px 12px;min-height:124px;background:rgb(255 243 220/.1);font-size:14px;line-height:1.35;display:flex;flex-direction:column;border:3px solid transparent}
 #svList b{font:400 20px/1.15 "Saira Stencil One",Impact,sans-serif}#svList .on{border-color:var(--teal)}#svList .ask{background:var(--red);color:#fff}#svList :disabled{opacity:.45;cursor:default}
 #svX{flex:none}
-#toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--dark);padding:5px 16px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}
+#info{white-space:pre-line}#toast{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--dark);padding:5px 16px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}#toast.on{opacity:1}
 @container (max-width:560px){#svList{grid-template-columns:1fr}#svList button{min-height:0}}
 .low #menu .btn{min-height:44px}
 #map{position:fixed;inset:0;background:rgb(43 28 26/.6);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:10px}
@@ -269,12 +269,13 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:69,name:'9.7'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:70,name:'9.8'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,view:0,fps:0,saveMode:'auto',mute:0,master:8,music:2,sfx:10,engine:7,dev:0});if(!opts.mus2){if(opts.music===6)opts.music=2;opts.mus2=1;try{localStorage.setItem('apache-opts',JSON.stringify(opts))}catch(e){}} // od 9.5 muzyka standardowo na 2 z 10; głośność ustawiona własnoręcznie zostaje
 const stats=load('apache-stats',{wave:0,kills:0});
-const LEVEL={dmg:1.05,cd:.95,pts:1},dif=()=>LEVEL; // jeden, normalny poziom trudności dla wszystkich (wysoki: 1.65, .7, 1.5)
+const LEVEL={dmg:1.05,cd:.95,pts:1},EASE=[.42,.55,.75,1].map(k=>({...LEVEL,dmg:LEVEL.dmg*k})),dif=()=>camp?EASE[mi]:LEVEL; // EASE: w kolejnych misjach gracz ma coraz lepszą maszynę, więc wróg bije coraz mocniej
+// LEVEL: jeden, normalny poziom trudności dla wszystkich (wysoki: 1.65, .7, 1.5)
 const vib=n=>{if(opts.vib&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}};
 let touch=matchMedia('(pointer:coarse)').matches;
 
@@ -520,10 +521,10 @@ const light=new T.Group(),lrotor=new T.Group(),ltail=new T.Group(),lguns=[1,-1].
 const CRAFT={
   light:{name:'Little Bird',hum:1.3,tank:120,need:0,spd:22,turn:5.5,burn:1,hurt:1.15,gun:1100,hy:4,rk:0,men:4,rate:.06,dmg:.275,weak:1,kit:'Lekkie karabiny, 4 lekkie rakiety'},
   hawk:{name:'Black Hawk',hum:0.95,tank:140,need:20000,spd:22,turn:5.1,burn:1,hurt:1.03,gun:1000,hy:6,rk:0,men:8,rate:.065,dmg:.344,kit:'Karabiny po obu stronach, 6 lekkich rakiet'},
-  cobra:{name:'Cobra',hum:0.82,tank:160,need:60000,spd:22,turn:4.8,burn:1,hurt:.92,gun:900,hy:8,rk:2,men:6,rate:.07,dmg:.413,kit:'Karabiny, 8 lekkich i 2 ciężkie rakiety'},
+  cobra:{name:'Cobra',hum:0.82,tank:160,need:60000,mis:1,loot:'majora',spd:22,turn:4.8,burn:1,hurt:.92,gun:900,hy:8,rk:2,men:6,rate:.07,dmg:.413,kit:'Karabiny, 8 lekkich i 2 ciężkie rakiety'},
   // big: ciężkie działko, wolniejsze, z odłamkami
-  ah64:{name:'Apache',hum:0.98,tank:180,need:200000,spd:22,turn:4.2,burn:.95,hurt:.75,gun:400,hy:12,rk:4,men:6,rate:.17,dmg:1.352,big:1,kit:'Ciężkie działko, 12 lekkich i 4 ciężkie rakiety'},
-  rah:{name:'Comanche',hum:1.12,tank:200,need:500000,spd:22,turn:3.8,burn:.85,hurt:.55,gun:500,hy:16,rk:8,men:6,rate:.13,dmg:1.488,big:1,kit:'Ciężkie działko, 16 lekkich i 8 ciężkich rakiet'}};
+  ah64:{name:'Apache',hum:0.98,tank:180,need:90000,mis:2,loot:'chip AI',spd:22,turn:4.2,burn:.95,hurt:.75,gun:400,hy:12,rk:4,men:6,rate:.17,dmg:1.352,big:1,kit:'Ciężkie działko, 12 lekkich i 4 ciężkie rakiety'},
+  rah:{name:'Comanche',hum:1.12,tank:200,need:130000,mis:3,loot:'dysk z planami',spd:22,turn:3.8,burn:.85,hurt:.55,gun:500,hy:16,rk:8,men:6,rate:.13,dmg:1.488,big:1,kit:'Ciężkie działko, 16 lekkich i 8 ciężkich rakiet'}};
 let cr=CRAFT.light;
 // stats.craft = śmigłowiec, który gracz już odebrał na okręcie
 function craft(){cr=CRAFT[stats.craft]||CRAFT.light;$('bHell').hidden=$('dHell').parentNode.hidden=!cr.rk;$('bRock').hidden=$('dRock').parentNode.hidden=!cr.hy;$('dGun').parentNode.firstChild.textContent=(cr.big?'Działko':'Karabiny')+' ';light.visible=cr===CRAFT.light;model.visible=cr===CRAFT.cobra;apa.visible=cr===CRAFT.ah64;com.visible=cr===CRAFT.rah;uh.visible=cr===CRAFT.hawk}
@@ -599,7 +600,8 @@ const ITEM={
   armor:{name:'Pancerz +35',col:'#4fd0c4',g:merge([ring('#4fd0c4'),box(1.3,1,1.3,'#f7e6c4',0,.5,0),box(1.36,.3,.4,'#2f9d9b',0,.5,0),box(.4,.3,1.36,'#2f9d9b',0,.5,0),box(.9,.06,.28,'#e8402a',0,1.02,0),box(.28,.06,.9,'#e8402a',0,1.02,0)])},
   man:{name:'Na pokładzie',col:'#7dff9a',g:merge([ring('#7dff9a'),...man(0,0,'#e0672f')])},
   major:{name:'Major na pokładzie',col:'#ffd23e',g:merge([ring('#ffd23e'),...man(0,0,'#2f4f7a')])},
-  chip:{name:'Chip AI na pokładzie',col:'#5fe0ff',g:merge([ring('#5fe0ff'),box(1.5,.16,1.5,'#1f5a4a',0,1.1,0,.5),box(.8,.26,.8,'#20262b',0,1.16,0,.5),box(.4,.3,.4,'#5fe0ff',0,1.2,0,.5),...[-.5,-.17,.17,.5].flatMap(a=>[box(.12,.1,1.9,'#efc14d',a,1.1,0,.5),box(1.9,.1,.12,'#efc14d',0,1.1-a*.48,a*.88,.5)])])}
+  chip:{name:'Chip AI na pokładzie',col:'#5fe0ff',g:merge([ring('#5fe0ff'),box(1.5,.16,1.5,'#1f5a4a',0,1.1,0,.5),box(.8,.26,.8,'#20262b',0,1.16,0,.5),box(.4,.3,.4,'#5fe0ff',0,1.2,0,.5),...[-.5,-.17,.17,.5].flatMap(a=>[box(.12,.1,1.9,'#efc14d',a,1.1,0,.5),box(1.9,.1,.12,'#efc14d',0,1.1-a*.48,a*.88,.5)])])},
+  disk:{name:'Dysk z planami na pokładzie',col:'#ff9d3c',g:merge([ring('#ff9d3c'),box(1.7,.3,1.7,'#2b3036',0,.95,0,.5),cyl(.72,.72,.1,20,'#d5dde2',0,1.15,0),cyl(.5,.5,.12,20,'#9fb0ba',0,1.15,0),cyl(.2,.2,.16,12,'#e8402a',0,1.16,0),box(.5,.14,.2,'#efc14d',.62,1.14,.62,.5)])}
 };
 
 // wyrzutnie wieloprowadnicowe: wypuszczają całą salwę niekierowanych rakiet
@@ -778,8 +780,8 @@ const MISSIONS=[inWorld(0,()=>(
     item(1,'fuel',70,48),item(1,'fuel',-24,-60),item(1,'fuel',-74,-4),item(1,'ammo',-14,18),item(1,'ammo',60,-58),item(1,'ammo',16,-56),item(1,'armor',-60,14),item(1,'armor',18,-18),
     item(2,'fuel',-68,16),item(2,'fuel',74,6),item(2,'fuel',36,58),item(2,'ammo',-66,-64),item(2,'ammo',36,-77),item(2,'ammo',-54,-58),item(2,'armor',68,-62),item(2,'armor',20,-22),item(2,'armor',-60,56)]})),
  inWorld(2,()=>(
-  {name:'City Hit',world:2,go:'Odbij miasto!',text:'Miasta bronią wyrzutnie wieloprowadnicowe, które wypuszczają kilkanaście rakiet naraz. Gdy zobaczysz ostrzeżenie o salwie, od razu skręć w bok. Na końcu ze skalnego hangaru wyjedzie Behemot, czołg z laserem. Little Bird go nie przebije.',
-   goals:[{t:'Zniszcz wyrzutnie rakiet',tag:'mlrs'},{t:'Wysadź składy rakiet',tag:'dump'},{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz Behemota',tag:'titan'},{t:'Dowieź ludzi na okręt',save:4}],
+  {name:'City Hit',world:2,go:'Odbij miasto!',text:'Miasta bronią wyrzutnie wieloprowadnicowe, które wypuszczają kilkanaście rakiet naraz. Gdy zobaczysz ostrzeżenie o salwie, od razu skręć w bok. Na końcu ze skalnego hangaru wyjedzie Behemot, czołg z laserem. Zniszcz go i odwieź na okręt dysk z tajnymi planami Comanche\'a. Little Bird go nie przebije.',
+   goals:[{t:'Zniszcz wyrzutnie rakiet',tag:'mlrs'},{t:'Wysadź składy rakiet',tag:'dump'},{t:'Zniszcz stacje radarowe',tag:'radar'},{t:'Zburz więzienie',tag:'prison'},{t:'Zniszcz Behemota',tag:'titan'},{t:'Odwieź dysk z planami na okręt',bring:'disk'},{t:'Dowieź ludzi na okręt',save:4}],
    set:[
     // 1: nabrzeże
     unit(0,'camp',0,27,'camp',3),unit(0,'aa',7,20),unit(0,'radar',41,30,'radar'),unit(0,'aa',34,24),unit(0,'tos',47,24,'mlrs'),unit(0,'dump',-41,27,'dump'),unit(0,'aa',-34,31),unit(0,'tank',-47,24),unit(0,'tank',0,-26),unit(0,'sam',41,-26),...[0,0,0].map(k=>unit(k,'grad',undefined,0,'mlrs')),...road(0,{zsu:1,jeep:4,truck:4,tanker:2}),
@@ -1223,23 +1225,26 @@ function refill(p,dt){ // kolejność na okręcie: ludzie wysiadają, tankowanie
   me.hp=Math.min(100,me.hp+13*dt);me.rk=Math.min(cr.rk,me.rk+cr.rk*.22*dt);me.hy=Math.min(cr.hy,me.hy+cr.hy*.22*dt);
   if(camp){me.fuel=Math.min(cr.tank,me.fuel+cr.tank*.22*dt);me.gun=Math.min(cr.gun,me.gun+cr.gun*.22*dt)}
   if(camp&&me.men){saved+=me.men;earn(me.men*1000);pop(me,`Uratowani: ${me.men}, +${me.men*1000}`);me.men=0;snd.good()}
-  if(camp&&me.quest){brought.push(me.quest);pop(me,'+3000');earn(3000);banner(me.quest==='major'?'Major bezpieczny':'Chip AI przejęty',open().length?'Wykonaj pozostałe cele':'');me.quest='';snd.good()}
+  if(camp&&me.quest){brought.push(me.quest);pop(me,'+3000');earn(3000);banner({major:'Major bezpieczny',chip:'Chip AI przejęty',disk:'Tajne plany przejęte'}[me.quest],open().length?'Wykonaj pozostałe cele':'');me.quest='';snd.good()}
   const busy=!full();if(me.flown||busy)service+=dt;else service=0;
   if(busy||me.flown&&service<1.6)return busy;
-  service=0;if(askCraft())return true;
-  if(camp&&!open().length&&!me.dead){earn(1000+lives*500);if(prog.done===mi){prog.done=mi+1;save('apache-rajd',prog)}bank();save('apache-stats',stats);snd.good();menu('win')}
+  const won=camp&&!open().length&&!me.dead;service=0;if(won&&!brought.includes('win')){brought.push('win');earn(1000+lives*500);if(prog.done===mi){prog.done=mi+1;save('apache-rajd',prog)}bank()}
+  if(askCraft())return true;
+  if(won){bank();save('apache-stats',stats);snd.good();menu('win')}
   return false;
 }
 /* wybór śmigłowca: po każdym lądowaniu na okręcie; za drogie maszyny są zablokowane */
 let was='';
-const earned=()=>Object.keys(CRAFT).filter(k=>stats.pts>=CRAFT[k].need||stats.seen.includes(k)),unlocked=()=>opts.dev?Object.keys(CRAFT):earned();
-function dropDev(){if(!opts.dev&&!stats.seen.includes(stats.craft))stats.craft=stats.seen[stats.seen.length-1]||'light'} // po wyłączeniu trybu wracasz do zdobytej maszyny
+const gate=k=>(CRAFT[k].mis||0)<=prog.done, // łup z bossa dowieziony na okręt
+  earned=()=>Object.keys(CRAFT).filter(k=>gate(k)&&(stats.pts>=CRAFT[k].need||stats.seen.includes(k))),unlocked=()=>opts.dev?Object.keys(CRAFT):earned();
+function dropDev(){if(opts.dev)return;const l=earned();if(!l.includes(stats.craft)||!stats.seen.includes(stats.craft))stats.craft=l.filter(k=>stats.seen.includes(k)).pop()||'light'} // bez trybu dewelopera latasz tylko zdobytą maszyną
+dropDev();craft();
 function askCraft(){
-  if(!me.flown||mode!=='play')return false;me.flown=0;const l=unlocked(),got=earned(),fresh=got.filter(k=>!stats.seen.includes(k));
-  was=stats.craft;stats.seen=got;save('apache-stats',stats);if(fresh.length)snd.good();mode='pick';show();$('menu').hidden=true;$('craft').hidden=false;
+  if(!me.flown||mode!=='play')return false;me.flown=0;bank();const l=unlocked(),got=earned(),fresh=got.filter(k=>!stats.seen.includes(k));
+  was=stats.craft;stats.seen=Object.keys(CRAFT).filter(k=>got.includes(k)||stats.seen.includes(k));save('apache-stats',stats);if(fresh.length)snd.good();mode='pick';show();$('menu').hidden=true;$('craft').hidden=false;
   const g=(n,v,m)=>`<span class="g"><span>${n}</span><span class="bar"><i style="width:${v/m*100}%"></i></span></span>`;
   $('take').textContent=camp&&!open().length?'Dalej':'Startuj';
-  $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><canvas></canvas><b>${c.name}${no?'<svg viewBox="0 0 24 24" role="img" aria-label="Zablokowany"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>':fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">'+nf(stats.pts)+' / '+nf(c.need)+' pkt</span>':''}${g('Szybkość',c.spd,22)}${g('Pancerz',.55/c.hurt,1)}${g('Paliwo',c.tank,200)}${g('Miejsca',c.men,8)}<span class="kit">${c.kit}</span></button>`}).join('');
+  $('cards').innerHTML=Object.keys(CRAFT).map(k=>{const c=CRAFT[k],no=!l.includes(k);return`<button data-c="${k}" ${no?'disabled':''}><canvas></canvas><b>${c.name}${no?'<svg viewBox="0 0 24 24" role="img" aria-label="Zablokowany"><path d="M5 11h14v9H5zM8 11V7a4 4 0 0 1 8 0v4"/></svg>':fresh.includes(k)?'<em>Nowy</em>':''}</b>${no?'<span class="no">'+(gate(k)?nf(stats.pts)+' / '+nf(c.need)+' pkt':'Zdobądź '+c.loot)+'</span>':''}${g('Szybkość',c.spd,22)}${g('Pancerz',.55/c.hurt,1)}${g('Paliwo',c.tank,200)}${g('Miejsca',c.men,8)}<span class="kit">${c.kit}</span></button>`}).join('');
   const top=fresh[fresh.length-1],rank=k=>CRAFT[k].need;pickCraft(top&&rank(top)>rank(was)?top:was);return true;
 }
 // miniatury: każdy śmigłowiec obraca się na swojej karcie z kręcącym się wirnikiem
@@ -1264,7 +1269,7 @@ function takeCraft(){
   show();
 }
 $('take').onclick=()=>{takeCraft();$('take').blur()};
-const BRING={major:['Major uratowany','Zawieź go na okręt'],chip:['Chip AI zdobyty','Zawieź go na okręt']}; // łupy z finałowych bossów
+const BRING={major:['Major uratowany','Zawieź go na okręt'],chip:['Chip AI zdobyty','Zawieź go na okręt'],disk:['Dysk z planami zdobyty','Zawieź go na okręt']}; // łupy z finałowych bossów
 const REEL=2.4; // sekundy wciągania
 // Punktacja kampanii: jeden rajd daje najwyżej tyle, ile kosztuje Cobra, więc od zera można ją zdobyć dopiero pod koniec.
 // DEPTH: im dalej w głąb lądu, tym więcej warte są cele. Mnożnik punktów z LEVEL działa tylko w trybie Fale.
@@ -1384,7 +1389,7 @@ function show(){const p=mode==='play';if(mode!=='menu')endIntro();setView(mode==
 let sure=0;
 function menu(m,quiet){bank();save('apache-stats',stats);if(m==='pause'&&!quiet)autoSave();if((m==='win'||m==='over'&&opts.saveMode==='auto')&&camp&&slots[cur]){slots[cur].run=null;writeSlots()}mode=m;
   if(m==='menu'){clear();ready();foes.length=0;$('title').innerHTML=TITLE;$('go').textContent=resume?`Wznów od fali ${resume.wave}`:'Kampania';camp=false;lights('day',1)}
-  if(m==='win'){$('title').textContent='Misja wykonana';$('info').textContent=`${MISSIONS[mi].name}: ${score} punktów.`;$('go').textContent=mi+1<MISSIONS.length?'Następna misja':'Zagraj jeszcze raz'}
+  if(m==='win'){$('title').textContent='Misja wykonana';const k=Object.keys(CRAFT).find(k=>CRAFT[k].mis===mi+1);$('info').textContent=`${MISSIONS[mi].name}: ${nf(score)} punktów.`+(k?earned().includes(k)?`\nNowy śmigłowiec: ${CRAFT[k].name}.`:`\n${CRAFT[k].name}: od ${nf(CRAFT[k].need)} pkt, masz ${nf(stats.pts)}.`:'');$('go').textContent=mi+1<MISSIONS.length?'Następna misja':'Zagraj jeszcze raz'}
   if(m==='pause'){$('title').textContent='Pauza';$('info').textContent=camp?`${MISSIONS[mi].name}, wynik ${score}.`:`Fala ${wave}, wynik ${score}.`;$('go').textContent='Leć dalej'}
   if(m==='over'){const rec=!camp&&score>best;if(rec){best=score;try{localStorage.setItem('apache-best',best)}catch(e){}}save('apache-stats',stats);
     $('title').textContent=plane&&plane.st===6?'Samolot zniszczony':'Zestrzelony';$('info').textContent=camp?`${MISSIONS[mi].name}: ${plane&&plane.st===6?'samolot został zniszczony':shipHp>0?'straciłeś wszystkie śmigłowce':'okręt zatonął, bo wyrzutnie na plaży strzelały za długo'}.`:`Wynik ${score}, fala ${wave}. `+(rec?'Nowy rekord!':'');$('go').textContent=camp?'Powtórz misję':'Zagraj jeszcze raz'}
@@ -1447,7 +1452,7 @@ function page(){
   if(OPT[tab])h=OPT[tab].filter(o=>o[0]!=='vib'||navigator.vibrate).map(([k,n,c])=>`<div class="o"><span>${n}</span>`+(c?`<div class="seg" role="group" aria-label="${n}">${Object.entries(c).sort((a,b)=>c===YN?b[0]-a[0]:0).map(([v,t])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${String(opts[k])===v}">${t}</button>`).join('')}</div>`
     :`<div class="vol"><button data-k="${k}" data-d="-1" aria-label="${n}: ciszej">−</button><i><b style="width:${opts[k]*10}%"></b></i><button data-k="${k}" data-d="1" aria-label="${n}: głośniej">+</button><output>${opts[k]*10}%</output></div>`)+'</div>').join('');
   else if(tab==='help')h='<dl>'+(touch?[['Lot',(opts.left?'Prawy':'Lewy')+' kciuk na drążku. Wychyl go, aby wystartować z okrętu.'],['Karabiny','Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.'],['Rakiety','Lekkie, lecą szybko i prosto w cel. Ma je każdy śmigłowiec.'],['Ciężkie','Mają je Cobra, Apache i Comanche. Same gonią cel, zostaw je na czołgi i budynki.'],['Flary','Odpal je, gdy widzisz ostrzeżenie o rakiecie.']]
-      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk; Cobra, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.'],['Paliwo','Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Po lądowaniu na okręcie wybierasz maszynę i widzisz, ile brakuje do następnej.'],['Gruby pancerz','Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obrona okrętu','Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Wyrzutni bronią działka przeciwlotnicze. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.'],['Atak z okrętu',`Niebieski przycisk${touch?'':' lub R'} zatrzymuje grę. Wskaż cel, a okręt wystrzeli 5 rakiet za ${nf(STRIKE)} punktów. Punkty odejmują się od sumy na nowe śmigłowce.`],['Śmigłowce wroga','Na radarze to różowe trójkąty. Broń celuje w nie sama, a flary mylą ich rakiety.'],['Eskorta','W Air Force Down pilnuj paska Samolot. Pojazdy strzelają do niego, chyba że podlecisz tuż obok: wtedy celują w ciebie.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Zapis','W lobby masz trzy miejsca na zapis kampanii. Tryb automatyczny zapisuje sam, w ręcznym użyj przycisku Zapisz w pauzie.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
+      :[['Lot','WASD lub strzałki'],['Karabiny','Mysz celuje, lewy przycisk strzela'],['Rakiety','Spacja'],['Ciężkie','Q lub prawy przycisk; Cobra, Apache i Comanche'],['Mapa','M'],['Flary','F, gdy widzisz ostrzeżenie o rakiecie'],['Pauza','P lub Esc']]).concat([['Wciągarka','Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.'],['Paliwo','Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.'],['Okręt','Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.'],['Śmigłowce','Punkty ze wszystkich gier się sumują. Cobrę odblokowuje major z Desert Impact, Apache\'a chip AI z Jungle Strike, a Comanche\'a dysk z City Hit. Maszynę wybierasz po lądowaniu na okręcie.'],['Gruby pancerz','Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.'],['Obrona okrętu','Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Wyrzutni bronią działka przeciwlotnicze. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.'],['Atak z okrętu',`Niebieski przycisk${touch?'':' lub R'} zatrzymuje grę. Wskaż cel, a okręt wystrzeli 5 rakiet za ${nf(STRIKE)} punktów. Punkty odejmują się od sumy na nowe śmigłowce.`],['Śmigłowce wroga','Na radarze to różowe trójkąty. Broń celuje w nie sama, a flary mylą ich rakiety.'],['Eskorta','W Air Force Down pilnuj paska Samolot. Pojazdy strzelają do niego, chyba że podlecisz tuż obok: wtedy celują w ciebie.'],['Obozy','Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.'],['Zapis','W lobby masz trzy miejsca na zapis kampanii. Tryb automatyczny zapisuje sam, w ręcznym użyj przycisku Zapisz w pauzie.'],['Radary','Dopóki działają, wróg strzela częściej i z daleka.'],['Fale','Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.'],['Punkty','Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.']]).map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')+'</dl>';
   else{const u=upd,st=u.state,busy=st==='checking'||st==='loading';
     h=`<p class="big">Wersja ${GAME.name}</p><p>${{idle:'Sprawdź, czy jest nowa wersja gry.',checking:'Sprawdzam…',loading:'Pobieram nową wersję…',latest:'Masz najnowszą wersję.',available:`Dostępna jest wersja ${esc(u.name)}.`,shell:`Wersja ${esc(u.name)} wymaga pobrania nowej aplikacji.`,error:esc(u.msg||'Nie udało się połączyć. Sprawdź internet i spróbuj ponownie.')}[st]||''}</p><button class="act" id="updGo" ${busy?'disabled':''}>${st==='available'?'Zobacz zmiany i zaktualizuj':st==='shell'?'Pobierz aplikację':'Sprawdź aktualizacje'}</button>`}
   $('page').innerHTML=h;
@@ -1513,6 +1518,7 @@ function loadSlot(i){ // przywraca punkty, śmigłowce i misję dokładnie z chw
   for(const o of R.foes)if(KIND[o.t])put(o).hp=o.h;
   for(const o of R.ruins)if(KIND[o.t]){const f=put({...o,u:KIND[o.t].lid?1:undefined});foes.pop();if(o.t==='camp')f.g.children[0].geometry=f.k.open;else{f.g.traverse(c=>{if(c.isMesh)c.material=char});if(o.t!=='aa'&&o.t!=='flak')f.g.scale.y=.42}f.t=1e9;f.sm=0;wrecks.push(f)}
   for(const o of R.items)if(ITEM[o[0]])drop(...o);
+  for(const g of goals)if(g.bring==='disk'&&R.me.quest!=='disk'&&!foes.some(f=>f.tag==='titan')&&!items.some(i=>i.kind==='disk')&&!brought.includes('disk'))brought.push('disk');
   Object.assign(me,R.me,{spin:R.me.landed?.3:1,hy:Math.min(cr.hy,R.me.hy),rk:Math.min(cr.rk,R.me.rk)});lights(DAY[Math.min(3,(goals.length-open().length)>>1)],1);if(draw.p)draw.p.set(me.x,4,me.z);
   save('apache-stats',stats);save('apache-rajd',prog);mode='play';snd.init();if(R.me.landed){show();banner('Zapis '+(i+1),'Leć dalej')}else menu('pause',1);
 }
@@ -1603,7 +1609,7 @@ function damage(f,n){
   if(f.k.fix&&big){boom(f.x+1.5,2,f.z-1,1.3);f.g.scale.y=.42}if(f.tag&&goals.length){const g=goals.find(g=>g.tag===f.tag);if(g&&!left(g)){lights(DAY[Math.min(3,(goals.length-open().length)>>1)]);earn(500);autoT=.5;banner('Cel wykonany',g.t);snd.good();if(!open().length)banner('Wszystkie cele wykonane','Wracaj na okręt')}}
   for(let i=0;i<(f.men||0);i++)drop('man',f.x+(i%2?2:-2),f.z+5+Math.floor(i/2)*3.2);
   f.g.traverse(o=>{if(o.isMesh)o.material=char});if(f.top){f.top.rotation.z=rnd(-.5,.5);f.top.position.y-=.15}f.t=f.k.fix?1e9:f.k.titan?40:12;f.sm=time+(f.k.fix?16:8);wrecks.push(f);
-  if(f.k.titan){beam.visible=false;laserT=0;for(let i=0;i<12;i++)later.push({t:.1+i*.17,x:f.x+rnd(-6,6),y:rnd(1,5),z:f.z+rnd(-6,6),s:rnd(1.2,2.4)});shake=1;f.t=25}
+  if(f.k.titan){beam.visible=false;laserT=0;for(let i=0;i<12;i++)later.push({t:.1+i*.17,x:f.x+rnd(-6,6),y:rnd(1,5),z:f.z+rnd(-6,6),s:rnd(1.2,2.4)});shake=1;f.t=25;drop('disk',clamp(f.x+8,10-LIM,LIM-10),f.z+9);banner('Behemot zniszczony','Zabierz dysk z planami')}
   if(f.type==='fort'||f.type==='mega'){const F=f.type==='fort';for(let i=0;i<9;i++)later.push({t:.15+i*.16,x:f.x+rnd(-6,6),y:F?rnd(1,6):0,z:f.z+rnd(-5,5),s:rnd(1.2,2.2),f:F?0:f});shake=1;f.vx=f.vz=0;
     if(F)drop('major',f.x-6,f.z+13);else{drop('chip',clamp(f.x+7,10-LIM,LIM-10),f.z+7);f.t=20}banner(F?'Twierdza zburzona':'Kolos zestrzelony',F?'Zabierz majora':'Zabierz chip AI')}
   if(f.type==='tanker'||f.k.boom)blast(f.x,f.z,7,20);
