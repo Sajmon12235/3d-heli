@@ -326,4 +326,5 @@ func napis_t(t: String, o: Vector3, h: float, s: int) -> void: # numer na burcie
 		var p: Array = LITERY[t[i]]; var f := func(q: Array) -> Vector3: return o + Vector3(0, (q[1] - 1) * h / 2, -s * (i * 1.5 + q[0] - t.length() * .75 + .25) * h * .42)
 		var a: Vector3 = f.call(p[j]); var b: Vector3 = f.call(p[j + 1]); var u := (b - a).normalized() * h * .07; var n := Vector3(0, -u.z, u.y); a -= u; b += u; sciana([a - n, a + n, b + n, b - n], "e6e0cc", Vector3(s, 0, 0))
 func _init() -> void:
+	if not get_script().resource_path.ends_with("wrogowie.gd"): return
 	mniej = .85; truck(); tanker(); jeep(); tank(); sam(); zsu(); grad(); tos(); shore(); aa(); hind(); mniej = 1.0; forteca(); mega(); titan(); quit()

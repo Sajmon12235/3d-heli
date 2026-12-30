@@ -3,7 +3,7 @@ extends SceneTree
 # Dziób patrzy w +z. Używają tego samolot.gd, smiglowce.gd i okret.gd.
 
 # trójkąty jednej siatki; każda część jest wygładzana osobno, krawędzie ostrzejsze niż 40 stopni zostają ostre
-var tr: Array = []; var szklo: Array = []; var mniej := 1.0; var tf := Transform3D.IDENTITY # tf przesuwa i obraca kolejne części
+var tr: Array = []; var szklo: Array = []; var mniej := 1.0; var prog := .766; var tf := Transform3D.IDENTITY # tf przesuwa i obraca kolejne części
 func czesc(t: Array, na_zewnatrz := true) -> void: # t: [a, b, c, kolor]
 	var s := Vector3.ZERO; for q in t: s += q[0] + q[1] + q[2]
 	s /= t.size() * 3.0; var obj := 0.0; for q in t: obj += (q[0] - s).dot((q[1] - s).cross(q[2] - s))
@@ -20,7 +20,7 @@ func dodaj(t: Array, odwroc: bool) -> void:
 	for q in l:
 		var nn := []; var m: Vector3 = q[3].normalized()
 		for i in 3:
-			var s := Vector3.ZERO; for n in wpis[Vector3i((q[i] * 900).round())]: if n.normalized().dot(m) > .766: s += n
+			var s := Vector3.ZERO; for n in wpis[Vector3i((q[i] * 900).round())]: if n.normalized().dot(m) > prog: s += n
 			nn.append(s.normalized())
 		if q[4] == "szklo": szklo.append([q[0], q[1], q[2], nn, Color.WHITE]) # osobna siatka z materiałem szkła
 		else: tr.append([q[0], q[1], q[2], nn, Color(q[4])])

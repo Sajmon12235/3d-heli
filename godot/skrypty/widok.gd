@@ -11,7 +11,7 @@ class Model:
 
 var d := Dane.new(); var pr: Profil; var g: Zasady; var stan := Stan.LOGO; var napisy: Array = []; var baner := ["", ""]; var baner_t := 0.0; var dymek := ""; var dymek_t := 0.0; var rekordowo := false
 var efekty: Efekty; var dzwieki: Dzwieki; var ekran: Ekran; var kamera: Camera3D; var zywe: Node3D; var swiat: Node3D; var swiat_nr := -1; var slonce: DirectionalLight3D; var otoczenie: Environment; var pora := "day"
-var smig: Node3D; var smig_id := ""; var przechyl: Node3D; var wirnik: Node3D; var ogon: Node3D; var dzialko: Node3D; var obrot := 0.0; var lina: MeshInstance3D
+var smig: Node3D; var smig_id := ""; var przechyl: Node3D; var wirnik: Node3D; var ogon: Node3D; var dzialko: Node3D; var podwozie: Node3D; var obrot := 0.0; var lina: MeshInstance3D
 var modele := {}; var rzeczy := {}; var smugi: MultiMesh; var rakiety: MultiMesh; var mat: StandardMaterial3D; var mat_wrak: StandardMaterial3D; var woda: ShaderMaterial; var ciws: Array = []; var radar_o: Node3D; var wlaz: Node3D; var drzwi: Array = []; var samolot: Node3D; var laser: Array = []; var celownik: MeshInstance3D
 var punkt := Vector3.ZERO; var polowa := 16.0; var puff_t := 0.0; var fala := 0.0; var logo_t := 0.0; var wejscie := -1.0; var etap := 0; var poprz := Vector3.ZERO; var slychac := [false, false]; var pokaz: Pokaz; var wolno := 0.0; var klatek := 0; var fps := 0; var skala := 1.0
 const KIER := Vector3(.6042, .5196, .6042); const ZOOM := [1.0, 1.32, 1.68]
@@ -179,14 +179,17 @@ func kamera_za(dt: float) -> void:
 
 func zmien_smiglowiec(id: String) -> void:
 	if smig: smig.queue_free()
-	smig_id = id; smig = Node3D.new(); zywe.add_child(smig); var o := zbuduj(d, id, smig, mat); przechyl = o[0]; wirnik = o[1]; ogon = o[2]; dzialko = o[3]
+	smig_id = id; smig = Node3D.new(); zywe.add_child(smig); var o := zbuduj(d, id, smig, mat); przechyl = o[0]; wirnik = o[1]; ogon = o[2]; dzialko = o[3]; podwozie = przechyl.get_node_or_null("Podwozie")
 static func zbuduj(dane: Dane, id: String, rodzic: Node3D, m: Material) -> Array:
 	var c := dane.smiglowiec(id); var p := Node3D.new(); rodzic.add_child(p); var r := [p]; var k := MeshInstance3D.new(); k.mesh = load("res://grafika/h_%s.res" % id); k.material_override = m; p.add_child(k); szyby("h_" + id, k)
+	if ResourceLoader.exists("res://grafika/h_%s_p.res" % id): var pw := MeshInstance3D.new(); pw.name = "Podwozie"; pw.mesh = load("res://grafika/h_%s_p.res" % id); pw.material_override = m; p.add_child(pw) # chowane w locie
 	for i in 3:
 		var n: String = "h_" + id + ["_r", "_t", "_g"][i]; if not ResourceLoader.exists("res://grafika/%s.res" % n): r.append(null); continue
 		var q := MeshInstance3D.new(); q.mesh = load("res://grafika/%s.res" % n); q.material_override = m; q.position = c.osie[i]; p.add_child(q); r.append(q)
 	return r
-func krec(o: float) -> void: obrot += o; wirnik.rotation.y = obrot * 31; ogon.rotation.x = obrot * 40
+func krec(o: float) -> void:
+	if podwozie: var u := smoothstep(6.2, 8.6, smig.position.y); podwozie.position.y = u * .45; podwozie.scale = Vector3(1 - u * .3, 1 - u * .3, 1); podwozie.visible = u < .98 # pokład lądowiska jest na 5.36
+	obrot += o; wirnik.rotation.y = obrot * 31; ogon.rotation.x = obrot * 40
 func pokazy(dt: float) -> void: # miniatury śmigłowców na kartach wyboru
 	var on := g != null and stan == Stan.GRA and g.faza == Zasady.Faza.WYBOR
 	if on and pokaz == null: pokaz = Pokaz.new(); pokaz.d = d; add_child(pokaz)

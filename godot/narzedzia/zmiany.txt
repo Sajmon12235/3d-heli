@@ -5,3 +5,4 @@
 1.4: Cobra zbudowana od nowa według zdjęcia prawdziwej maszyny: piaskowy kolor, płaskie szyby, wysoki kadłub, czarny wydech, trzylufowe działko i nowe zasobniki. Takie same Cobry stoją na pokładzie okrętu.
 1.5: Apache zbudowany od nowa według zdjęcia prawdziwej maszyny: ciemna oliwka, płaskie szyby w dwóch stopniach, płaski radar nad wirnikiem, skrzynie po bokach, duże czujniki na nosie i nowe podwozie.
 1.6: Nowe modele wszystkich jednostek wroga: ciężarówki, cysterny, jeepy, czołgi, wyrzutnie rakiet, działka i śmigłowce. Od nowa zbudowani bossowie: ciężki czołg, Kolos i Behemot.
+1.7: Comanche zbudowany od nowa według zdjęć: płaskie, kanciaste ściany, duże szyby, otwarte komory uzbrojenia, nowy ogon i podwozie chowane w locie.

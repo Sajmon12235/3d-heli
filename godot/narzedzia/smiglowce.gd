@@ -1,5 +1,5 @@
 extends "res://narzedzia/bryly.gd"
-# Buduje pięć śmigłowców: grafika/h_<id>.res (kadłub), _r (wirnik), _t (śmigło ogonowe), _g (działko).
+# Buduje cztery śmigłowce (Comanche jest w comanche.gd): grafika/h_<id>.res (kadłub), _r (wirnik), _t (śmigło ogonowe), _g (działko).
 # godot --headless --path godot -s narzedzia/smiglowce.gd
 # Wirniki i działka obracają się wokół punktów z dane/wspolne.txt (craft). Płozy i koła kończą się na y = -1.13.
 const DOL := -1.13; const CZERN := "1c1e1d"; const GUMA := "17191a"; const STALOWY := "7d8488"; const ZIEL := "5cff9a"; const CZER := "ff5040"; const PIASEK := "e9b44a"
@@ -236,41 +236,5 @@ func ah64() -> void:
 	pion([[.08, .2, CZ], [-.06, .2, CZ], [-.1, .12, CZ]], Vector3.ZERO, 12); klocek(Vector3(0, -.06, .12), Vector3(.22, .2, .7), "2a2a26"); klocek(Vector3(0, .05, -.05), Vector3(.16, .12, .5), MET); for s in [1, -1]: pret(Vector3(s * .13, -.02, -.1), Vector3(s * .05, -.06, .95), .028, CZ, 5)
 	toczone([[1.66, .02, CZ], [1.66, .08, "2a2a26"], [1.46, .08, "2a2a26"], [1.43, .045, MET], [.7, .05, MET], [.68, .08, "2a2a26"], [.3, .09, "2a2a26"]], Vector3(0, -.06, 0), 12); zapisz("h_ah64_g")
 
-# ---------- Comanche: kanciasty, z ostrą krawędzią na burcie, śmigło w obudowie, zakryta piasta ----------
-func rah() -> void:
-	const A := "848b91"; const B := "5c636a"; const C := "a6adb2"; const CZR := "e23a2c"
-	var T := [[3.3, .06, -.17, -.09, -.02], [3.16, .2, -.32, -.08, .06], [2.75, .45, -.53, -.05, .2], [1.85, .74, -.75, .0, .5], [.9, .9, -.83, .05, .8], [.0, .96, -.84, .09, 1.0], [-.9, .95, -.76, .13, 1.06], [-1.6, .82, -.6, .18, 1.0], [-2.3, .64, -.38, .25, .9], [-3.4, .46, -.06, .35, .78], [-4.4, .36, .18, .45, .76]]
-	bryla(T, func(_z, st): return B if st < 0 else A, Vector3.ZERO, .3)
-	naklejka(T, 3.2, -4.3, -3, 3, C, .012) # jaśniejsza krawędź burty
-	naklejka(T, .75, -.55, -38, -8, C, .008); naklejka(T, .7, -.5, -36, -10, B, .014); naklejka(T, 2.1, 1.3, 8, 30, C, .008); naklejka(T, 2.06, 1.34, 10, 28, A, .014); naklejka(T, -1.2, -1.9, 8, 40, C, .008); naklejka(T, -1.24, -1.86, 10, 38, A, .014)
-	for i in 5: naklejka(T, -2.5 - i * .32, -2.72 - i * .32, -34, -10, "25282b", .014) # szczeliny chłodzące wydech w belce ogonowej
-	# kabina
-	var K := [[2.5, .1, .1, .2, .24], [2.3, .3, .12, .3, .42], [1.85, .46, .2, .46, .92], [1.4, .54, .24, .6, 1.2], [1.05, .57, .28, .7, 1.36], [.5, .58, .3, .8, 1.5], [.0, .56, .3, .86, 1.52], [-.4, .5, .3, .86, 1.44], [-.6, .4, .3, .8, 1.3]]
-	bryla(K, A, Vector3.ZERO, .3); szyba(K, 2.3, 1.76, 6, 86.5); szyba(K, 1.66, .92, 5, 83); szyba(K, .82, -.16, 5, 80)
-	# grzbiet, wloty i zakryta piasta
-	var S := [[-.1, .3, .8, 1.1, 1.3], [-.5, .54, .8, 1.15, 1.86], [-1.0, .56, .8, 1.15, 1.92], [-1.7, .48, .75, 1.05, 1.6], [-2.6, .3, .7, .85, 1.08], [-3.4, .1, .7, .74, .8]]
-	bryla(S, func(_z, st): return A if st < 0 else B, Vector3.ZERO, .3)
-	var N := [[.2, .14, .56, .76, .98], [-.1, .25, .5, .78, 1.12], [-.8, .27, .5, .8, 1.14], [-1.6, .16, .56, .78, 1.0], [-2.0, .04, .7, .78, .84]]
-	for s in [1, -1]: bryla(N, C, Vector3(s * .74, 0, 0), .3); klocek(Vector3(s * .76, .78, .2), Vector3(.24, .34, .04), CZERN); klocek(Vector3(s * .76, .98, .19), Vector3(.3, .04, .1), C)
-	pion([[2.24, .14, STALOWY], [2.12, .2, "24282b"], [2.0, .42, "24282b"], [1.88, .58, "24282b"], [1.76, .62, "2f3438"], [1.66, .5, B]], Vector3(0, 0, -.54), 20)
-	# śmigło ogonowe w obudowie: gruby pierścień z żebrami, nad nim skośny statecznik i płyta pozioma
-	tf = Transform3D(Basis(Vector3.UP, PI / 2), Vector3(0, .648, -5.4)); toczone([[.17, .69, C], [.2, .74, A], [.17, .86, A], [.08, .95, B], [-.08, .95, B], [-.17, .86, A], [-.2, .74, A], [-.17, .69, C], [.17, .69, "2a2e31"]], Vector3.ZERO, 32); tf = Transform3D.IDENTITY
-	plat([[Vector3(0, .5, -4.25), .5, .5, Vector3.RIGHT], [Vector3(0, .82, -4.25), .5, .42, Vector3.RIGHT]], func(_i, _j, _g): return A, 1.0)
-	for i in 3: tf = Transform3D(Basis(Vector3.RIGHT, i * PI / 3 + .3), Vector3(-.12, .648, -5.4)); klocek(Vector3.ZERO, Vector3(.05, 1.4, .07), B)
-	tf = Transform3D.IDENTITY; toczone([[.12, .001, B], [.1, .13, B], [-.06, .15, B]], Vector3(-.1, .648, -5.4), 12, Vector3.ONE, Basis(Vector3.UP, -PI / 2))
-	pletwa([[1.4, -5.15, 1.05, .12], [1.8, -5.5, .85, .1], [2.24, -5.88, .66, .08]], func(_i, j, _g): return A if j < 6 else B); poziomy([[0, 2.27, -5.8, .84, .08], [1.25, 2.29, -6.02, .5, .04]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A); pletwa([[-.1, -5.0, .7, .08], [-.45, -5.3, .3, .05]], B)
-	# skrzydełka z rakietami
-	for s in [1, -1]:
-		plat([[Vector3(s * .7, -.14, .55), .95, .13, Vector3.UP], [Vector3(s * 1.52, -.17, .3), .62, .07, Vector3.UP]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A, 1.0); klocek(Vector3(s * 1.2, -.26, .0), Vector3(.5, .05, .7), CZERN)
-		pocisk(Vector3(s * 1.05, -.4, .1), .105, 1.4, "33383c", CZR); pocisk(Vector3(s * 1.36, -.4, .1), .105, 1.4, "33383c", CZR)
-	swiatla(1.55, -.16, -.05); kula(Vector3(0, 2.34, -6.3), .045, "ffffff", 6)
-	# czujniki na nosie, podwozie, działko
-	klocek(Vector3(0, .1, 3.0), Vector3(.34, .2, .34), "25292c"); for s in [1, -1]: klocek(Vector3(s * .09, .11, 3.18), Vector3(.12, .12, .03), "39708c" if s > 0 else "8c4a30")
-	for s in [1, -1]: klocek(Vector3(s * .62, -.78, .8), Vector3(.05, .3, .7), B, Basis(Vector3.BACK, s * .3)); pret(Vector3(s * .5, -.7, .85), Vector3(s * .8, -.92, .8), .07, STALOWY); kolo(Vector3(s * .9, DOL + .21, .8), .21, .15)
-	pret(Vector3(0, .0, -3.5), Vector3(0, -.9, -3.75), .055, STALOWY); kolo(Vector3(0, DOL + .16, -3.78), .16, .12); pion([[.12, .24, B], [-.08, .22, B], [-.12, .16, CZERN]], Vector3(0, -.62, 2.52), 14)
-	antena(Vector3(0, .9, -2.9), .22, B); antena(Vector3(0, -.8, -.4), -.16, CZERN)
-	zapisz("h_rah"); pion([[.14, .001, "24282b"], [.12, .2, "24282b"], [.02, .34, "24282b"], [-.08, .36, "24282b"], [-.12, .2, "24282b"]], Vector3.ZERO, 20); lopaty(5, 4.05, .32, .12, .26, C, .4); zapisz("h_rah_r"); smiglo(8, .67, .14); zapisz("h_rah_t")
-	pion([[.08, .19, "25292c"], [-.08, .19, "25292c"], [-.13, .1, "25292c"]], Vector3.ZERO, 12); klocek(Vector3(0, -.03, .16), Vector3(.24, .19, .5), "2b2f31"); for s in [1, -1]: karabin(Vector3(s * .06, -.03, .45), .95, .035)
-	klocek(Vector3(0, -.03, 1.1), Vector3(.24, .1, .1), CZR); zapisz("h_rah_g")
 func _init() -> void:
-	if glowny and get_script().resource_path.ends_with("smiglowce.gd"): light(); hawk(); cobra(); ah64(); rah(); quit()
+	if glowny and get_script().resource_path.ends_with("smiglowce.gd"): light(); hawk(); cobra(); ah64(); quit()
