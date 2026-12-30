@@ -1,0 +1,38 @@
+Lot
+Kciuk na drążku. Wychyl go, aby wystartować z okrętu.
+Karabiny
+Przytrzymaj czerwony przycisk. Celuje samo w zaznaczony pojazd.
+Rakiety
+Lekkie, lecą szybko i prosto w cel. Ma je każdy śmigłowiec.
+Ciężkie
+Mają je Cobra, Apache i Comanche. Same gonią cel, zostaw je na czołgi i budynki.
+Flary
+Odpal je, gdy widzisz ostrzeżenie o rakiecie.
+Wciągarka
+Zwolnij nad ładunkiem lub człowiekiem w kółku. Gdy lina się zaczepi, możesz lecieć dalej.
+Paliwo
+Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma większy bak.
+Okręt
+Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.
+Śmigłowce
+Punkty ze wszystkich gier się sumują. Cobrę odblokowuje major z Desert Impact, Apache'a chip AI z Jungle Strike, a Comanche'a dysk z City Hit. Maszynę wybierasz po lądowaniu na okręcie.
+Gruby pancerz
+Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.
+Obrona okrętu
+Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Wyrzutni bronią działka przeciwlotnicze. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.
+Atak z okrętu
+Niebieski przycisk zatrzymuje grę. Wskaż cel, a okręt wystrzeli 5 rakiet za 2 000 punktów. Punkty odejmują się od sumy na nowe śmigłowce.
+Śmigłowce wroga
+Na radarze to różowe trójkąty. Broń celuje w nie sama, a flary mylą ich rakiety.
+Eskorta
+W Air Force Down pilnuj paska Samolot. Pojazdy strzelają do niego, chyba że podlecisz tuż obok: wtedy celują w ciebie.
+Obozy
+Ostrzelaj wieżyczkę, zabierz jeńców i zawieź ich na okręt. Za każdego dostajesz 1000 punktów.
+Zapis
+W lobby masz trzy miejsca na zapis kampanii. Tryb automatyczny zapisuje sam, w ręcznym użyj przycisku Zapisz w pauzie.
+Radary
+Dopóki działają, wróg strzela częściej i z daleka.
+Fale
+Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.
+Punkty
+Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.

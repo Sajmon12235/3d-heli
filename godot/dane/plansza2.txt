@@ -1,0 +1,364 @@
+wlaz 0 -386 -9.2 0 1.4 9.2 0 1.4
+nazwa City Hit
+haslo Odbij miasto!
+opis Miasta bronią wyrzutnie wieloprowadnicowe, które wypuszczają kilkanaście rakiet naraz. Gdy zobaczysz ostrzeżenie o salwie, od razu skręć w bok. Na końcu ze skalnego hangaru wyjedzie Behemot, czołg z laserem. Zniszcz go i odwieź na okręt dysk z tajnymi planami Comanche'a. Little Bird go nie przebije.
+cel tag mlrs Zniszcz wyrzutnie rakiet
+cel tag dump Wysadź składy rakiet
+cel tag radar Zniszcz stacje radarowe
+cel tag prison Zburz więzienie
+cel tag titan Zniszcz Behemota
+cel bring disk Odwieź dysk z planami na okręt
+cel save 4 Dowieź ludzi na okręt
+foe camp 0 27 camp 3 0
+foe aa 10.5 20 - 0 0
+foe radar 61.5 30 radar 0 0
+foe aa 51 24 - 0 0
+foe tos 70.5 24 mlrs 0 0
+foe dump -61.5 27 dump 0 0
+foe aa -51 31 - 0 0
+foe tank -70.5 24 - 0 0
+foe tank 0 -26 - 0 0
+foe sam 61.5 -26 - 0 0
+foe grad 0 0 mlrs 0 0
+foe grad 0 0 mlrs 0 0
+foe grad 0 0 mlrs 0 0
+foe zsu 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe prison -60 -186 prison 3 1
+foe aa -73.5 -186 - 0 1
+foe tank -45 -186 - 0 1
+foe tos 0 -133 mlrs 0 1
+foe radar 0 -186 radar 0 1
+foe aa -12 -186 - 0 1
+foe dump -60 -133 dump 0 1
+foe aa -49.5 -136 - 0 1
+foe sam -72 -132 - 0 1
+foe camp 60 -133 camp 4 1
+foe aa 48 -136 - 0 1
+foe grad 0 0 mlrs 0 1
+foe grad 0 0 mlrs 0 1
+foe grad 0 0 mlrs 0 1
+foe zsu 0 0 - 0 1
+foe zsu 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe titan 0 -386 titan 0 2
+foe boss 0 -342 - 0 2
+foe tos 60 -293 mlrs 0 2
+foe tos 60 -344 mlrs 0 2
+foe dump -61.5 -293 dump 0 2
+foe aa -49.5 -296 - 0 2
+foe radar 0 -293 radar 0 2
+foe camp 60 -388 camp 4 2
+foe aa 72 -384 - 0 2
+foe sam 73.5 -350 - 0 2
+foe grad 0 0 mlrs 0 2
+foe grad 0 0 mlrs 0 2
+foe grad 0 0 mlrs 0 2
+foe zsu 0 0 - 0 2
+foe zsu 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+item fuel -108 14
+item fuel 108 -20
+item fuel 12 -79
+item ammo 108 28
+item ammo -108 -40
+item armor 21 -26
+item armor 60 -79
+item fuel 108 -146
+item fuel -108 -180
+item fuel -12 -239
+item ammo -108 -132
+item ammo 108 -200
+item ammo 21 -133
+item armor 19.5 -186
+item armor -60 -239
+item fuel -108 -306
+item fuel 108 -334
+item fuel -60 -390
+item ammo 108 -292
+item ammo -108 -360
+item ammo 21 -293
+item armor -19.5 -346
+item armor 108 -364
+item armor 21 -346
+item armor 36 -364
+node -90 54
+node -30 54
+node 30 54
+node 90 54
+node -90 0.67
+node -30 0.67
+node 30 0.67
+node 90 0.67
+node -90 -52.67
+node -30 -52.67
+node 30 -52.67
+node 90 -52.67
+node 90 -106
+node 30 -106
+node -30 -106
+node -90 -106
+node 90 -159.33
+node 30 -159.33
+node -30 -159.33
+node -90 -159.33
+node 90 -212.67
+node 30 -212.67
+node -30 -212.67
+node -90 -212.67
+node -90 -266
+node -30 -266
+node 30 -266
+node 90 -266
+node -90 -319.33
+node -30 -319.33
+node 30 -319.33
+node 90 -319.33
+node -90 -372.67
+node -30 -372.67
+node 30 -372.67
+node 90 -372.67
+edge 0 1
+edge 1 2
+edge 2 3
+edge 4 5
+edge 5 6
+edge 6 7
+edge 8 9
+edge 9 10
+edge 10 11
+edge 0 4
+edge 1 5
+edge 2 6
+edge 3 7
+edge 4 8
+edge 5 9
+edge 6 10
+edge 7 11
+edge 12 13
+edge 13 14
+edge 14 15
+edge 16 17
+edge 17 18
+edge 18 19
+edge 20 21
+edge 21 22
+edge 22 23
+edge 12 16
+edge 13 17
+edge 14 18
+edge 15 19
+edge 16 20
+edge 17 21
+edge 18 22
+edge 19 23
+edge 24 25
+edge 25 26
+edge 26 27
+edge 28 29
+edge 29 30
+edge 30 31
+edge 32 33
+edge 33 34
+edge 34 35
+edge 24 28
+edge 25 29
+edge 26 30
+edge 27 31
+edge 28 32
+edge 29 33
+edge 30 34
+edge 31 35
+edge 8 15
+edge 9 14
+edge 10 13
+edge 11 12
+edge 20 27
+edge 21 26
+edge 22 25
+edge 23 24
+obst -60 -26 11 0
+obst 60 -186 11 0
+obst -60 -346 11 0
+obst -75.961 13.8 6.4 1
+obst -76.537 40.8 6.4 1
+obst -59.753 13.8 6.4 1
+obst -60.103 40.8 6.4 1
+obst -44.455 13.8 6.4 1
+obst -44.357 40.8 6.4 1
+obst -15.825 13.8 6.4 1
+obst -15.441 40.8 6.4 1
+obst 0.324 13.8 6.4 1
+obst 0.071 40.8 6.4 1
+obst 16.081 40.8 6.4 1
+obst 44.477 40.8 6.4 1
+obst 59.614 13.8 6.4 1
+obst 76.115 13.8 6.4 1
+obst 75.813 40.8 6.4 1
+obst -16.451 -39.5 6.4 1
+obst -15.629 -12.5 6.4 1
+obst 0.181 -39.5 6.4 1
+obst 0.569 -12.5 6.4 1
+obst 16.349 -39.5 6.4 1
+obst 16.047 -12.5 6.4 1
+obst 43.458 -39.5 6.4 1
+obst 43.684 -12.5 6.4 1
+obst 60.417 -39.5 6.4 1
+obst 59.531 -12.5 6.4 1
+obst 75.42 -39.5 6.4 1
+obst 76.139 -12.5 6.4 1
+obst 0 -79.3 4 0
+obst 44.35 -92.8 6.4 1
+obst 59.733 -92.8 6.4 1
+obst 59.912 -65.8 6.4 1
+obst 75.518 -65.8 6.4 1
+obst 43.793 -146.2 6.4 1
+obst 44.571 -119.2 6.4 1
+obst 59.89 -146.2 6.4 1
+obst 60.403 -119.2 6.4 1
+obst 75.969 -146.2 6.4 1
+obst 76.12 -119.2 6.4 1
+obst -16.245 -146.2 6.4 1
+obst -16.39 -119.2 6.4 1
+obst 0.222 -146.2 6.4 1
+obst 0.258 -119.2 6.4 1
+obst 15.714 -146.2 6.4 1
+obst 15.862 -119.2 6.4 1
+obst -76.201 -146.2 6.4 1
+obst -75.857 -119.2 6.4 1
+obst -59.948 -119.2 6.4 1
+obst -43.752 -146.2 6.4 1
+obst -44.439 -119.2 6.4 1
+obst 0.186 -199.5 6.4 1
+obst -0.397 -172.5 6.4 1
+obst 16.165 -199.5 6.4 1
+obst 15.713 -172.5 6.4 1
+obst -75.672 -199.5 6.4 1
+obst -59.918 -199.5 6.4 1
+obst -60.3 -172.5 6.4 1
+obst -43.746 -199.5 6.4 1
+obst -43.812 -172.5 6.4 1
+obst 0 -239.3 4 0
+obst -76.036 -252.8 6.4 1
+obst -75.681 -225.8 6.4 1
+obst -59.917 -252.8 6.4 1
+obst -60.341 -225.8 6.4 1
+obst -43.733 -252.8 6.4 1
+obst -43.407 -225.8 6.4 1
+obst -75.609 -306.2 6.4 1
+obst -76.214 -279.2 6.4 1
+obst -60.449 -306.2 6.4 1
+obst -60.384 -279.2 6.4 1
+obst -44.352 -306.2 6.4 1
+obst -44.557 -279.2 6.4 1
+obst -16.581 -306.2 6.4 1
+obst -0.223 -306.2 6.4 1
+obst 0.244 -279.2 6.4 1
+obst 16.545 -279.2 6.4 1
+obst 43.863 -306.2 6.4 1
+obst 43.793 -279.2 6.4 1
+obst 60.131 -306.2 6.4 1
+obst 59.64 -279.2 6.4 1
+obst 75.567 -306.2 6.4 1
+obst 75.951 -279.2 6.4 1
+obst -16.183 -359.5 6.4 1
+obst -16.506 -332.5 6.4 1
+obst -0.525 -332.5 6.4 1
+obst 15.518 -359.5 6.4 1
+obst 43.444 -359.5 6.4 1
+obst 44.089 -332.5 6.4 1
+obst 59.501 -359.5 6.4 1
+obst 59.579 -332.5 6.4 1
+obst 76.128 -359.5 6.4 1
+obst 76.104 -332.5 6.4 1
+obst -76.502 -412.8 6.4 1
+obst -76.407 -385.8 6.4 1
+obst -60.491 -412.8 6.4 1
+obst -43.734 -412.8 6.4 1
+obst -44.195 -385.8 6.4 1
+obst -15.657 -412.8 6.4 1
+obst 15.985 -412.8 6.4 1
+obst 44.556 -412.8 6.4 1
+obst 44.152 -385.8 6.4 1
+obst 75.756 -412.8 6.4 1
+obst -106 58 6.4 1
+obst 106 58 6.4 1
+obst -106 43 6.4 1
+obst -106 28 6.4 1
+obst 106 13 6.4 1
+obst -106 -2 6.4 1
+obst 106 -2 6.4 1
+obst -106 -17 6.4 1
+obst 106 -47 6.4 1
+obst -106 -77 6.4 1
+obst 106 -77 6.4 1
+obst 106 -92 6.4 1
+obst -106 -107 6.4 1
+obst 106 -107 6.4 1
+obst -106 -122 6.4 1
+obst 106 -122 6.4 1
+obst -106 -152 6.4 1
+obst -106 -167 6.4 1
+obst 106 -167 6.4 1
+obst 106 -182 6.4 1
+obst -106 -197 6.4 1
+obst -106 -212 6.4 1
+obst 106 -212 6.4 1
+obst -106 -227 6.4 1
+obst 106 -227 6.4 1
+obst -106 -242 6.4 1
+obst 106 -242 6.4 1
+obst -106 -257 6.4 1
+obst 106 -257 6.4 1
+obst -106 -272 6.4 1
+obst 106 -272 6.4 1
+obst -106 -287 6.4 1
+obst 106 -302 6.4 1
+obst -106 -317 6.4 1
+obst 106 -317 6.4 1
+obst -106 -347 6.4 1
+obst 106 -347 6.4 1
+obst -106 -377 6.4 1
+obst 106 -377 6.4 1
+obst 106 -392 6.4 1
+obst 0 -392 12 0
+obst -18 -395 10 0
+obst 18 -395 10 0
+hill 0 -412 14.4 13
+hill -22 -398 7.56 10.5
+hill 22 -398 7.56 11.5
+hill -31 -402 6.48 7
+hill 31 -403 6.48 8
+hill -12 -408 9.36 12
+hill 13 -409 9.36 12.5

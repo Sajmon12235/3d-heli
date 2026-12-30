@@ -1,0 +1,355 @@
+nazwa Desert Impact
+haslo Broń okrętu, startuj!
+opis Wyrzutnie na plaży ostrzeliwują okręt: zniszcz je najpierw. Potem przebij się do twierdzy na końcu pustyni. Gdy podlecisz, wysuną się z niej działa: zniszcz wszystkie, zburz twierdzę i odwieź uwięzionego majora na okręt. Twierdzy Little Bird nie przebije.
+cel tag shore Obroń okręt: zniszcz wyrzutnie
+cel tag radar Zniszcz stacje radarowe
+cel tag depot Spal zbiorniki paliwa
+cel tag prison Zburz więzienie
+cel tag gen Zniszcz generatory
+cel tag tur Zniszcz działa twierdzy
+cel tag fort Zburz twierdzę
+cel bring major Odwieź majora na okręt
+cel save 4 Dowieź ludzi na okręt
+foe tank -69 -10 - 0 0
+foe aa 24 -46 - 0 0
+foe tank 69 -172 - 0 1
+foe aa -72 -132 - 0 1
+foe shore -78 72 shore 0 0
+foe shore -25.5 65 shore 0 0
+foe shore 33 73 shore 0 0
+foe shore 85.5 68 shore 0 0
+foe flak -66 71 - 0 0
+foe flak -13.5 67 - 0 0
+foe flak 45 74 - 0 0
+foe flak 75 64 - 0 0
+foe radar 54 38 radar 0 0
+foe aa 43.5 44 - 0 0
+foe aa 66 33 - 0 0
+foe tank 57 31 - 0 0
+foe aa -30 -42 - 0 0
+foe tank -39 -46 - 0 0
+foe tank -21 -38 - 0 0
+foe sam 60 -20 - 0 0
+foe aa -108 8 - 0 0
+foe camp 0 0 camp 3 0
+foe aa 12 -7 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe depot -54 -122 depot 0 1
+foe depot -108 -186 depot 0 1
+foe prison 90 -228 prison 3 1
+foe radar 30 -202 radar 0 1
+foe aa -45 -117 - 0 1
+foe aa -108 -178 - 0 1
+foe aa 78 -226 - 0 1
+foe aa 21 -207 - 0 1
+foe sam 40.5 -205 - 0 1
+foe tank -60 -130 - 0 1
+foe tank 102 -222 - 0 1
+foe tank 75 -232 - 0 1
+foe tank 21 -196 - 0 1
+foe camp -105 -98 camp 4 1
+foe tank -93 -92 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe fort 0 -392 fort 0 2
+foe fgun -10.5 -399.5 tur 0 2
+foe fgun 10.5 -399.5 tur 0 2
+foe fgun -10.5 -384.5 tur 0 2
+foe fgun 10.5 -384.5 tur 0 2
+foe frak 0 -380.5 tur 0 2
+foe frak 12.75 -392 tur 0 2
+foe boss -36 -388 - 0 2
+foe gen 54 -282 gen 0 2
+foe gen -30 -362 gen 0 2
+foe radar -90 -388 radar 0 2
+foe aa 45 -276 - 0 2
+foe aa -19.5 -361 - 0 2
+foe sam -108 -316 - 0 2
+foe sam 60 -340 - 0 2
+foe sam 108 -346 - 0 2
+foe tank 42 -280 - 0 2
+foe tank -42 -356 - 0 2
+foe camp 0 -320 camp 4 2
+foe aa -13.5 -326 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+item armor 54 -380
+item armor -69 -328
+item fuel 75 14
+item ammo -21 -24
+item fuel 78 -184
+item ammo -60 -212
+item fuel -78 -344
+item ammo 21 -312
+item fuel 60 -372
+item fuel -69 20
+item fuel 84 -70
+item ammo 108 -28
+item armor -42 -76
+item fuel -21 -152
+item fuel 45 -236
+item ammo 69 -140
+item ammo -84 -228
+item armor 108 -102
+item armor -15 -172
+item fuel 21 -312
+item fuel -69 -300
+item fuel 105 -262
+item ammo -108 -262
+item ammo -45 -396
+item armor 105 -356
+item armor 57 -268
+node -87 -52
+node 0 -62
+node 90 -50
+node 96 4
+node 78 60
+node -6 54
+node -93 58
+node -84 4
+node 36 -20
+node 39 24
+node -36 22
+node -33 -22
+node 87 -212
+node 0 -222
+node -90 -210
+node -96 -156
+node -78 -100
+node 6 -106
+node 93 -102
+node 84 -156
+node -36 -180
+node -39 -136
+node 36 -138
+node 33 -182
+node -87 -372
+node 0 -372
+node 90 -370
+node 96 -316
+node 78 -260
+node -6 -266
+node -93 -262
+node -84 -316
+node 36 -340
+node 39 -296
+node -36 -298
+node -33 -342
+edge 0 1
+edge 1 2
+edge 2 3
+edge 3 4
+edge 4 5
+edge 5 6
+edge 6 7
+edge 7 0
+edge 8 9
+edge 9 10
+edge 10 11
+edge 11 8
+edge 1 8
+edge 3 9
+edge 5 10
+edge 7 11
+edge 12 13
+edge 13 14
+edge 14 15
+edge 15 16
+edge 16 17
+edge 17 18
+edge 18 19
+edge 19 12
+edge 20 21
+edge 21 22
+edge 22 23
+edge 23 20
+edge 13 20
+edge 15 21
+edge 17 22
+edge 19 23
+edge 24 25
+edge 25 26
+edge 26 27
+edge 27 28
+edge 28 29
+edge 29 30
+edge 30 31
+edge 31 24
+edge 32 33
+edge 33 34
+edge 34 35
+edge 35 32
+edge 25 32
+edge 27 33
+edge 29 34
+edge 31 35
+edge 1 17
+edge 13 29
+obst -63 -33 11 0
+obst -63 -353 11 0
+obst 63 -3 6.896 0
+obst -60 38 11.863 0
+obst 0 -40 6.132 0
+obst 12 38 7.005 0
+obst -111 -22 10.419 0
+obst 114 32 11.791 0
+obst 45 -66 8.497 0
+obst -9 24 4.924 0
+obst -105 30 6.297 0
+obst -45 66.5 5.443 0
+obst -63 -163 7.838 0
+obst 60 -122 10.988 0
+obst 0 -200 6.935 0
+obst -12 -122 6.271 0
+obst 111 -182 11.381 0
+obst -114 -128 9.391 0
+obst -45 -226 8.627 0
+obst 9 -136 4.491 0
+obst 105 -130 7.195 0
+obst 63 -193 9.593 0
+obst 63 -323 7.658 0
+obst -60 -282 11.745 0
+obst 12 -282 7.094 0
+obst -111 -342 10.298 0
+obst 114 -288 9.599 0
+obst 45 -386 7.194 0
+obst -9 -296 4.453 0
+obst -105 -290 6.095 0
+obst 57 -33 3 0
+obst 66 -37 3 0
+obst 60 -41 3 0
+obst 70.5 -30 3 0
+obst 51 -39 3 0
+obst 75 -37 3 0
+obst 67.5 -44 3 0
+obst -54 8 3 0
+obst -61.5 12 3 0
+obst -52.5 -7 3 0
+obst 15 -34 3 0
+obst 54 -152 3 0
+obst 61.5 -148 3 0
+obst 52.5 -167 3 0
+obst -15 -194 3 0
+obst 69 -154 3 0
+hill 63 -3 5.108 4.5
+hill -60 38 8.787 6
+hill 0 -40 4.542 4
+hill 12 38 5.189 3.6
+hill -111 -22 7.718 6
+hill 114 32 8.734 6
+hill 45 -66 6.294 5
+hill -9 24 3.647 2.4
+hill -105 30 4.665 4
+hill -45 66.5 4.032 3.6
+hill 155.296 56.255 9.255 13.052
+hill -155.49 55.734 10.319 8.419
+hill 150.732 31.675 9.789 12.872
+hill -150.872 33.456 12.505 11.006
+hill 149.301 10.658 9.91 8.099
+hill -156.432 12.849 13.268 7.395
+hill 153.323 -5.82 10.092 7.539
+hill -150.946 -9.417 10.729 10.927
+hill 151.058 -27.868 11.224 7.421
+hill -157.803 -26.932 9.881 14.654
+hill 149.869 -51.688 13.714 9.278
+hill -152.636 -48.033 13.042 13.332
+hill 154.4 -72.928 10.378 13.617
+hill -156.301 -72.566 12.063 13.452
+hill -63 -163 5.806 4.86
+hill 60 -122 8.139 6.48
+hill 0 -200 5.137 4.32
+hill -12 -122 4.645 3.888
+hill 111 -182 8.43 6.48
+hill -114 -128 6.956 6.48
+hill -45 -226 6.39 5.4
+hill 9 -136 3.327 2.592
+hill 105 -130 5.329 4.32
+hill 63 -193 7.106 7.02
+hill 152.649 -77.222 9.047 15.469
+hill -156.362 -74.536 9.114 14.561
+hill 154.859 -97.539 12.271 14.444
+hill -150.08 -96.625 10.65 13.075
+hill 157.043 -119.624 10.894 14.489
+hill -151.614 -121.972 13.097 9.734
+hill 153.314 -142.782 12.038 11.229
+hill -151.183 -138.473 10.334 14.586
+hill 156.562 -159.348 11.001 11.049
+hill -156.56 -160.916 13.715 12.367
+hill 151.621 -181.399 12.29 7.77
+hill -155.861 -181.794 12.391 11.347
+hill 150.34 -204.659 12.363 15.708
+hill -156.306 -205.868 13.635 9.223
+hill 152.299 -223.951 9.716 15.367
+hill -155.9 -226.54 9.613 15.509
+hill 63 -323 5.673 5.22
+hill -60 -282 8.7 6.96
+hill 12 -282 5.255 4.176
+hill -111 -342 7.628 6.96
+hill 114 -288 7.11 6.96
+hill 45 -386 5.329 5.8
+hill -9 -296 3.299 2.784
+hill -105 -290 4.515 4.64
+hill 157.231 -239.405 12.891 14.182
+hill -152.264 -238.182 11.779 16.776
+hill 149.189 -259.029 11.944 16.607
+hill -154.339 -257.585 11.58 16.795
+hill 154.262 -281.72 13.148 17.434
+hill -154.432 -280.472 9.744 14.743
+hill 157.655 -300.821 13.575 17.737
+hill -149.779 -299.51 10.187 10.085
+hill 156.254 -318.55 10.398 10.919
+hill -150.401 -320.241 12.641 13.816
+hill 149.857 -344.98 10.391 13.535
+hill -150.432 -339.834 11.992 14.717
+hill 155.612 -364.98 13.876 12.475
+hill -154.135 -361.646 11.715 16.254
+hill 154.188 -385.187 11.618 15.373
+hill -154.011 -383.775 12.063 14.086
+hill -163.701 -438.421 14.437 11.579
+hill -142.955 -438.254 10.536 12.343
+hill -116.396 -433.67 11.326 14.561
+hill -97.121 -433.755 13.977 14.495
+hill -72.354 -437.847 12.492 14.037
+hill -51.892 -432.456 12.588 10.022
+hill -28.387 -439.51 11.563 13.425
+hill -7.52 -437.376 10.919 16.753
+hill 13.316 -434.476 13.153 9.726
+hill 37.307 -437.746 14.248 14.402
+hill 56.416 -434.889 14.472 17.256
+hill 77.768 -436.463 12.098 17.647
+hill 103.306 -438.054 11.726 16.318
+hill 122.502 -437.111 14.652 9.035
+hill 143.9 -437.194 10.011 11.605
+hill 168.903 -433.832 13.786 10.251

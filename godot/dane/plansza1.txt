@@ -1,0 +1,310 @@
+wlaz 0 -390 -9.4 0.3 0 9.4 0.3 0
+nazwa Jungle Strike
+haslo Leć nad dżunglę!
+opis W dżungli ukryto bazy śmigłowców szturmowych. Strącaj je w powietrzu, uważaj na szybkostrzelną artylerię na gąsienicach i dotrzyj do ukrytego hangaru na końcu doliny. Gdy podlecisz, właz się otworzy i wyleci z niego Kolos, czterowirnikowa forteca. Zestrzel go i odwieź na okręt chip AI. Little Bird go nie przebije.
+cel tag hind Zestrzel śmigłowce wroga
+cel tag zsu Zniszcz artylerię na gąsienicach
+cel tag hbase Zniszcz lądowiska wroga
+cel tag radar Zniszcz stacje radarowe
+cel tag mega Zestrzel Kolosa
+cel bring chip Odwieź chip AI na okręt
+cel save 4 Dowieź ludzi na okręt
+foe hbase -87 -16 hbase 0 0
+foe hind -72 -10 hind 0 0
+foe hind 36 -44 hind 0 0
+foe zsu 0 0 zsu 0 0
+foe zsu 0 0 zsu 0 0
+foe radar 93 -46 radar 0 0
+foe aa 81 -52 - 0 0
+foe aa -75 -22 - 0 0
+foe tank 108 4 - 0 0
+foe tank -99 -26 - 0 0
+foe tank -18 -60 - 0 0
+foe camp -12 14 camp 3 0
+foe aa -24 8 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe hbase -93 -118 hbase 0 1
+foe hind -81 -126 hind 0 1
+foe hind 75 -178 hind 0 1
+foe zsu 0 0 zsu 0 1
+foe zsu 0 0 zsu 0 1
+foe radar 93 -184 radar 0 1
+foe sam -21 -224 - 0 1
+foe aa -81 -110 - 0 1
+foe aa 81 -190 - 0 1
+foe aa -105 -128 - 0 1
+foe tank 102 -174 - 0 1
+foe tank 45 -96 - 0 1
+foe camp 9 -138 camp 3 1
+foe aa 21 -144 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe mega 0 -390 mega 0 2
+foe hbase -87 -338 hbase 0 2
+foe hind -69 -332 hind 0 2
+foe hind 39 -370 hind 0 2
+foe zsu 0 0 zsu 0 2
+foe zsu 0 0 zsu 0 2
+foe sam 93 -362 - 0 2
+foe sam -99 -364 - 0 2
+foe aa -25.5 -386 - 0 2
+foe aa 25.5 -385 - 0 2
+foe aa -75 -344 - 0 2
+foe tank 39 -380 - 0 2
+foe tank -99 -346 - 0 2
+foe camp -12 -306 camp 4 2
+foe aa -24 -312 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+item fuel 99 18
+item fuel -27 -54
+item fuel -51 58
+item ammo -111 6
+item ammo 96 -62
+item armor 81 60
+item armor -30 -20
+item fuel 105 -112
+item fuel -36 -220
+item fuel -111 -164
+item ammo -21 -142
+item ammo 90 -218
+item ammo 24 -216
+item armor -90 -146
+item armor 27 -178
+item fuel 102 -304
+item fuel -111 -314
+item fuel -54 -262
+item ammo 99 -384
+item ammo -54 -397
+item ammo 81 -378
+item armor -102 -382
+item armor -30 -342
+item armor 90 -264
+node 45 64
+node -15 50
+node -75 40
+node -93 8
+node -45 -6
+node 9 4
+node 66 14
+node 96 -14
+node 60 -38
+node 3 -44
+node -57 -40
+node -45 -66
+node -45 -96
+node 15 -110
+node 75 -120
+node 93 -152
+node 45 -166
+node -9 -156
+node -66 -146
+node -96 -174
+node -60 -198
+node -3 -204
+node 57 -200
+node 45 -226
+node 45 -256
+node -15 -270
+node -75 -280
+node -93 -312
+node -45 -326
+node 9 -316
+node 66 -306
+node 96 -334
+node 60 -358
+node 3 -364
+node -57 -360
+node -45 -386
+edge 0 1
+edge 1 2
+edge 2 3
+edge 3 4
+edge 4 5
+edge 5 6
+edge 6 7
+edge 7 8
+edge 8 9
+edge 9 10
+edge 10 11
+edge 1 5
+edge 4 10
+edge 0 6
+edge 9 11
+edge 12 13
+edge 13 14
+edge 14 15
+edge 15 16
+edge 16 17
+edge 17 18
+edge 18 19
+edge 19 20
+edge 20 21
+edge 21 22
+edge 22 23
+edge 13 17
+edge 16 22
+edge 12 18
+edge 21 23
+edge 24 25
+edge 25 26
+edge 26 27
+edge 27 28
+edge 28 29
+edge 29 30
+edge 30 31
+edge 31 32
+edge 32 33
+edge 33 34
+edge 34 35
+edge 25 29
+edge 28 34
+edge 24 30
+edge 33 35
+edge 11 12
+edge 23 24
+obst 33 -17 11 0
+obst -33 -177 11 0
+obst 33 -337 11 0
+obst -15 -26 9.237 0
+obst -114 60 11.424 0
+obst 114 -60 10.003 0
+obst -114 -32 10.108 0
+obst 48 -66 8.793 0
+obst -99 -66 9.428 0
+obst 45 -134 10.7 0
+obst -105 -106 9.775 0
+obst -114 -220 9.369 0
+obst 114 -192 10.708 0
+obst -30 -118 5.302 0
+obst -15 -346 7.99 0
+obst -114 -260 10.352 0
+obst -114 -352 9.989 0
+obst 114 -322 7.002 0
+obst -84 56 3 0
+obst -96 52 3 0
+obst -75 60 3 0
+obst -90 62 3 0
+obst 99 52 3 0
+obst 21 14 3 0
+obst -99 -40 3 0
+obst -99 -196 3 0
+obst -90 -204 3 0
+obst -102 -206 3 0
+obst 21 -136 3 0
+obst 30 -130 3 0
+obst -15 -136 3 0
+obst 90 -270 3 0
+obst 78 -264 3 0
+obst 99 -262 3 0
+hill -15 -26 6.842 5
+hill -114 60 8.462 6
+hill 114 -60 7.41 7
+hill -114 -32 7.487 7
+hill 48 -66 6.513 5.5
+hill -99 -66 6.984 7
+hill 152.618 57.592 10.148 11.123
+hill -152.434 55.971 12.303 7.12
+hill 156.742 31.422 13.577 11.362
+hill -157.711 33.54 10.953 7.627
+hill 157.176 14.923 9.328 6.043
+hill -156.912 10.33 12.077 12.064
+hill 154.724 -8.772 13.787 10.703
+hill -150.725 -7.955 13.478 7.693
+hill 149.213 -31.306 12.169 6.991
+hill -154.195 -29.303 13.666 13.197
+hill 149.03 -50.816 10.297 12.456
+hill -150.323 -51.739 9.293 13.897
+hill 152.212 -68.418 10.504 13.781
+hill -150.811 -71.871 12.887 14.49
+hill 45 -134 7.926 6.48
+hill -105 -106 7.241 7.56
+hill -114 -220 6.94 7.56
+hill 114 -192 7.932 7.56
+hill -30 -118 3.927 3.24
+hill 151.228 -76.409 12.764 10.77
+hill -153.984 -75.762 12.607 12.509
+hill 155.803 -95.878 10.589 9.428
+hill -155.733 -98.21 9.167 15.311
+hill 149.211 -119.463 12.958 9.75
+hill -156.164 -117.896 13.782 10.246
+hill 154.839 -137.603 13.399 13.387
+hill -155.836 -140.928 12.073 8.769
+hill 151.406 -159.943 13.887 15.061
+hill -156.628 -159.718 9.365 11.551
+hill 155.066 -179.658 12.491 10.404
+hill -149.525 -183.839 13.804 8.953
+hill 149.572 -200.133 10.627 11.213
+hill -153.982 -203.009 11.695 8.126
+hill 153.298 -225.724 13.607 9.203
+hill -149.536 -225.124 13.187 9.364
+hill -15 -346 5.919 5.8
+hill -114 -260 7.669 6.96
+hill -114 -352 7.399 8.12
+hill 114 -322 5.186 4.64
+hill 155.184 -238.038 10.534 10.798
+hill -151.262 -236.289 10.399 13.902
+hill 151.851 -259.374 9.376 17.714
+hill -156.825 -258.548 12.057 11.483
+hill 154.721 -280.005 10.755 15.739
+hill -151.268 -280.408 11.773 10.448
+hill 150.339 -298.573 12.574 14.72
+hill -157.211 -302.93 11.032 11.907
+hill 155.026 -320.193 10.851 14.679
+hill -154.467 -318.156 12.67 11.605
+hill 154.153 -344.952 12.469 15.188
+hill -153.98 -341.021 12.696 10.766
+hill 150.285 -361.041 9.107 17.238
+hill -156.189 -363.158 12.122 9.098
+hill 155.28 -385.482 10.785 15.689
+hill -152.841 -382.846 13.691 14.705
+hill -160.917 -435.369 11.046 16.935
+hill -138.91 -435.203 10.357 13.822
+hill -117.412 -433.837 14.663 12.029
+hill -94.424 -437.418 11.81 12.993
+hill -74.779 -432.447 11.248 16.316
+hill -51.341 -439.688 13.617 16.322
+hill -28.298 -436.615 12.756 13.555
+hill -10.961 -433.709 11.004 15.869
+hill 11.34 -434.499 10.274 11.244
+hill 37.172 -436.763 10.397 12.379
+hill 55.236 -436.416 11.157 14.869
+hill 79.491 -438.673 10.752 9.079
+hill 103.03 -436.048 12.676 11.154
+hill 124.705 -434.706 11.277 14.774
+hill 146.831 -436.224 10.137 11.777
+hill 169.785 -435.823 12.059 11.598
+rzeka 144,40 105,37 75,32 45,33 18,28 -9,29 -36,23 -63,24 -87,20 -114,25 -144,22
+rzeka 144,-280 105,-283 75,-288 45,-287 18,-292 -9,-291 -36,-297 -63,-296 -87,-300 -114,-295 -144,-298

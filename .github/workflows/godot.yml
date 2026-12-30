@@ -27,14 +27,19 @@ jobs:
         with: { path: ~/klucz, key: klucz-heli-attack-2 }
       - run: mkdir -p ~/klucz; [ -f ~/klucz/heli.jks ] || keytool -genkeypair -keystore ~/klucz/heli.jks -storepass heliattack -keypass heliattack -alias heli -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Heli Attack 2"
       - run: godot --headless --path godot --import
-      - run: godot --headless --path godot -s testy/automat.gd -- ah64
+      - run: godot --headless --path godot -s testy/automat.gd | tee gra.txt; ! grep -qE 'PRZEGRANA|ERROR|GRA ' gra.txt; test $(grep -c WYGRANA gra.txt) = 4
       - name: APK
         run: |
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/klucz/heli.jks GODOT_ANDROID_KEYSTORE_RELEASE_USER=heli GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=heliattack
+          read -r KOD NAZWA _ < godot/dane/wersja.txt; sed -i "s/^version\/code=.*/version\/code=$KOD/; s/^version\/name=.*/version\/name=\"$NAZWA\"/" godot/export_presets.cfg
           godot --headless --path godot --export-release Android "$PWD/heli-attack-2.apk"
+          godot --headless --path godot --export-pack Aktualizacja "$PWD/gra.pck"; python3 godot/narzedzia/wydanie.py gra.pck > wersja.json; cat wersja.json; ls -la gra.pck
           B=$(ls -d $ANDROID_HOME/build-tools/*/ | sort -V | tail -1); ${B}apksigner verify --print-certs heli-attack-2.apk; ${B}aapt2 dump badging heli-attack-2.apk | grep -E "^package|application-label:|sdkVersion|targetSdk|native-code"; ls -la heli-attack-2.apk
       - name: Wydanie
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --prerelease --target godot --title "Heli Attack 2 (próba w Godocie)" --notes "Próbna wersja na Androida 8.0 lub nowszego, telefony 64-bitowe."
-          gh release upload heli-attack-2 heli-attack-2.apk --clobber
+          read -r _ NAZWA _ < godot/dane/wersja.txt; T="Heli Attack 2, wersja $NAZWA"; N="Gra na Androida 8.0 lub nowszego, telefony 64-bitowe. Plik gra.pck i wersja.json pobiera sama gra, gdy sprawdza aktualizacje."
+          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --prerelease --target godot --title "$T" --notes "$N"
+          gh release edit heli-attack-2 --title "$T" --notes "$N"
+          # wersja.json na końcu: gra widzi nową wersję dopiero, gdy pliki są już na miejscu
+          gh release upload heli-attack-2 heli-attack-2.apk gra.pck --clobber; gh release upload heli-attack-2 wersja.json --clobber

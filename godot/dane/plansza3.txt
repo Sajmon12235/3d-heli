@@ -1,0 +1,223 @@
+nazwa Air Force Down
+haslo Osłoń samolot!
+opis Podleć do samolotu, a zacznie kołować na koniec pasa. Usuwaj przed nim blokady i niszcz pojazdy, które do was strzelają. Im mniej garaży, tym mniej wrogów. Broń go, aż wystartuje.
+samolot 22
+cel plane 1 Osłaniaj samolot do startu
+cel tag block Usuń blokady z pasa
+cel tag gar Zniszcz garaże wroga
+foe barr 7.05 -72 block 0 0
+foe barr -7.05 -72 block 0 0
+foe barr -7.05 -194 block 0 1
+foe barr 7.05 -194 block 0 1
+foe barr 7.05 -314 block 0 2
+foe barr -7.05 -314 block 0 2
+foe gar -78 -26 gar 0 0
+foe aa -54 -15 - 0 0
+foe aa -54 -37 - 0 0
+foe tank -19.5 -62 - 0 0
+foe sam 55.5 -52 - 0 0
+foe jeep 0 0 - 0 0
+foe jeep 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe truck 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe tanker 0 0 - 0 0
+foe gar -78 -133 gar 0 1
+foe aa -54 -122 - 0 1
+foe aa -54 -144 - 0 1
+foe gar 78 -186 gar 0 1
+foe aa 54 -175 - 0 1
+foe aa 54 -197 - 0 1
+foe tank -19.5 -186 - 0 1
+foe zsu 19.5 -204 - 0 1
+foe sam 55.5 -133 - 0 1
+foe jeep 0 0 - 0 1
+foe jeep 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe truck 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe tanker 0 0 - 0 1
+foe gar -78 -293 gar 0 2
+foe aa -54 -282 - 0 2
+foe aa -54 -304 - 0 2
+foe gar 78 -346 gar 0 2
+foe aa 54 -335 - 0 2
+foe aa 54 -357 - 0 2
+foe tank -19.5 -306 - 0 2
+foe tank 19.5 -324 - 0 2
+foe sam -55.5 -346 - 0 2
+foe zsu 19.5 -360 - 0 2
+foe jeep 0 0 - 0 2
+foe jeep 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe truck 0 0 - 0 2
+foe tanker 0 0 - 0 2
+foe tanker 0 0 - 0 2
+item fuel -39 27
+item ammo 39 27
+item ammo -39 -60
+item armor 39 -20
+item fuel -39 -100
+item fuel 39 -174
+item ammo 39 -120
+item ammo -39 -170
+item ammo 39 -230
+item armor 39 -146
+item armor -39 -222
+item fuel -39 -280
+item fuel 39 -332
+item ammo 39 -290
+item ammo -39 -334
+item ammo 39 -378
+item armor -39 -310
+item armor -39 -372
+node 105 54
+node 30 54
+node -30 54
+node -105 54
+node 105 0.67
+node 30 0.67
+node -30 0.67
+node -105 0.67
+node 105 -52.67
+node 30 -52.67
+node -30 -52.67
+node -105 -52.67
+node -105 -106
+node -30 -106
+node 30 -106
+node 105 -106
+node -105 -159.33
+node -30 -159.33
+node 30 -159.33
+node 105 -159.33
+node -105 -212.67
+node -30 -212.67
+node 30 -212.67
+node 105 -212.67
+node 105 -266
+node 30 -266
+node -30 -266
+node -105 -266
+node 105 -319.33
+node 30 -319.33
+node -30 -319.33
+node -105 -319.33
+node 105 -372.67
+node 30 -372.67
+node -30 -372.67
+node -105 -372.67
+edge 0 1
+edge 2 3
+edge 4 5
+edge 6 7
+edge 8 9
+edge 10 11
+edge 0 4
+edge 1 5
+edge 2 6
+edge 3 7
+edge 4 8
+edge 5 9
+edge 6 10
+edge 7 11
+edge 12 13
+edge 14 15
+edge 16 17
+edge 18 19
+edge 20 21
+edge 22 23
+edge 12 16
+edge 13 17
+edge 14 18
+edge 15 19
+edge 16 20
+edge 17 21
+edge 18 22
+edge 19 23
+edge 24 25
+edge 26 27
+edge 28 29
+edge 30 31
+edge 32 33
+edge 34 35
+edge 24 28
+edge 25 29
+edge 26 30
+edge 27 31
+edge 28 32
+edge 29 33
+edge 30 34
+edge 31 35
+edge 8 15
+edge 9 14
+edge 10 13
+edge 11 12
+edge 20 27
+edge 21 26
+edge 22 25
+edge 23 24
+obst 80.05 12 6 1
+obst 80.05 21 6 1
+obst 88.05 16.5 6 1
+obst 80.05 33.6 6 1
+obst 80.05 42.6 6 1
+obst 88.05 38.1 6 1
+obst 58.05 27.3 5 1
+obst -86.05 9.3 6.5 1
+obst -86.05 18.3 6.5 1
+obst -86.05 27.3 6.5 1
+obst -86.05 36.3 6.5 1
+obst -86.05 45.3 6.5 1
+obst -61.05 14.8 5 1
+obst -61.05 39.8 5 1
+obst 54.05 -37.5 5 1
+obst 76.05 -37.5 5 1
+obst 54.05 -14.5 5 1
+obst 76.05 -14.5 5 1
+obst 71.05 -90.3 7 1
+obst 71.05 -69.3 7 1
+obst 87.05 -79.3 7 1
+obst -80.05 -94.6 6 1
+obst -80.05 -85.6 6 1
+obst -88.05 -90.1 6 1
+obst -80.05 -73 6 1
+obst -80.05 -64 6 1
+obst -88.05 -68.5 6 1
+obst -58.05 -79.3 5 1
+obst 54.05 -144.2 5 1
+obst 76.05 -144.2 5 1
+obst 54.05 -121.2 5 1
+obst 76.05 -121.2 5 1
+obst -80.05 -201.3 6 1
+obst -80.05 -192.3 6 1
+obst -88.05 -196.8 6 1
+obst -80.05 -179.7 6 1
+obst -80.05 -170.7 6 1
+obst -88.05 -175.2 6 1
+obst -58.05 -186 5 1
+obst -71.05 -248.3 6.5 1
+obst -71.05 -230.3 6.5 1
+obst -86.05 -248.3 6.5 1
+obst -86.05 -230.3 6.5 1
+obst 80.05 -254.6 6 1
+obst 80.05 -245.6 6 1
+obst 88.05 -250.1 6 1
+obst 80.05 -233 6 1
+obst 80.05 -224 6 1
+obst 88.05 -228.5 6 1
+obst 58.05 -239.3 5 1
+obst 71.05 -303.7 7 1
+obst 71.05 -282.7 7 1
+obst 87.05 -292.7 7 1
+obst -80.05 -361.3 6 1
+obst -80.05 -352.3 6 1
+obst -88.05 -356.8 6 1
+obst -80.05 -339.7 6 1
+obst -80.05 -330.7 6 1
+obst -88.05 -335.2 6 1
+obst 80.05 -394.8 6 1
+obst 80.05 -385.8 6 1
+obst 88.05 -390.3 6 1
+obst -54.05 -391.3 5 1
+obst -76.05 -391.3 5 1

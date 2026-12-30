@@ -41,3 +41,5 @@ func krok(dt: float) -> void:
 	czas += dt; mat_dym.set_shader_parameter("czas", czas); mat_ogien.set_shader_parameter("czas", czas)
 	for l in swiatla: if l.visible: l.light_energy -= dt * 16; if l.light_energy <= 0: l.visible = false
 func czysc() -> void: czas = 0; wyzeruj(dym); wyzeruj(ogien); slady.visible_instance_count = 0; ns = 0
+func ognik(p: Vector3, k: float) -> void: o(p, Vector3(randf_range(-.8, .8), randf_range(1.2, 3), randf_range(-.8, .8)), randf_range(1, 2) * k, .6, randf_range(.3, .7), Color(1, randf_range(.35, .65), .15, .8)); dymek(p, k)
+func para(p: Vector3, k: float) -> void: d(p, Vector3(randf_range(-1, 1), randf_range(.6, 2), randf_range(-1, 1)), randf_range(.9, 1.8) * k, 2.2, randf_range(.6, 1.3), Color(.95, .92, .88, .4))

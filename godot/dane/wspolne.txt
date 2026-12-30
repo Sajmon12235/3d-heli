@@ -1,0 +1,51 @@
+radar_okretu 5 14.5 146.6
+ciws 23 5.6 158.1 0 23 4.82 158.1
+ciws 23 5.6 145.9 1.571 23 4.82 145.9
+ciws -20.3 5.6 158.3 0 -20.3 4.82 158.3
+ciws -20.3 5.6 145.7 1.571 -20.3 4.82 145.7
+craft light Little_Bird 120 22 5.5 1 1.15 1100 4 0 4 0.06 0.275 0 1 1.3 0 1.854 -0.135 0.342 0.648 -4.635 0 0 0 0 0 - Lekkie_karabiny,_4_lekkie_rakiety
+craft hawk Black_Hawk 140 22 5.1 1 1.03 1000 6 0 8 0.065 0.344 0 0 0.95 0 1.848 -0.088 0.299 1.778 -5.5 0 0 0 20000 0 - Karabiny_po_obu_stronach,_6_lekkich_rakiet
+craft cobra Cobra 160 22 4.8 1 0.92 900 8 2 6 0.07 0.413 0 0 0.82 0 2.322 -0.392 0.313 1.977 -5.568 0 -0.56 2.175 60000 1 majora Karabiny,_8_lekkich_i_2_ciężkie_rakiety
+craft ah64 Apache 180 22 4.2 0.95 0.75 400 12 4 6 0.17 1.352 1 0 0.98 0 2.19 -0.423 0.248 1.645 -6.016 0 -0.653 2.115 90000 2 chip_AI Ciężkie_działko,_12_lekkich_i_4_ciężkie_rakiety
+craft rah Comanche 200 22 3.8 0.85 0.55 500 16 8 6 0.13 1.488 1 0 1.12 0 2.297 -0.54 0 0.648 -5.4 0 -0.752 2.52 130000 3 dysk_z_planami Ciężkie_działko,_16_lekkich_i_8_ciężkich_rakiet
+kind truck Ciężarówka 0 1 12 6.5 1.7 100 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind tanker Cysterna 0 1 9 6 1.8 150 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind jeep Jeep 0 1 8 9.5 1.3 120 25 1.7 mg 0 0 1 0 1.45 -0.9 0.785 0 0 0 0 2.4 4 0.13 3 27 2
+kind tank Czołg 0 0 32 3.2 2.1 250 29 3.6 shell 0 0 1 0 1.2 -0.1 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind sam Wyrzutnia 0 0 20 3.6 2 350 36 5.5 sam 0 0 1 0 1.25 -0.5 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind radar Radar 1 0 70 0 2.6 500 0 3 - 0 1 1 1.3 3.5 0.9 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind gen Generator 1 0 65 0 2.7 500 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind depot Zbiorniki_paliwa 1 0 45 0 2.8 400 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind prison Więzienie 1 0 70 0 3.7 600 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind lab Kwatera 1 0 55 0 2.9 400 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind shore Wyrzutnia_nadbrzeżna 1 0 26 0 2.4 300 0 3 - 0 0 1 0 1.45 -1.3 0 0 0 0 0 2.4 4 0.13 0 27 2
+kind camp Obóz_jeńców 1 0 24 0 4.1 200 0 3 - 0 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind bunker Bunkier 1 0 170 0 3.8 1200 30 2.6 shell 0 0 1 0 2.35 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind aa Działko_przeciwlotnicze 1 0 22 0 1.9 200 31 2 mg 0 0 1 0 0.55 0 0.785 0 0 0 0 2.4 4 0.13 3 27 2
+kind boss Ciężki_czołg 0 0 240 2.6 3.2 2000 34 1.9 shell 0 0 1.6 0 1.2 -0.1 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind flak Działko_nabrzeżne 1 0 9 0 1.9 150 23 3.6 mg 0 0 1 0 0.55 0 0.785 0 0 0 0 2.4 4 0.13 3 27 2
+kind hind Śmigłowiec_wroga 0 0 18 12 2.3 450 27 2 - 0 0 1 0 1.95 -0.3 0.785 1 0 0 0 2.4 4 0.13 0 27 2
+kind zsu Artyleria_przeciwlotnicza 0 1 16 4.4 2 300 30 2.7 mg 0 0 1 0 1.15 -0.1 0.785 0 0 0 0 2.4 18 0.06 1.7 34 3
+kind hbase Lądowisko_wroga 1 0 48 0 4.2 600 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind grad Wyrzutnia_wieloprowadnicowa 0 1 18 4.6 2.2 400 34 5.2 salvo 1 0 1 0 1.15 -1.3 0.785 0 0 0 0 2.4 12 0.1 6 25 2.7
+kind tos Ciężka_wyrzutnia_rakiet 0 0 46 2.6 2.5 650 33 6 salvo 1 0 1 0 1.25 -0.4 0.785 0 0 0 0 2.4 16 0.13 8 21 3.2
+kind dump Skład_rakiet 1 0 55 0 3.2 500 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind fort Twierdza 1 0 230 0 6.6 3000 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 0 27 2
+kind fgun Działo_twierdzy 1 0 26 0 2.6 400 34 2.4 mg 0 0 1 0 1.35 0 0 0 1 0 0 2.4 9 0.09 2.4 33 2.6
+kind frak Wyrzutnia_twierdzy 1 0 34 0 2.6 500 35 4.2 mix 0 0 1 0 1.35 0 0 0 1 0 0 2.4 6 0.12 6 24 2.8
+kind mega Kolos 0 0 380 9 4.4 3500 38 3 - 0 0 1 0 0 0 0.785 1 0 1 0 2.4 4 0.13 0 27 2
+kind titan Behemot 0 0 360 4.2 5.4 4000 40 3 - 0 0 1 0 3.3 0.3 0.785 0 0 0 1 5 4 0.13 0 27 2
+kind gar Garaż_wroga 1 0 80 0 7.2 900 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
+kind barr Blokada_pasa 1 0 40 0 3.4 350 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 0 27 2
+item fuel Paliwo_+35 #ffd23e
+item ammo Amunicja #fff3dc
+item armor Pancerz_+35 #4fd0c4
+item man Na_pokładzie #7dff9a
+item major Major_na_pokładzie #ffd23e
+item chip Chip_AI_na_pokładzie #5fe0ff
+item disk Dysk_z_planami_na_pokładzie #ff9d3c
+pad 14 5.36 153.8
+swiatlo day #ffdcae 2.55 #ffe9cf #8d5a6a 1.35
+swiatlo noon #fff4dc 2.7 #fff6e6 #a07a62 1.4
+swiatlo dusk #ff9a5c 2.7 #ffb9a0 #6a3f6c 1.15
+swiatlo night #9db8ff 1.5 #7f9be0 #3a3560 1.25
