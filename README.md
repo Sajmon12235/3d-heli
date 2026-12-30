@@ -3,7 +3,7 @@
 Gra na Androida: śmigłowiec w rzucie izometrycznym 3D startuje z okrętu i wykonuje misje na pustyni, w dżungli, w mieście i na lotnisku. Działa bez internetu, zawsze w poziomie.
 
 - **Kampania:** cztery misje przez trzy linie obrony w głąb lądu i z powrotem: „Desert Impact” na pustyni, „Jungle Strike” w dżungli (odblokowuje się po ukończeniu pierwszej; śmigłowce szturmowe wroga i szybkostrzelna artyleria przeciwlotnicza na gąsienicach) i „City Hit” w mieście (po ukończeniu drugiej; wyrzutnie wieloprowadnicowe strzelające salwami rakiet) oraz „Air Force Down” na lotnisku (po ukończeniu trzeciej; osłaniasz kołujący i startujący samolot), z mapą taktyczną, paliwem, ograniczoną amunicją i trzema życiami. Pustynię kończy twierdza z wysuwanymi działami, z której odbijasz majora, a dżunglę Kolos, czterowirnikowa maszyna z podziemnego hangaru z chipem AI na pokładzie. Miasta broni Behemot, czołg na czterech gąsienicach z laserem, wyjeżdżający z hangaru w skale. W każdej linii jest obóz jeńców: za każdego dowiezionego na okręt dostajesz 1000 punktów.
-- **Pięć śmigłowców:** AH-6 na początek (lekkie karabiny, bez rakiet, nie przebija bunkra ani ciężkiego czołgu), Black Hawk od 20 000 punktów (karabiny po obu stronach, 10 rakiet, 8 miejsc), Cobra od 60 000 punktów (mocniejsze karabiny, 20 rakiet), Apache od 200 000 (ciężkie działko, 20 rakiet lekkich, 10 ciężkich) i Comanche od 500 000 (najlepiej opancerzony, ciężkie działko, 28 rakiet lekkich, 14 ciężkich). Wszystkie latają z tą samą prędkością. Maszynę wybierasz po lądowaniu na okręcie.
+- **Pięć śmigłowców:** Little Bird na początek (lekkie karabiny, 4 lekkie rakiety, nie przebija bunkra ani ciężkiego czołgu), Black Hawk od 20 000 punktów (karabiny po obu stronach, 6 lekkich rakiet, 8 miejsc), Cobra od 60 000 punktów (mocniejsze karabiny, 8 lekkich i 2 ciężkie rakiety), Apache od 200 000 (ciężkie działko, 12 lekkich i 4 ciężkie rakiety) i Comanche od 500 000 (najlepiej opancerzony, ciężkie działko, 16 lekkich i 8 ciężkich rakiet). Wszystkie latają z tą samą prędkością. Maszynę wybierasz po lądowaniu na okręcie.
 - **Obrona okrętu:** „Desert Impact” zaczyna się od ostrzału z plaży. Działka okrętu zestrzeliwują część rakiet, a gracz musi zniszczyć cztery wyrzutnie bronione przez działka przeciwlotnicze, zanim okręt zatonie.
 - **Punkty:** jedna misja daje najwyżej 60 000 punktów, czyli tyle, ile kosztuje Cobra. Cele w głębi lądu są warte więcej.
 - **Atak z okrętu:** za 2000 punktów okręt wystrzeliwuje pięć rakiet w cel wskazany palcem.
@@ -30,7 +30,7 @@ Plik APK instaluj ponownie tylko wtedy, gdy gra o to poprosi. Każdy APK ma nowy
 | Lot | lewy kciuk | WASD lub strzałki |
 | Karabiny lub działko | czerwony przycisk | lewy przycisk myszy |
 | Rakiety lekkie | przycisk rakiety | spacja |
-| Rakiety ciężkie (Apache i Comanche) | przycisk celu | Q lub prawy przycisk |
+| Rakiety ciężkie (Cobra, Apache i Comanche) | przycisk celu | Q lub prawy przycisk |
 | Flary | przycisk Flary | F lub E |
 | Atak z okrętu | niebieski przycisk, potem palcem cel | R |
 | Mapa | przycisk mapy | M |

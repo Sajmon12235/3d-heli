@@ -1,9 +1,9 @@
 {
-  "code": 68,
-  "name": "9.6",
+  "code": 69,
+  "name": "9.7",
   "shell": 1,
-  "notes": "9.6: Działko Apache'a i Comanche'a tak samo głośne jak karabiny pozostałych śmigłowców.\n9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
+  "notes": "9.7: AH-6 nazywa się teraz Little Bird i ma 4 lekkie rakiety. Black Hawk ma 6 lekkich rakiet. Cobra ma 8 lekkich i 2 ciężkie. Apache ma 12 lekkich i 4 ciężkie. Comanche ma 16 lekkich i 8 ciężkich.\n9.6: Działko Apache'a i Comanche'a tak samo głośne jak karabiny pozostałych śmigłowców.\n9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
   "files": {
-    "index.html": "535fa5cb946e274d2b1f1df76e0375cf482399b4e9d05129088218c7a139afe2"
+    "index.html": "93daa49d98c0f48a8f11a334f39f6f492c6b50d113f8f6c92bb1df4784ff858b"
   }
 }
