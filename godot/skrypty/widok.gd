@@ -13,11 +13,12 @@ var d := Dane.new(); var pr: Profil; var g: Zasady; var stan := Stan.LOGO; var n
 var efekty: Efekty; var dzwieki: Dzwieki; var ekran: Ekran; var kamera: Camera3D; var zywe: Node3D; var swiat: Node3D; var swiat_nr := -1; var slonce: DirectionalLight3D; var otoczenie: Environment; var pora := "day"
 var smig: Node3D; var smig_id := ""; var przechyl: Node3D; var wirnik: Node3D; var ogon: Node3D; var dzialko: Node3D; var podwozie: Node3D; var obrot := 0.0; var lina: MeshInstance3D
 var modele := {}; var rzeczy := {}; var smugi: MultiMesh; var rakiety: MultiMesh; var mat: StandardMaterial3D; var mat_wrak: StandardMaterial3D; var woda: ShaderMaterial; var ciws: Array = []; var radar_o: Node3D; var wlaz: Node3D; var drzwi: Array = []; var samolot: Node3D; var laser: Array = []; var celownik: MeshInstance3D
-var punkt := Vector3.ZERO; var polowa := 16.0; var puff_t := 0.0; var fala := 0.0; var logo_t := 0.0; var wejscie := -1.0; var etap := 0; var poprz := Vector3.ZERO; var slychac := [false, false]; var pokaz: Pokaz; var wolno := 0.0; var klatek := 0; var fps := 0; var skala := 1.0
+var punkt := Vector3.ZERO; var polowa := 16.0; var puff_t := 0.0; var fala := 0.0; var noc := 0.0; var logo_t := 0.0; var wejscie := -1.0; var etap := 0; var poprz := Vector3.ZERO; var slychac := [false, false]; var pokaz: Pokaz; var wolno := 0.0; var klatek := 0; var fps := 0; var skala := 1.0
 const KIER := Vector3(.6042, .5196, .6042); const ZOOM := [1.0, 1.32, 1.68]
 
 static func plik(n: String) -> String: var g := "res://grafika/%s.res" % n; return g if ResourceLoader.exists(g) else "res://modele/%s.res" % n # nowe modele mają pierwszeństwo
-func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load(plik(n)); w.material_override = m if m else mat; rodzic.add_child(w); szyby(n, w); return w
+func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load(plik(n)); w.material_override = m if m else m_bryla if n in BUDOWLE else mat; rodzic.add_child(w); szyby(n, w); return w
+const BUDOWLE := ["f_bunker", "f_camp", "camp_open", "f_depot", "f_dump", "f_gen", "f_lab", "f_prison", "f_radar", "f_radar_t", "f_fgun", "f_frak", "f_fort", "f_gar", "f_barr", "wlaz1", "wlaz2", "drzwi1", "drzwi2", "lid"]
 # samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
@@ -42,7 +43,7 @@ static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
 func _ready() -> void:
-	pr = Profil.new(d); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda")
+	pr = Profil.new(d); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
 	grafika_z("okret", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = grafika_z("okret_radar", self); radar_o.position = d.radar_okretu
 	for o in d.dzialka: var h := grafika_z("okret_dzialko", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := grafika_z("okret_dzialko_l", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])
 	slonce = DirectionalLight3D.new(); slonce.shadow_opacity = .8; slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; slonce.shadow_bias = .04; slonce.shadow_normal_bias = 1.0; slonce.shadow_blur = 1.2; add_child(slonce); slonce.look_at_from_position(Vector3.ZERO, Vector3(.36, -.78, -.52))
@@ -62,13 +63,37 @@ func siatka_smugi() -> ArrayMesh: # dwie skrzyżowane wstęgi wzdłuż osi z
 func pokaz_swiat(nr: int) -> void:
 	if nr == swiat_nr: return
 	if swiat: swiat.queue_free()
-	swiat = Node3D.new(); add_child(swiat); swiat_nr = nr; for i in 12: if jest("w%d_%d" % [nr, i]): siatka("w%d_%d" % [nr, i], swiat)
+	swiat = Node3D.new(); add_child(swiat); swiat_nr = nr; teren(nr); sceneria(nr)
+# podłoże z własnym materiałem i zabudowa rozstawiona z listy: każdy rodzaj modelu w kwadratach po 55 jednostek, żeby rysować tylko to, co widać
+const ODMIANY := {"palm": 3, "tree": 3, "jtree": 2, "bush": 2, "fern": 2, "stone": 3, "jstone": 2, "house": 2}; const PLAZE := ["dcc08a", "dcc692", "d8c89c", "d8c89c"]; const DROGI := ["c39a66", "8b6b48", "a89c80", "a89c80"]; const PYLY := ["ddb27a", "7f9a4c", "b9b8ac", "b9b8ac"]
+var m_teren: ShaderMaterial; var m_bryla: ShaderMaterial
+func teren(nr: int) -> void:
+	if m_teren == null: m_teren = Efekty.material("teren"); m_teren.set_shader_parameter("szum", load("res://grafika/szum.png"))
+	m_teren.set_shader_parameter("mapa", load("res://grafika/mapa%d.png" % nr)); m_teren.set_shader_parameter("plaza", Color(PLAZE[nr])); m_teren.set_shader_parameter("droga", Color(DROGI[nr])); m_bryla.set_shader_parameter("pyl", Color(PYLY[nr]))
+	var t: Node3D = load("res://grafika/teren%d.scn" % nr).instantiate(); swiat.add_child(t); prosty_teren(); for q in t.get_children(): q.material_override = m_teren; q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func sceneria(nr: int) -> void:
+	var gr := {}
+	for l in FileAccess.get_file_as_string("res://dane/swiat%d.txt" % nr).split("\n", false):
+		var q := l.split(" "); var n := q[0]; var x := q[1].to_float(); var z := q[2].to_float(); var sk := q[3].to_float(); var kat := q[4].to_float(); var h := int(absf(x * 7.3 + z * 13.7)); var b: Basis
+		if n == "mesa": # skała o najbliższych proporcjach, lekko rozciągnięta do dokładnej wysokości
+			var asp := kat / sk; var nrs: Array = [[.6, 0], [.72, 1], [.72, 4], [.85, 2], [.85, 5], [1.0, 3]]; nrs.sort_custom(func(a, c): return absf(a[0] - asp) + (h * a[1] % 5) * .02 < absf(c[0] - asp) + (h * c[1] % 5) * .02); n = "mesa%s%d" % ["B" if nr == 1 else "A", nrs[0][1]]; b = Basis(Vector3.UP, h * .7).scaled(Vector3(sk, sk * asp / nrs[0][0], sk))
+		else:
+			if ODMIANY.has(n) and h % ODMIANY[n]: n += str(h % ODMIANY[n] + 1)
+			b = Basis(Vector3.UP, kat).scaled(Vector3.ONE * sk)
+		var kl := [n, floori(x / 55), floori(z / 55)]; if not gr.has(kl): gr[kl] = []
+		gr[kl].append(Transform3D(b, Vector3(x, 0, z)))
+	for kl in gr:
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.mesh = load("res://grafika/s_%s.res" % kl[0]); mm.instance_count = gr[kl].size(); for i in gr[kl].size(): mm.set_instance_transform(i, gr[kl][i])
+		var w := MultiMeshInstance3D.new(); w.multimesh = mm; w.material_override = m_bryla; if kl[0] in ["grass", "lw", "lb"]: w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		swiat.add_child(w)
 func swiatlo(n: String, k: float) -> void:
+	noc = lerpf(noc, {"dusk": .55, "night": 1.0}.get(n, 0.0), k); if m_bryla: m_bryla.set_shader_parameter("noc", noc)
 	pora = n; var o: Array = d.swiatla[n]; var ot: Color = o[2].srgb_to_linear().lerp(o[3].srgb_to_linear(), .42).linear_to_srgb()
 	slonce.light_color = slonce.light_color.lerp(o[0], k); slonce.light_energy = lerpf(slonce.light_energy, o[1] / PI * .93, k); otoczenie.ambient_light_color = otoczenie.ambient_light_color.lerp(ot, k); otoczenie.ambient_light_energy = lerpf(otoczenie.ambient_light_energy, o[4] / PI * .95, k)
 func grafika() -> void:
 	var v := get_viewport(); var j: String = pr.opcje.grafika; skala = .72 if j == "low" else 1.0; v.scaling_3d_scale = skala; v.msaa_3d = Viewport.MSAA_4X if j == "high" else Viewport.MSAA_DISABLED if j in ["low", "mid"] else Viewport.MSAA_2X
-	slonce.shadow_enabled = pr.opcje.cienie == 1; Engine.max_fps = 60
+	slonce.shadow_enabled = pr.opcje.cienie == 1; Engine.max_fps = 60; prosty_teren()
+func prosty_teren() -> void: if m_teren: m_teren.set_shader_parameter("prosto", skala < 1)
 func proporcje() -> float: var v := get_viewport().get_visible_rect().size; return v.x / maxf(1, v.y)
 func punkt_menu() -> Vector3: var q := proporcje() * 4.2; return d.ladowisko + Vector3(-q, -d.ladowisko.y + 3, q - .6)
 
@@ -138,7 +163,7 @@ func _process(dt: float) -> void:
 	klatek += 1; wolno += dt
 	if klatek >= 70:
 		fps = roundi(klatek / wolno); if pr.opcje.grafika == "auto" and stan == Stan.GRA and fps < 40: # słabszy telefon: najpierw niższa rozdzielczość 3D, potem bez wygładzania i cieni
-			if skala > .72: skala = maxf(.7, skala - .15); get_viewport().scaling_3d_scale = skala; get_viewport().msaa_3d = Viewport.MSAA_DISABLED
+			if skala > .72: skala = maxf(.7, skala - .15); get_viewport().scaling_3d_scale = skala; get_viewport().msaa_3d = Viewport.MSAA_DISABLED; prosty_teren()
 			elif fps < 24: slonce.shadow_enabled = false
 		klatek = 0; wolno = 0
 	klatka(minf(dt, .1))
@@ -153,7 +178,8 @@ func klatka(dt: float) -> void:
 		if g.faza == Zasady.Faza.WYBOR: auto_zapis()
 		if g.faza != Zasady.Faza.WYGRANA and g.faza != Zasady.Faza.PRZEGRANA: g.czas = g.czas
 	var id: String = pr.stat.smiglowiec if g == null else g.s.id; if id != smig_id: zmien_smiglowiec(id)
-	var rusza := stan in [Stan.GRA, Stan.KONIEC, Stan.MENU, Stan.LOGO]; var ruch := dt if rusza else 0.0; fala += ruch; woda.set_shader_parameter("czas", fala); radar_o.rotation.y += ruch * 1.4; swiatlo(pora, 1 - exp(-ruch * .25))
+	var rusza := stan in [Stan.GRA, Stan.KONIEC, Stan.MENU, Stan.LOGO]; var ruch := dt if rusza else 0.0; fala += ruch; m_bryla.set_shader_parameter("czas", fala); m_bryla.set_shader_parameter("smig", smig.global_position if smig and smig.visible else Vector3(0, -99, 0)); if m_teren: m_teren.set_shader_parameter("czas", fala)
+	woda.set_shader_parameter("czas", fala); radar_o.rotation.y += ruch * 1.4; swiatlo(pora, 1 - exp(-ruch * .25))
 	if g == null: lobby(dt)
 	else:
 		smig.position = Vector3(g.x, g.y + (0.0 if g.stoi else sin(g.czas * 2) * .12), g.z); smig.rotation = Vector3(0, g.yaw, 0); przechyl.basis = Basis(Vector3.RIGHT, g.pitch) * Basis(Vector3.BACK, g.roll); if dzialko: dzialko.basis = Basis(Vector3.RIGHT, g.dz_pitch) * Basis(Vector3.UP, g.dz_yaw)
@@ -256,7 +282,7 @@ func ustaw(dt: float) -> void:
 	for w in g.wraki:
 		sw[w.id] = 1; var m := model(w)
 		if not m.padl:
-			m.padl = true; m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load("res://modele/camp_open.res")
+			m.padl = true; m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load(plik("camp_open"))
 			else:
 				for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak; for c in q.get_children(): c.material_override = mat_wrak
 				if m.wieza and not w.k.lata: m.wieza.rotation.z = randf_range(-.5, .5); m.wieza.position.y -= .15
