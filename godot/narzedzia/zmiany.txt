@@ -15,3 +15,4 @@
 1.14: Pociski z działek i karabinów są mniejsze. Ostrzeżenia, na przykład o kończącym się paliwie, to teraz sam czerwony napis bez tła.
 1.15: Lista amunicji ma same ikony i liczby. Ciężkie rakiety mają dużą ikonę, lekkie małą, także na przyciskach.
 1.16: Nowa grafika wszystkich plansz. Piasek ma zmarszczki, rzeki płyną, a asfalt, trawa i skały mają prawdziwą fakturę. Budynki, drzewa i samoloty na lotnisku są zbudowane od nowa. Bunkry, radary, obozy, więzienie, twierdza i garaże wroga też. Nocą w oknach pali się światło. Rośliny ruszają się na wietrze i pod wirnikiem.
+1.17: Żółty licznik w misjach pokazuje sumę punktów ze wszystkich plansz i nie zeruje się na kolejnej. Wynik samej misji widać na pauzie i po wygranej.

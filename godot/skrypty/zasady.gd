@@ -81,6 +81,7 @@ func fx(co: int, p: Vector3, k := 1.0, a := "", b := "") -> void: zdarzenia.appe
 func baner(a: String, b := "") -> void: fx(Fx.BANER, Vector3.ZERO, 1, a, b)
 func napis(p: Vector3, a: String) -> void: fx(Fx.NAPIS, p, 1, a)
 func zarob(n: int) -> void: punkty += n; if kampania: punkty = mini(LIMIT, punkty)
+func suma() -> int: return int(pr.stat.pkt) + maxi(0, punkty - w_banku) # punkty ze wszystkich misji razem z trwającą
 func bank() -> void: pr.stat.pkt += maxi(0, punkty - w_banku); w_banku = punkty
 func ja() -> Vector3: return Vector3(x, y, z)
 static func ukryty(w: Wrog) -> bool: return w.up < 1

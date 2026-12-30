@@ -15,7 +15,7 @@ Z każdej zniszczonej cysterny wypada beczka z paliwem. Lepszy śmigłowiec ma w
 Okręt
 Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.
 Śmigłowce
-Punkty ze wszystkich gier się sumują. Cobrę odblokowuje major z Desert Impact, Apache'a chip AI z Jungle Strike, a Comanche'a dysk z City Hit. Maszynę wybierasz po lądowaniu na okręcie.
+Żółty licznik na górze to suma punktów ze wszystkich misji. Cobrę odblokowuje major z Desert Impact, Apache'a chip AI z Jungle Strike, a Comanche'a dysk z City Hit. Maszynę wybierasz po lądowaniu na okręcie.
 Gruby pancerz
 Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.
 Obrona okrętu

@@ -214,9 +214,9 @@ func menu() -> void:
 func rzad(x: float, y: float, w: float, h: float, l: Array) -> void:
 	var q := (w - 9.0 * (l.size() - 1)) / l.size(); for i in l.size(): var t: String = l[i][0]; guz(x + i * (q + 9), y, q, h, t, l[i][1] if q > 105 or szer(t, 13, true) < q - 34 else "", l[i][2], 14 if szer(t, 14, true) < q - 30 else 11.5, l[i][3] if l[i].size() > 3 else "plyta")
 func przerwa(z: Zasady) -> void: # pauza, wygrana, porażka
-	pole(0, 0, W, H, Color(0, 0, 0, .32)); var x := x0 + 40; const w := 430.0; var k := g.stan == Widok.Stan.KONIEC; var ok := z.faza == Zasady.Faza.WYGRANA; var nz := z.pl.nazwa; var t := "Pauza"; var i := "%s, wynik %s." % [nz, Profil.nf(z.punkty)] if z.kampania else "Fala %d, wynik %s." % [z.fala, Profil.nf(z.punkty)]; var b := "Leć dalej"
+	pole(0, 0, W, H, Color(0, 0, 0, .32)); var x := x0 + 40; const w := 430.0; var k := g.stan == Widok.Stan.KONIEC; var ok := z.faza == Zasady.Faza.WYGRANA; var nz := z.pl.nazwa; var t := "Pauza"; var i := "%s: %s pkt w tej misji, razem %s." % [nz, Profil.nf(z.punkty), Profil.nf(z.suma())] if z.kampania else "Fala %d, wynik %s." % [z.fala, Profil.nf(z.punkty)]; var b := "Leć dalej"
 	if k and ok:
-		t = "Misja wykonana"; b = "Następna misja" if z.misja < 3 else "Zagraj jeszcze raz"; i = "%s: %s punktów." % [nz, Profil.nf(z.punkty)]
+		t = "Misja wykonana"; b = "Następna misja" if z.misja < 3 else "Zagraj jeszcze raz"; i = "%s: %s punktów, razem masz %s." % [nz, Profil.nf(z.punkty), Profil.nf(z.suma())]
 		for s in g.d.smiglowce: if s.misja == z.misja + 1: i += "\nNowy śmigłowiec: %s." % s.nazwa if s.id in g.pr.zdobyte() else "\n%s: od %s pkt, masz %s." % [s.nazwa, Profil.nf(s.cena), Profil.nf(g.pr.stat.pkt)]
 	elif k:
 		t = "Samolot zniszczony" if z.powod == "samolot" else "Zestrzelony"; b = "Powtórz misję" if z.kampania else "Zagraj jeszcze raz"
@@ -342,7 +342,8 @@ func pasek(x: float, y: float, w: float, v: float, malo: bool) -> void: for i in
 
 func gra(z: Zasady) -> void:
 	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore"); var cel := "%s %d/%d" % [c.tekst, c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else "Fala %d, cele %d/%d" % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else "Fala %d ukończona" % z.fala
-	var dwa := szer(cel, 13.5, false) > 146; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); pisz(X + 14, 13, 90, Profil.nf(z.punkty), 17, ZLOTY, 0, true)
+	var dwa := szer(cel, 13.5, false) > 146; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); var pk := Profil.nf(z.suma() if z.kampania else z.punkty); var pr2 := 17.0; while z.kampania and szer(pk, pr2, true) > 58 and pr2 > 9: pr2 -= .5
+	pisz(X + 13, 13 + (17 - pr2) * .75, 90, pk, pr2, ZLOTY, 0, true)
 	if z.kampania: obraz("i_go", X + 74, 18, 14, 12, Color(KREM, .75)); pisz(X + 90, 15, 20, str(z.zycia), 14, KREM, 0, true); kolo(Vector2(X + 116, 20), 2.6, Color(KREM, .75)); pole(X + 113, 23.5, 6, 7, Color(KREM, .75)); pisz(X + 122, 15, 42, "%d/%d" % [z.ludzie, z.s.miejsca], 14, KREM, 0, true)
 	zegar(Vector2(X + (45 if z.kampania else 84), 63), z.hp / 100, "Pancerz", LIMONKA if z.hp >= 65 else ZLOTY, z.hp < 35); if z.kampania: zegar(Vector2(X + 123, 63), z.paliwo / z.s.bak, "Paliwo", MORSKI, z.paliwo < Zasady.MALO)
 	pisz(X + 9, 102, 154, cel, 13.5, ROZ); if bar: pisz(X + 9, 101 + (33 if dwa else 17), 60, "Samolot" if zl else "Okręt", 12.5); var v := z.samolot.hp / Zasady.PHP if zl else z.okret / 100; pasek(X + 62, 107 + (33 if dwa else 17), 98, v, v < .4)
