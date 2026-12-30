@@ -17,6 +17,21 @@ var punkt := Vector3.ZERO; var polowa := 16.0; var puff_t := 0.0; var fala := 0.
 const KIER := Vector3(.6042, .5196, .6042); const ZOOM := [1.0, 1.32, 1.68]
 
 func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://modele/%s.res" % n); w.material_override = m if m else mat; rodzic.add_child(w); return w
+# samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
+const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
+var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
+func czesc_samolotu(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); return w
+func nowy_samolot() -> Node3D:
+	var k := czesc_samolotu("samolot", zywe); s_podwozie = czesc_samolotu("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
+	for o in SILNIKI: var w := czesc_samolotu("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)
+	for o in LAMPY:
+		var w := MeshInstance3D.new(); var q := SphereMesh.new(); q.radius = .16; q.height = .32; q.radial_segments = 8; q.rings = 4; w.mesh = q; var m := StandardMaterial3D.new(); m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; m.albedo_color = Color(o[1]); w.material_override = m; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; w.position = o[0]; k.add_child(w); s_lampy.append(w)
+	return k
+func ozyw_samolot(p: Zasady.Samolot, dt: float) -> void:
+	var zly := p.st == 6; s_obrot = lerpf(s_obrot, 0.0 if zly or p.st == 0 else 34.0 if p.st >= 3 else 16.0, minf(1, dt * .7)); for w in s_wiatraki: w.rotation.z += s_obrot * dt
+	var u := smoothstep(4.0, 11.0, p.y); s_podwozie.position.y = u * 2.3; s_podwozie.scale = Vector3(1 - u * .35, 1 - u * .55, 1); s_podwozie.visible = u < .98
+	for i in s_lampy.size(): s_lampy[i].visible = not zly and (i < 2 or fmod(g.czas + i * .5, 1.2) < .14)
+	var m := mat_wrak if zly else mat; if samolot.material_override != m: samolot.material_override = m; s_podwozie.material_override = m; for w in s_wiatraki: w.material_override = m
 static func jest(n: String) -> bool: return ResourceLoader.exists("res://modele/%s.res" % n)
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
@@ -59,7 +74,7 @@ func zacznij(nr: int, zapis = null) -> void: # nr -1 to tryb Fale
 	czysc(); pokaz_swiat(maxi(0, nr)); g = Zasady.new(d, pr, nr, int(Time.get_unix_time_from_system() * 1000) % 1000003, zapis); stan = Stan.GRA; wejscie = 1e9; punkt = Vector3(g.x, 4, g.z); ekran.zamknij()
 	if g.pl.ma_wlaz and nr >= 0:
 		wlaz = siatka("wlaz%d" % nr, zywe); wlaz.position = Vector3(g.pl.wlaz.x, 0, g.pl.wlaz.y); drzwi = []; for i in 2: var q := siatka("drzwi%d" % nr, wlaz); q.position = g.pl.drzwi[i]; q.rotation.y = PI * i; drzwi.append(q)
-	if g.samolot: samolot = siatka("jumbo", zywe)
+	if g.samolot: samolot = nowy_samolot()
 	swiatlo("day" if nr < 0 else "noon", 1); zdarzenia()
 	if zapis: if g.stoi: banerek("Zapis %d" % (pr.slot + 1), "Leć dalej")
 	if zapis: if not g.stoi: stan = Stan.PAUZA
@@ -239,7 +254,7 @@ func ustaw(dt: float) -> void:
 		else: m.korzen.rotation.y = w.yaw
 	for k in modele.keys(): if not sw.has(k): modele[k].korzen.queue_free(); modele.erase(k)
 	if wlaz: for q in drzwi: q.scale.x = maxf(.04, 1 - g.wlaz * .96)
-	if samolot: var p := g.samolot; samolot.visible = p.st != 7; samolot.position = Vector3(p.x, p.y, p.z); samolot.rotation = Vector3(-p.pitch, p.yaw, 0)
+	if samolot: var p := g.samolot; samolot.visible = p.st != 7; samolot.position = Vector3(p.x, p.y, p.z); samolot.rotation = Vector3(-p.pitch, p.yaw, 0); ozyw_samolot(p, dt)
 	var sa := {}
 	for i in g.rzeczy:
 		sa[i.id] = 1; if not rzeczy.has(i.id): rzeczy[i.id] = siatka("i_" + i.rodzaj, zywe)

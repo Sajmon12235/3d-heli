@@ -21,7 +21,7 @@ const TN := [["Tak", 1], ["Nie", 0]]
 static func guzik(n: String, r: float) -> Guzik: var b := Guzik.new(); b.id = n; b.r = r; return b
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT); mouse_filter = Control.MOUSE_FILTER_IGNORE; texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS; tekst.base_font = load("res://czcionki/SairaSemiCondensed-Bold.ttf")
-	for n in ["logo", "tytul", "tytul2", "plyta", "plyta_nowa", "czerwony", "glowny", "panel", "kafel", "drazek", "galka", "p_ogien", "p_lekkie", "p_ciezkie", "p_flary", "p_atak", "i_go", "i_mNew", "i_mMis", "i_mLoad", "i_mSave", "i_mWave", "i_mOpt", "i_mHelp", "i_mUpd", "i_mLobby", "i_mapa", "i_dzwiek", "i_pauza"]: ob[n] = load("res://ekran/%s.%s" % [n, "webp" if n == "logo" else "png"])
+	for n in ["logo", "tytul", "plyta", "plyta_nowa", "czerwony", "glowny", "panel", "kafel", "drazek", "galka", "p_ogien", "p_lekkie", "p_ciezkie", "p_flary", "p_atak", "i_go", "i_mNew", "i_mMis", "i_mLoad", "i_mSave", "i_mWave", "i_mOpt", "i_mHelp", "i_mUpd", "i_mLobby", "i_mapa", "i_dzwiek", "i_pauza"]: ob[n] = load("res://ekran/%s.%s" % [n, "webp" if n == "logo" else "png"])
 	ogien = guzik("p_ogien", 49); lekkie = guzik("p_lekkie", 37); ciezkie = guzik("p_ciezkie", 34); flary = guzik("p_flary", 37); atak = guzik("p_atak", 32); pady = [ogien, lekkie, ciezkie, flary, atak]
 	akt = Aktualizacja.new(); add_child(akt); plotno = Control.new(); plotno.clip_contents = true; plotno.mouse_filter = Control.MOUSE_FILTER_IGNORE; plotno.visible = false; plotno.draw.connect(rysuj_mape); add_child(plotno)
 	przewijak = ScrollContainer.new(); przewijak.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED; przewijak.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER; przewijak.visible = false; add_child(przewijak); tresc = RichTextLabel.new(); tresc.bbcode_enabled = true; tresc.fit_content = true; tresc.scroll_active = false; tresc.size_flags_horizontal = Control.SIZE_EXPAND_FILL; tresc.mouse_filter = Control.MOUSE_FILTER_PASS; przewijak.add_child(tresc)
@@ -29,8 +29,15 @@ func _ready() -> void:
 func uklad() -> void:
 	var v := get_viewport_rect().size; S = v.y / H; tekst.spacing_bottom = -roundi(4.5 * S); W = v.x / S; x0 = 0; x1 = W
 	if OS.has_feature("mobile"): var a := DisplayServer.get_display_safe_area(); var o := Vector2(DisplayServer.window_get_size()); if a.size.x > 0 and o.x > 0: x0 = maxf(0, a.position.x) / o.x * W; x1 = W - maxf(0, o.x - a.end.x) / o.x * W
+	if OS.has_feature("mobile"): wyciecia = DisplayServer.get_display_cutouts()
 	var P := {ogien: Vector2(65, 61), lekkie: Vector2(157, 53), ciezkie: Vector2(136, 130), flary: Vector2(65, 153), atak: Vector2(132, 201)}
 	for b in P: b.c = Vector2(x1 - P[b].x if g.pr.opcje.lewy else x0 + P[b].x, H - P[b].y)
+
+# lewy brzeg na wysokościach od–do: sama krawędź ekranu, chyba że właśnie tam jest wycięcie na aparat
+var wyciecia: Array = []
+func lewa(od: float, do_: float) -> float:
+	var x := 0.0; for r in wyciecia: if r.position.y / S < do_ and r.end.y / S > od and r.end.x / S < W / 4: x = maxf(x, r.end.x / S)
+	return x
 
 # ---------- dotyk ----------
 func w_grze() -> bool: return okno == "" and g.g != null and g.stan == Widok.Stan.GRA and g.g.faza == Zasady.Faza.GRA
@@ -191,7 +198,7 @@ func logo() -> void:
 # ---------- lobby i przerwy ----------
 func menu() -> void:
 	var t := g.wejscie - .5; var pr := g.pr; if t < 3.7: return
-	var u := clampf((t - 3.7) / .45, 0, 1); var k := 1 + .5 * pow(1 - u, 3); var X := x0; draw_set_transform(Vector2(X + 250, 40) * S * (1 - k), 0, Vector2(k, k)); obraz("tytul", X, 0, 496, 90, Color(1, 1, 1, u)); obraz("tytul2", X + 498, 0, 70, 90, Color(1, 1, 1, u)); draw_set_transform(Vector2.ZERO)
+	var u := clampf((t - 3.7) / .45, 0, 1); var k := 1 + .5 * pow(1 - u, 3); var X := x0; draw_set_transform(Vector2(X + 250, 40) * S * (1 - k), 0, Vector2(k, k)); obraz("tytul", X, 0, 496, 90, Color(1, 1, 1, u)); draw_set_transform(Vector2.ZERO)
 	if t < 4.4: return
 	var e := 1 - pow(1 - clampf((t - 4.4) / .6, 0, 1), 3); var x := x0 + 40 - 460 * (1 - e); const w := 374.0; var slot = pr.sloty[pr.slot]; var any := pr.sloty.any(func(q): return q != null); var bieg = pr.bieg(pr.slot)
 	if slot: pisz(x, 102, w, "Zapis %d: %s pkt" % [pr.slot + 1, Profil.nf(pr.stat.pkt)], 14)
@@ -332,7 +339,7 @@ func zegar(c: Vector2, v: float, n: String, k: Color, malo: bool) -> void:
 func pasek(x: float, y: float, w: float, v: float, malo: bool) -> void: for i in 10: pole(x + i * w / 10, y, w / 10 - 1.5, 9, (CZERWONY if malo else ZLOTY) if v * 10 > i else Color(1, 1, 1, .13))
 
 func gra(z: Zasady) -> void:
-	var X := x0 + 14; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore"); var cel := "%s %d/%d" % [c.tekst, c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else "Fala %d, cele %d/%d" % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else "Fala %d ukończona" % z.fala
+	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore"); var cel := "%s %d/%d" % [c.tekst, c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else "Fala %d, cele %d/%d" % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else "Fala %d ukończona" % z.fala
 	var dwa := szer(cel, 13.5, false) > 146; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); pisz(X + 14, 13, 90, Profil.nf(z.punkty), 17, ZLOTY, 0, true)
 	if z.kampania: obraz("i_go", X + 74, 18, 14, 12, Color(KREM, .75)); pisz(X + 90, 15, 20, str(z.zycia), 14, KREM, 0, true); kolo(Vector2(X + 116, 20), 2.6, Color(KREM, .75)); pole(X + 113, 23.5, 6, 7, Color(KREM, .75)); pisz(X + 122, 15, 42, "%d/%d" % [z.ludzie, z.s.miejsca], 14, KREM, 0, true)
 	zegar(Vector2(X + (45 if z.kampania else 84), 63), z.hp / 100, "Pancerz", LIMONKA if z.hp >= 65 else ZLOTY, z.hp < 35); if z.kampania: zegar(Vector2(X + 123, 63), z.paliwo / z.s.bak, "Paliwo", MORSKI, z.paliwo < Zasady.MALO)
@@ -351,7 +358,7 @@ func gra(z: Zasady) -> void:
 	var t := z.ostrzezenie(); if t: var w := szer(t, 17, false) + 30; pole((W - w) / 2, 72, w, 32, CZERWONY if t != "Wciągam…" else Color(.12, .45, .42, .95)); srodkiem((W - w) / 2, 72, w, 32, t, 17)
 	var bs := boss(z); var b := z.braki(); if b.size() and (t == "" or t == "Wciągam…"): var y := H - 62 - (40 if bs else 0); pole(W / 2 - 148, y, 296, 50, Color(.72, .15, .08, .93)); srodkiem(W / 2 - 146, y + 2, 292, 24, b[0], 17.5, KREM, true); srodkiem(W / 2 - 146, y + 25, 292, 22, b[1], 13.5)
 	obsluga(z); if g.stan != Widok.Stan.GRA or okno: return
-	var d0 := srodek if drazek >= 0 else Vector2(x0 + 88 if g.pr.opcje.lewy else x1 - 88, H - 80); obraz("drazek", d0.x - 66, d0.y - 66, 132, 132); var gk := d0 + wych * 50; obraz("galka", gk.x - 33, gk.y - 33, 66, 66)
+	var d0 := srodek if drazek >= 0 else Vector2(lewa(210, H) + 72 if g.pr.opcje.lewy else x1 - 88, H - 76); obraz("drazek", d0.x - 66, d0.y - 66, 132, 132); var gk := d0 + wych * 50; obraz("galka", gk.x - 33, gk.y - 33, 66, 66)
 	pad(ogien, str(int(z.amunicja)) if z.kampania else "Działko" if z.s.dzialko else "Karabiny", z.amunicja >= 1); pad(lekkie, str(int(z.lekkie)), z.lekkie >= 1); if z.s.ciezkie: pad(ciezkie, str(int(z.ciezkie)), z.ciezkie >= 1)
 	pad(flary, "%d s" % ceili(z.cd_flar) if z.cd_flar > 0 else "Flary", z.cd_flar <= 0); if z.kampania: pad(atak, "2000", z.atak_gotowy())
 func pad(b: Guzik, t: String, ok: bool) -> void: var on := b.palec >= 0; var r := b.r * (.95 if on else 1.0) + 8; obraz(b.id, b.c.x - r, b.c.y - r, r * 2, r * 2, Color(1.3, 1.3, 1.3) if on else Color.WHITE if ok else Color(.55, .55, .55, .9)); srodkiem(b.c.x - b.r, b.c.y + b.r * .2, b.r * 2, b.r * .5, t, clampf(b.r * .36, 11.5, 16.5) - (2 if t.length() > 6 else 0), KREM if ok else Color(KREM, .6), true)

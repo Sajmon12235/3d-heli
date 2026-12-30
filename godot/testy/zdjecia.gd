@@ -38,7 +38,7 @@ func ekrany() -> void:
 	g.ekran.mapa(0); await krok(3); await zdjecie("15_mapa_w_locie"); g.wstecz(); g.g.paliwo = 20; await krok(30); await zdjecie("16_paliwo"); przenies(14, 153.8); g.g.hp = 60; var n := 0; while g.g.obsluga < 1 and n < 900: n += 1; await krok(1)
 	await zdjecie("17_obsluga"); n = 0; while g.g.faza != Zasady.Faza.WYBOR and n < 1500: n += 1; await krok(1)
 	await krok(20); await zdjecie("18_wybor"); g.wstecz(); await krok(5); g.zapisz_misje(); var ile := g.g.wrogowie.size(); g.menu(); await krok(30); await zdjecie("19_lobby_zapis"); g.wczytaj(0); await krok(2); print("wczytano: wrogowie ", ile, " -> ", g.g.wrogowie.size(), ", okręt ", g.g.okret); g.menu()
-	g.ekran.akt.stan = "nowa"; g.ekran.akt.dane = {"nazwa": "1.1", "opis": "1.1: Nowa rzecz w grze. Druga zmiana opisana całym zdaniem.\n1.0: Stare."}; await krok(20); await zdjecie("20_nowa_wersja"); g.ekran.aktualizuj(); await krok(2); await zdjecie("21_zmiany"); g.ekran.zamknij(); g.ekran.akt.stan = "nic"
+	g.ekran.akt.stan = "nowa"; g.ekran.akt.dane = {"nazwa": "9.9", "opis": "9.9: Nowa rzecz w grze. Druga zmiana opisana całym zdaniem.\n1.0: Stare."}; await krok(20); await zdjecie("20_nowa_wersja"); g.ekran.aktualizuj(); await krok(2); await zdjecie("21_zmiany"); g.ekran.zamknij(); g.ekran.akt.stan = "nic"
 
 func misje() -> void:
 	g.stan = Widok.Stan.MENU; g.pr.opcje.zapis = "reczny"

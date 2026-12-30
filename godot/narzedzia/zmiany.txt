@@ -1,1 +1,2 @@
 1.0: Cała gra na silniku Godot: cztery misje z bossami, tryb fal, kampania z trzema zapisami, odblokowywanie śmigłowców, atak rakietowy z okrętu, mapa i opcje.
+1.1: Gra nazywa się teraz Heli Attack. Nowy samolot w misji Air Force Down: gładki kadłub, wygięte skrzydła, obracające się silniki, chowane podwozie i światła. Wyświetlacz z danymi i lewy drążek są bliżej lewej krawędzi ekranu.

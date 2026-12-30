@@ -1,17 +1,41 @@
-name: Heli Attack 2 (Godot)
+name: Heli Attack
+# Klucz podpisu APK leży w pamięci podręcznej gałęzi `godot` i tylko tam jest widoczny. Bez niego nowej wersji nie da się
+# zainstalować na starszej. Dlatego zmiana w `main` uruchamia budowanie na gałęzi `godot`, a kod i tak pochodzi z `main`.
 on:
   push:
-    branches: [godot]
+    branches: [main]
     paths: ['godot/**', '.github/workflows/godot.yml']
+  schedule:
+    - cron: '17 5 */3 * *' # GitHub kasuje nieużywaną pamięć podręczną po 7 dniach, więc co 3 dni klucz jest odczytywany
+  workflow_dispatch:
+    inputs:
+      kod: { description: Co zbudować, default: main }
+      tylko_klucz: { description: Tylko odczytać klucz, type: boolean, default: false }
 permissions:
   contents: write
 env:
   WERSJA: 4.7.2-stable
 jobs:
+  uruchom:
+    if: github.ref != 'refs/heads/godot'
+    runs-on: ubuntu-latest
+    permissions: { actions: write }
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run godot.yml -R "$GITHUB_REPOSITORY" --ref godot -f kod=$GITHUB_SHA -f tylko_klucz=${{ github.event_name == 'schedule' }}
+  klucz:
+    if: github.ref == 'refs/heads/godot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with: { path: ~/klucz, key: klucz-heli-attack-2, fail-on-cache-miss: true }
   apk:
+    needs: klucz
+    if: "!inputs.tylko_klucz"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.kod }}" }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - name: Godot i szablony (z sumą kontrolną)
@@ -22,10 +46,8 @@ jobs:
           unzip -q Godot_v${WERSJA}_linux.x86_64.zip; sudo mv Godot_v${WERSJA}_linux.x86_64 /usr/local/bin/godot
           T=~/.local/share/godot/export_templates/${WERSJA/-/.}; mkdir -p $T ~/.config/godot; unzip -qj Godot_v${WERSJA}_export_templates.tpz 'templates/android_*.apk' templates/version.txt -d $T
           printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.config/godot/editor_settings-4.7.tres
-      # Klucz podpisu zostaje w pamięci podręcznej, żeby nowa wersja dała się zainstalować na starszej
-      - uses: actions/cache@v4
-        with: { path: ~/klucz, key: klucz-heli-attack-2 }
-      - run: mkdir -p ~/klucz; [ -f ~/klucz/heli.jks ] || keytool -genkeypair -keystore ~/klucz/heli.jks -storepass heliattack -keypass heliattack -alias heli -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Heli Attack 2"
+      - uses: actions/cache/restore@v4
+        with: { path: ~/klucz, key: klucz-heli-attack-2, fail-on-cache-miss: true }
       - run: godot --headless --path godot --import
       - run: godot --headless --path godot -s testy/automat.gd | tee gra.txt; ! grep -qE 'PRZEGRANA|ERROR|GRA ' gra.txt; test $(grep -c WYGRANA gra.txt) = 4
       - name: APK
@@ -38,8 +60,13 @@ jobs:
       - name: Wydanie
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          read -r _ NAZWA _ < godot/dane/wersja.txt; T="Heli Attack 2, wersja $NAZWA"; N="Gra na Androida 8.0 lub nowszego, telefony 64-bitowe. Plik gra.pck i wersja.json pobiera sama gra, gdy sprawdza aktualizacje."
-          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --prerelease --target godot --title "$T" --notes "$N"
-          gh release edit heli-attack-2 --title "$T" --notes "$N"
+          read -r _ NAZWA _ < godot/dane/wersja.txt; T="Heli Attack $NAZWA"; N="Gra na Androida 8.0 lub nowszego, telefony 64-bitowe. Plik gra.pck i wersja.json pobiera sama gra, gdy sprawdza aktualizacje."
+          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --target main --title "$T" --notes "$N"
+          gh release edit heli-attack-2 --title "$T" --notes "$N" --prerelease=false --latest
           # wersja.json na końcu: gra widzi nową wersję dopiero, gdy pliki są już na miejscu
           gh release upload heli-attack-2 heli-attack-2.apk gra.pck --clobber; gh release upload heli-attack-2 wersja.json --clobber
+          # dawny odnośnik (wydanie apk) też prowadzi do tej gry; ostatnia wersja w Three.js zostaje obok pod inną nazwą
+          if gh release view apk >/dev/null 2>&1; then
+            if ! gh release view apk --json assets -q '.assets[].name' | grep -qx stara-9.9.apk; then gh release download apk -p 3d-heli.apk -O stara-9.9.apk; gh release upload apk stara-9.9.apk; fi
+            cp heli-attack-2.apk 3d-heli.apk; gh release upload apk 3d-heli.apk --clobber; gh release edit apk --title "Heli Attack (dawny odnośnik)" --notes "Plik 3d-heli.apk to aktualna gra, ta sama co w wydaniu heli-attack-2. Plik stara-9.9.apk to ostatnia wersja sprzed przejścia na Godota."
+          fi
