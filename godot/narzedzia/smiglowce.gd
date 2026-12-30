@@ -171,46 +171,70 @@ func cobra() -> void:
 	cobra_kadlub(); zapisz("h_cobra")
 	piasta(.17, "3a372f"); klocek(Vector3(0, .0, 0), Vector3(1.3, .13, .24), "3a372f"); klocek(Vector3(0, .13, 0), Vector3(.14, .1, .9), "3a372f"); lopaty(2, 4.28, .54, .5, .04, PIASEK, .66); zapisz("h_cobra_r"); smiglo(2, .88, .24); zapisz("h_cobra_t"); cobra_dzialko(Vector3.ZERO); zapisz("h_cobra_g")
 
-# ---------- Apache: szeroki, płaskie szyby, gondole silników po bokach, radar nad wirnikiem, koła ----------
+# ---------- Apache: AH-64D według zdjęcia: ciemna oliwka, płaskie szyby w dwóch stopniach, płaski radar nad wirnikiem, skrzynie po bokach ----------
 func ah64() -> void:
-	const A := "6f6048"; const B := "574b33"; const C := "887860"
-	var T := [[3.16, -.16, .16, .13, .13, 2.4], [3.08, -.16, .26, .2, .22, 2.6], [2.75, -.1, .5, .4, .42, 3], [2.0, -.04, .66, .54, .56, 3.4], [1.3, .0, .76, .62, .64, 3.6], [.2, .05, .82, .72, .7, 3.6], [-.8, .1, .8, .74, .68, 3.4], [-1.5, .18, .66, .64, .56, 3], [-2.1, .27, .48, .46, .4, 2.6], [-2.8, .33, .36, .34, .3, 2.3], [-4.2, .42, .24, .24, .22, 2.1], [-5.6, .5, .16, .17, .16, 2], [-5.95, .52, .08, .08, .08, 2]]
-	bryla(T, func(_z, st): return B if st < -40 else A)
-	# boczne komory awioniki z klapami
-	var E := [[2.35, .0, .1, .12, .12, 2.4], [2.05, .0, .24, .24, .25, 3.2], [.7, .0, .26, .27, .28, 3.4], [.1, .0, .2, .24, .24, 3], [-.4, .0, .06, .08, .08, 2]]
+	const A := "4b4a3a"; const B := "36352a"; const C := "5f5d48"; const SZEW := "313026"; const CZ := "22221e"; const MET := "4a4a44"
+	var T := [[3.12, -.12, .2, .2, .22, 3], [3.0, -.12, .36, .3, .34, 3.4], [2.7, -.08, .5, .42, .48, 4], [1.9, -.03, .62, .5, .6, 4.4], [1.0, .0, .7, .54, .68, 4.6], [.0, .03, .74, .64, .72, 4.6], [-.8, .08, .74, .8, .7, 4.4], [-1.5, .18, .62, .72, .58, 3.6], [-2.1, .3, .46, .5, .44, 3], [-2.8, .36, .34, .36, .32, 2.6], [-4.2, .44, .25, .25, .23, 2.3], [-5.6, .52, .17, .18, .17, 2.1], [-5.95, .54, .08, .09, .09, 2]]
+	bryla(T, func(_z, st): return B if st < -50 else A)
+	for z in [-2.35, -3.3, -4.5]: naklejka(T, z, z - .03, -90, 90, SZEW, .006)
+	naklejka(T, -2.5, -3.1, -14, 22, SZEW, .006); naklejka(T, -2.53, -3.07, -12, 20, A, .011); napis_bok(T, "SG-TECH", -3.92, 4, .19, "1c1c17"); rura([Vector3(0, .82, -2.3), Vector3(0, .74, -4.9)], .07, A)
+	# długie skrzynie awioniki po bokach, od nosa po skrzydło
+	var E := [[2.78, .02, .12, .14, .16, 4], [2.6, .0, .24, .25, .28, 5], [1.6, .0, .29, .29, .33, 6], [.1, .0, .29, .29, .33, 6], [-.55, .02, .24, .24, .28, 5], [-.85, .06, .06, .1, .1, 3]]
 	for s in [1, -1]:
-		var o := Vector3(s * .66, -.27, 0); bryla(E, A, o); for z in [1.9, 1.4, .9]: naklejka(E, z, z - .42, -20, 34, C, .008, o, [s]); naklejka(E, z - .03, z - .39, -17, 31, A, .013, o, [s])
-	# kabina z płaskich szyb, w dwóch stopniach
-	var K := [[2.62, .3, .3, .06, .1, 3], [2.4, .32, .42, .24, .2, 3.6], [2.0, .4, .5, .58, .3, 4.4], [1.5, .44, .54, .72, .3, 4.6], [1.3, .46, .55, .78, .3, 4.6], [.95, .5, .57, 1.06, .3, 4.6], [.65, .52, .57, 1.14, .3, 4.6], [.0, .54, .55, 1.12, .3, 4.4], [-.35, .54, .48, .9, .3, 3.6], [-.5, .54, .3, .7, .3, 3]]
-	bryla(K, A); szyba(K, 2.52, 1.96, func(u): return lerpf(30, 47, u), 86.5); szyba(K, 2.3, 1.3, func(u): return lerpf(14, 0, minf(u * 2, 1)), 41); szyba(K, 1.24, .92, 52, 86.5); szyba(K, 1.16, .06, 0, 41)
-	# grzbiet i silniki
-	var S := [[.0, .9, .2, .3, .2, 2.6], [-.25, .94, .44, .62, .3, 3], [-.9, .94, .46, .66, .3, 3], [-1.6, .86, .36, .44, .3, 2.6], [-2.3, .7, .14, .16, .14, 2.2]]
-	bryla(S, func(_z, st): return A if st < 50 else B)
-	var N := [[.42, .0, .26, .25, .25, 2.2], [.25, .0, .34, .33, .33, 2.5], [-.3, .0, .39, .39, .38, 2.8], [-1.1, .0, .38, .38, .37, 2.8], [-1.55, .02, .3, .3, .3, 2.4], [-1.7, .02, .26, .26, .26, 2.2]]
+		var o := Vector3(s * .66, -.2, 0); bryla(E, func(_z, st): return B if st < -50 else C if st > 45 else A, o)
+		for q in [[2.42, 1.78], [1.7, 1.0], [.92, .3]]: naklejka(E, q[0], q[1], -34, 34, SZEW, .006, o, [s]); naklejka(E, q[0] - .03, q[1] + .03, -31, 31, A, .012, o, [s])
+		for i in 3: naklejka(E, .1 - i * .12, .03 - i * .12, -20, 20, CZ, .012, o, [s])
+	# kabina z płaskich tafli: strzelec z przodu niżej, pilot za nim wyżej
+	var S0 := Vector3(.34, .34, 2.66); var S2 := Vector3(.62, .46, 1.4); var S3 := Vector3(.64, .52, .3); var S4 := Vector3(.6, .6, -.3)
+	var T1 := Vector3(.38, .98, 2.02); var T2 := Vector3(.44, 1.06, 1.4); var T3 := Vector3(.43, 1.5, .98); var T4 := Vector3(.44, 1.58, .3); var T5 := Vector3(.44, 1.58, -.3); var L := Vector3(-1, 1, 1)
+	tafla([S0, S0 * L, T1 * L, T1], Vector3(0, .6, 1), .045, A); tafla([T1, T1 * L, T2 * L, T2], Vector3.UP, .045, A); tafla([T2, T2 * L, T3 * L, T3], Vector3(0, .6, 1), .05, A); sciana([T3, T3 * L, T4 * L, T4], A, Vector3.UP); sciana([T4, T4 * L, T5 * L, T5], A, Vector3.UP); sciana([S0, S0 * L, S0 * L - Vector3(0, .3, -.05), S0 - Vector3(0, .3, -.05)], A, Vector3.BACK)
 	for s in [1, -1]:
-		var o := Vector3(s * 1.0, .86, 0); bryla(N, A, o); toczone([[.06, .2, C], [.05, .26, C], [-.06, .28, C]], o + Vector3(0, 0, .42), 16); toczone([[.1, .001, "8a9094"], [.0, .1, "8a9094"], [.02, .12, CZERN], [.0, .22, CZERN]], o + Vector3(0, 0, .43), 14)
-		naklejka(N, -.2, -.95, -26, 26, C, .008, o, [s]); naklejka(N, -.24, -.91, -23, 23, A, .013, o, [s]); for z in [-1.05, -1.18, -1.31]: naklejka(N, z, z - .07, -20, 24, "2b251b", .012, o, [s])
-		tf = Transform3D(Basis(Vector3.UP, -s * .2), o + Vector3(0, .02, -1.66)); toczone([[.05, .25, B], [-.12, .27, B], [-.46, .22, B], [-.5, .17, CZERN], [-.3, .15, CZERN], [-.3, .001, CZERN]], Vector3.ZERO, 14, Vector3(1.05, .85, 1)); tf = Transform3D.IDENTITY; klocek(Vector3(s * .62, .82, -.6), Vector3(.4, .5, 1.3), A)
-	# maszt z radarem ponad wirnikiem
-	maszt(Vector3(0, 2.19, -.423), 1.6, .1, B); pion([[2.9, .001, C], [2.88, .24, C], [2.8, .4, C], [2.7, .46, "9a8a70"], [2.6, .44, C], [2.5, .3, B], [2.44, .12, B], [2.2, .09, STALOWY]], Vector3(0, 0, -.423), 22)
-	# ogon: statecznik pionowy, płyta pozioma, kółko
-	pletwa([[.45, -4.85, 1.25, .13], [.9, -5.25, .98, .13], [1.6, -5.7, .72, .1], [2.24, -6.05, .55, .07], [2.32, -6.12, .42, .05]], func(i, j, _g): return B if j > 6 or i == 3 else A); poziomy([[0, .5, -5.55, .6, .07], [.8, .5, -5.56, .58, .06], [1.55, .5, -5.62, .46, .04]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A)
-	pret(Vector3(.03, 1.64, -6.0), Vector3(.2, 1.645, -6.016), .09, "3a3f41"); kula(Vector3(0, 2.36, -6.35), .045, "ffffff", 6); naklejka(T, -3.2, -3.34, -90, 90, PIASEK, .006); naklejka(T, -4.6, -5.3, -20, 40, C, .01)
-	# skrzydła: zasobniki rakiet i ciężkie rakiety po cztery na belce
+		var m := Vector3(s, 1, 1); var k := Vector3(s, .2, 0); tafla([S0 * m, S2 * m, T2 * m, T1 * m], k, .05, A); tafla([S2 * m, S3 * m, T4 * m, T3 * m], k, .055, A); latka([[S2 * m, T3 * m, T2 * m, A]], k); sciana([S3 * m, S4 * m, T5 * m, T4 * m], A, k)
+		for q in [[S0, S2], [S2, S3], [S3, S4]]: sciana([q[0] * m, q[1] * m, q[1] * m - Vector3(0, .3, 0), q[0] * m - Vector3(0, .3, 0)], A, Vector3(s, 0, 0))
+		for q in [[S0, T1], [T1, T2], [T2, T3], [T3, T4], [S2, T2]]: pret(q[0] * m, q[1] * m, .024, B, 5)
+	for q in [T1, T2, T3]: pret(q, q * L, .024, B, 5)
+	pret(Vector3(0, .98, 2.02), Vector3(0, .36, 2.68), .014, B, 4)
+	# kanciasta obudowa przekładni
+	var P := [[-.15, 1.0, .4, .6, .4, 4], [-.3, 1.0, .5, .68, .45, 5], [-1.0, 1.0, .52, .68, .5, 5], [-1.5, .92, .44, .54, .46, 4], [-2.1, .78, .3, .3, .34, 3], [-2.6, .7, .1, .1, .12, 2]]
+	bryla(P, func(_z, st): return A if st < 60 else B); naklejka(P, -.5, -.95, 4, 34, SZEW, .006); naklejka(P, -.53, -.92, 6, 32, C, .012); klocek(Vector3(0, 1.72, -1.05), Vector3(.34, .16, .5), B); for s in [1, -1]: klocek(Vector3(s * .3, 1.74, -.75), Vector3(.12, .24, .16), CZ)
+	# silniki: okrągłe gondole z ciemnym wlotem i skrzynkowym wydechem
+	var N := [[.34, .0, .27, .27, .27, 2], [.22, .0, .34, .34, .34, 2], [-.2, .0, .39, .39, .39, 2.1], [-1.1, .0, .39, .39, .39, 2.1], [-1.5, .0, .33, .33, .33, 2.2], [-1.7, .0, .28, .28, .28, 2.3]]
 	for s in [1, -1]:
-		plat([[Vector3(s * .6, .1, .62), 1.05, .17, Vector3.UP], [Vector3(s * 2.66, .06, .42), .82, .1, Vector3.UP]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A, 1.0)
-		klocek(Vector3(s * 1.5, -.08, .1), Vector3(.1, .22, .7), CZERN); zasobnik(Vector3(s * 1.5, -.36, .16), .25, 1.45, B, "e8402a")
-		klocek(Vector3(s * 2.3, -.08, .1), Vector3(.1, .24, .6), CZERN); klocek(Vector3(s * 2.3, -.3, .1), Vector3(.52, .05, .9), "33362f"); klocek(Vector3(s * 2.3, -.34, .1), Vector3(.05, .3, .9), "33362f")
-		for a in [-.19, .19]: for b in [-.18, -.5]: pocisk(Vector3(s * 2.3 + a, b, .14), .095, 1.35, "33372f", "e9b44a")
-	swiatla(2.7, .07, .1)
-	# wieżyczka czujników na nosie: kula nocna u góry, dzienna pod nią
-	toczone([[.22, .001, "2c2822"], [.18, .13, "2c2822"], [-.06, .15, "2c2822"], [-.1, .001, "2c2822"]], Vector3(0, .14, 3.12), 14); toczone([[.01, .001, "39708c"], [.0, .08, "39708c"]], Vector3(0, .14, 3.35), 10); pion([[.17, .16, "332e27"], [.13, .24, "332e27"], [-.13, .24, "332e27"], [-.2, .15, "332e27"], [-.2, .001, "332e27"]], Vector3(0, -.22, 3.16), 16)
-	for s in [1, -1]: klocek(Vector3(s * .13, -.2, 3.38), Vector3(.15, .2, .06), "39708c" if s > 0 else "8c4a30")
-	for s in [1, -1]: pret(Vector3(s * .62, -.4, 1.5), Vector3(s * .98, -.84, .92), .085, B); pret(Vector3(s * .78, -.2, .9), Vector3(s * .98, -.84, .92), .05, "b9bfc3"); kolo(Vector3(s * 1.06, DOL + .25, .9), .25, .18)
-	pret(Vector3(0, .36, -5.4), Vector3(0, -.84, -5.72), .06, B); pret(Vector3(0, .4, -5.75), Vector3(0, -.5, -5.62), .035, STALOWY); kolo(Vector3(0, DOL + .17, -5.75), .17, .13)
-	antena(Vector3(0, .7, -2.7), .3, B); antena(Vector3(0, -.58, -.6), -.2, CZERN); rura([Vector3(.3, 1.1, 1.62), Vector3(.3, 1.35, 1.7)], .025, CZERN, 5); pret(Vector3(0, 1.62, .4), Vector3(0, 1.86, .5), .03, CZERN)
-	zapisz("h_ah64"); piasta(.27, B); lopaty(4, 4.28, .36, .22, .2, PIASEK, .52); zapisz("h_ah64_r"); smiglo(4, .86, .15, [0.0, PI * .36, PI, PI * 1.36]); zapisz("h_ah64_t")
-	pion([[.08, .2, "2c2822"], [-.06, .2, "2c2822"], [-.1, .12, "2c2822"]], Vector3.ZERO, 12); klocek(Vector3(0, -.05, .1), Vector3(.24, .2, .6), "2b2f31"); klocek(Vector3(0, .06, -.05), Vector3(.16, .1, .5), "4a4e4e"); toczone([[1.62, .02, CZERN], [1.62, .075, "2b2f31"], [1.45, .075, "2b2f31"], [1.42, .045, STALOWY], [.7, .05, STALOWY], [.68, .08, "2b2f31"], [.3, .09, "2b2f31"]], Vector3(0, -.05, 0), 12); zapisz("h_ah64_g")
+		var o := Vector3(s * .98, .88, 0); bryla(N, A, o); toczone([[.05, .19, C], [.05, .26, C], [-.05, .285, C]], o + Vector3(0, 0, .34), 18); toczone([[.06, .001, MET], [-.02, .1, MET], [.02, .11, "0f0f0d"], [.02, .2, "0f0f0d"]], o + Vector3(0, 0, .345), 16)
+		for z in [-.05, -.9]: naklejka(N, z, z - .03, -90, 90, SZEW, .006, o)
+		naklejka(N, -.2, -.8, -20, 30, SZEW, .006, o, [s]); naklejka(N, -.23, -.77, -18, 28, A, .012, o, [s]); klocek(Vector3(s * .62, .86, -.7), Vector3(.4, .5, 1.3), A)
+		for i in 3: tf = Transform3D(Basis(Vector3.UP, -s * .42), o + Vector3(s * (.12 - i * .16), 0, -1.72 - i * .02)); klocek(Vector3(0, 0, -.08), Vector3(.15, .46, .5), B); klocek(Vector3(0, 0, -.34), Vector3(.1, .38, .02), "0f0f0d")
+		tf = Transform3D.IDENTITY; toczone([[.5, .001, CZ], [.5, .09, MET], [.4, .1, B], [-1.5, .1, B], [-1.6, .06, CZ], [-1.6, .001, CZ]], Vector3(s * .98, .4, 0), 12) # rura wzdłuż burty
+	# wysoki maszt z rozbudowaną głowicą i płaskim radarem
+	maszt(Vector3(0, 2.19, -.423), 1.62, .12, B); pion([[2.98, .001, A], [2.97, .3, A], [2.93, .46, A], [2.86, .55, A], [2.77, .58, "444334"], [2.68, .55, B], [2.61, .46, B], [2.57, .3, B], [2.55, .15, MET], [2.5, .13, CZ], [2.44, .2, CZ], [2.4, .2, MET], [2.38, .12, MET], [2.2, .11, MET]], Vector3(0, 0, -.423), 28)
+	# ogon: szeroki statecznik, długa antena, ruchoma płyta pozioma nisko
+	pletwa([[.45, -4.72, 1.35, .15], [.9, -5.1, 1.1, .15], [1.6, -5.55, .88, .12], [2.24, -5.95, .7, .09], [2.34, -6.04, .55, .06]], func(i, j, _g): return SZEW if j == 6 else B if j > 6 or i == 3 else A); napis_bok([[-4, 1.15, .152, .1, .1, 2], [-7, 1.15, .152, .1, .1, 2]], "07", -5.72, 0, .26, "1c1c17"); poziomy([[0, .36, -5.35, .8, .08], [.8, .36, -5.36, .78, .07], [1.6, .36, -5.42, .62, .05]], func(_i, j, _g): return C if j < 2 else CZ if j == 6 else B)
+	pret(Vector3(0, 2.3, -6.2), Vector3(0, 3.35, -6.25), .012, CZ, 4); kula(Vector3(0, 2.38, -6.35), .045, CZER, 6); pret(Vector3(.03, 1.64, -6.0), Vector3(.2, 1.645, -6.016), .1, CZ); rura([Vector3(.12, .72, -5.0), Vector3(.14, 1.2, -5.62), Vector3(.12, 1.62, -5.95)], .035, B, 6)
+	# skrzydła: zasobniki lekkich rakiet i po cztery ciężkie rakiety na belce
+	for s in [1, -1]:
+		plat([[Vector3(s * .6, .1, .3), 1.05, .17, Vector3.UP], [Vector3(s * 2.62, .06, .12), .84, .11, Vector3.UP]], func(_i, j, _g): return C if j < 2 else B if j > 6 else A, 1.0); klocek(Vector3(s * 2.68, .06, -.3), Vector3(.12, .16, 1.0), B)
+		klocek(Vector3(s * 1.5, -.08, -.2), Vector3(.1, .24, .8), B); zasobnik(Vector3(s * 1.5, -.37, -.12), .26, 1.5, B, "c4452f")
+		klocek(Vector3(s * 2.25, -.08, -.2), Vector3(.1, .26, .7), B); klocek(Vector3(s * 2.25, -.32, -.2), Vector3(.52, .05, 1.0), CZ); klocek(Vector3(s * 2.25, -.36, -.2), Vector3(.05, .34, 1.0), CZ)
+		for a in [-.19, .19]: for b in [-.19, -.53]: pocisk(Vector3(s * 2.25 + a, b, -.12), .1, 1.4, "2c2d27", "1b1c18"); toczone([[.62, .055, "7c8a8c"], [.5, .102, "7c8a8c"], [.44, .102, "c9c4ad"], [.41, .102, "c9c4ad"]], Vector3(s * 2.25 + a, b, -.05), 10)
+		for i in 2: klocek(Vector3(s * .42, .62, -2.35 - i * .32), Vector3(.16, .22, .26), CZ) # wyrzutniki flar
+	swiatla(2.76, .06, .22)
+	# głowica czujników na nosie: dwa duże okrągłe zespoły i mniejsza kula nocna nad nimi
+	pion([[.2, .16, B], [.16, .24, B], [-.2, .26, B], [-.28, .16, CZ], [-.28, .001, CZ]], Vector3(0, -.2, 3.1), 18)
+	for s in [1, -1]: toczone([[.17, .001, "0f1a20" if s < 0 else "31627a"], [.17, .13, "0f1a20" if s < 0 else "31627a"], [.19, .15, CZ], [.16, .2, CZ], [-.16, .21, B], [-.22, .1, B], [-.22, .001, B]], Vector3(s * .24, -.2, 3.18), 18)
+	kula(Vector3(0, .13, 3.12), .15, CZ, 14); toczone([[.155, .001, "4a87a0"], [.14, .07, "4a87a0"], [.1, .09, CZ]], Vector3(0, .13, 3.12), 10); pion([[.0, .13, B], [-.14, .18, B]], Vector3(0, .06, 3.08), 14)
+	# podwozie na wahaczach
+	for s in [1, -1]: rura([Vector3(s * .6, -.5, 1.62), Vector3(s * .84, -.66, 1.42), Vector3(s * .98, DOL + .3, .9)], .085, B); pret(Vector3(s * .72, -.3, .86), Vector3(s * .96, DOL + .36, .92), .06, MET); pret(Vector3(s * .72, -.3, .86), Vector3(s * .82, -.52, .88), .085, CZ); kolo(Vector3(s * 1.1, DOL + .29, .88), .29, .2, "55564c", "191917"); pret(Vector3(s * .94, DOL + .29, .88), Vector3(s * 1.1, DOL + .29, .88), .06, MET)
+	rura([Vector3(0, .4, -5.1), Vector3(0, -.3, -5.55), Vector3(0, DOL + .19, -5.8)], .06, B); pret(Vector3(0, .42, -5.8), Vector3(0, -.42, -5.62), .04, MET); kolo(Vector3(0, DOL + .19, -5.82), .19, .14, "55564c", "191917")
+	antena(Vector3(0, .84, -3.0), .3, B); antena(Vector3(0, -.66, -.9), -.22, CZ); for z in [.5, .2]: rura([Vector3(0, 1.56, z), Vector3(0, 1.74, z + .06), Vector3(0, 1.8, z + .2)], .02, CZ, 5)
+	klocek(Vector3(0, -.66, 1.55), Vector3(.5, .14, .9), B); klocek(Vector3(.36, -.5, 1.75), Vector3(.12, .3, .3), CZ)
+	zapisz("h_ah64")
+	# głowica wirnika z tłumikami i czterema wąskimi łopatami
+	piasta(.3, CZ); for i in 4: tf = Transform3D(Basis(Vector3.UP, TAU * i / 4), Vector3.ZERO); klocek(Vector3(-.42, -.0, 0), Vector3(.5, .15, .2), CZ); for e in [.15, -.15]: pret(Vector3(-.2, .06, e), Vector3(-.86, .05, e), .04, MET, 6)
+	for i in 4: tf = Transform3D(Basis(Vector3.UP, TAU * i / 4), Vector3.ZERO); klocek(Vector3(-.74, .0, 0), Vector3(.16, .16, .36), CZ)
+	tf = Transform3D.IDENTITY; lopaty(4, 4.28, .33, .16, .24, "8d8a72", .62); zapisz("h_ah64_r"); smiglo(4, .86, .16, [0.0, PI * .36, PI, PI * 1.36]); zapisz("h_ah64_t")
+	# działko 30 mm w ramie
+	pion([[.08, .2, CZ], [-.06, .2, CZ], [-.1, .12, CZ]], Vector3.ZERO, 12); klocek(Vector3(0, -.06, .12), Vector3(.22, .2, .7), "2a2a26"); klocek(Vector3(0, .05, -.05), Vector3(.16, .12, .5), MET); for s in [1, -1]: pret(Vector3(s * .13, -.02, -.1), Vector3(s * .05, -.06, .95), .028, CZ, 5)
+	toczone([[1.66, .02, CZ], [1.66, .08, "2a2a26"], [1.46, .08, "2a2a26"], [1.43, .045, MET], [.7, .05, MET], [.68, .08, "2a2a26"], [.3, .09, "2a2a26"]], Vector3(0, -.06, 0), 12); zapisz("h_ah64_g")
 
 # ---------- Comanche: kanciasty, z ostrą krawędzią na burcie, śmigło w obudowie, zakryta piasta ----------
 func rah() -> void:

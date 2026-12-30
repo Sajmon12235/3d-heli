@@ -3,3 +3,4 @@
 1.2: Nowe modele wszystkich pięciu śmigłowców: gładkie kadłuby, szyby z odbiciem, silniki, uzbrojenie i wirniki. Nowy okręt z mostkiem, masztem, windami, łodziami i załogą. Pogrubiony napis Heli Attack w lobby.
 1.3: Realistyczne szyby kabin: mniej okien, duże tafle w cienkich ramach i szkło, w którym odbija się niebo i słońce. Tak samo w samolocie i na mostku okrętu.
 1.4: Cobra zbudowana od nowa według zdjęcia prawdziwej maszyny: piaskowy kolor, płaskie szyby, wysoki kadłub, czarny wydech, trzylufowe działko i nowe zasobniki. Takie same Cobry stoją na pokładzie okrętu.
+1.5: Apache zbudowany od nowa według zdjęcia prawdziwej maszyny: ciemna oliwka, płaskie szyby w dwóch stopniach, płaski radar nad wirnikiem, skrzynie po bokach, duże czujniki na nosie i nowe podwozie.
