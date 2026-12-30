@@ -281,8 +281,8 @@ func ustaw(dt: float) -> void:
 		elif ns < 260:
 			# długość smugi zależy od prędkości; nasze pociski świecą na czerwono, wroga na bursztynowo
 			var dl := q.v.length() * .021; var r := Vector3(.26, .26, dl); var c := Color(1, .1, .03)
-			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.52, .52, dl * 2.2); c = Color(1, .58, .02)
-			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.8, .8, dl * 2.4); c = Color(1, .5, .02)
+			if q.rodzaj == Zasady.P.SERIA: r = Vector3(.3, .3, dl * 1.25); c = Color(1, .58, .02)
+			elif q.rodzaj == Zasady.P.CZOLGOWY: r = Vector3(.5, .5, dl * 1.4); c = Color(1, .5, .02)
 			elif q.duzy: r = Vector3(.42, .42, dl * 1.25); c = Color(1, .12, .03)
 			elif not q.smugowy: r = Vector3(.1, .1, dl); c = Color(.35, .2, .12, .6)
 			if q.odbity: r *= Vector3(.7, .7, 1.2); c.a = minf(1, q.t * 3)

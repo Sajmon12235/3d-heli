@@ -516,7 +516,7 @@ func rusz(w: Wrog, dt: float) -> void:
 
 func strzal_wroga(w: Wrog, rodzaj: int, sp: float, rany: float, jit: float, c: Vector3, na_mnie: bool) -> Pocisk:
 	var h := 3.2 if w.k.id == "bunker" else 2.2; var p := Vector3(w.x, h, w.z); var t := c.distance_to(p) / sp * .95; var cv := Vector3(vx, 0, vz) if na_mnie else Vector3(0, 0, samolot.vz); var gdzie := c + cv * t + Vector3(rnd(-jit, jit), 0, rnd(-jit, jit)); var q := (gdzie - p).normalized()
-	if rodzaj == P.SERIA or rodzaj == P.CZOLGOWY: var l := p + q * Vector3(2.4, 1.5, 2.4); var k := nowy(rodzaj, l, balistyka(l, gdzie, sp * 1.12, .22), 3.2); k.rany = rany; k.pl = not na_mnie; k.opor = .22; return k
+	if rodzaj == P.SERIA or rodzaj == P.CZOLGOWY: var l := p + q * Vector3(2.4, 1.5, 2.4); var k := nowy(rodzaj, l, balistyka(l, gdzie, sp * 1.3, .22), 3.2); k.rany = rany; k.pl = not na_mnie; k.opor = .22; return k
 	var o := nowy(rodzaj, p + q * Vector3(2.4, 1.5, 2.4), q * sp, 6.5 if rodzaj == P.PRZECIWLOTNICZA else 3.0); o.rany = rany; o.sp = 15; o.pl = not na_mnie; return o
 
 func jedz(w: Wrog, dt: float) -> void:
@@ -543,7 +543,7 @@ func jedz(w: Wrog, dt: float) -> void:
 # strzał z burty: o to miejsce lufy względem środka maszyny
 func z_burty(w: Wrog, rodzaj: int, sp: float, rany: float, jit: float, o: Vector3, wys: float) -> Pocisk:
 	var c := cos(w.yaw); var n := sin(w.yaw); var p := Vector3(w.x + o.x * c + o.z * n, wys, w.z - o.x * n + o.z * c); var t := hyp(x - w.x, z - w.z) / sp * .92; var gdzie := Vector3(x + vx * t + rnd(-jit, jit), y + rnd(-.6, .6), z + vz * t + rnd(-jit, jit)); var q := (gdzie - p).normalized()
-	if rodzaj == P.SERIA: var k := nowy(rodzaj, p, balistyka(p, gdzie, sp * 1.12, .22), 3.0); k.rany = rany; k.opor = .22; return k
+	if rodzaj == P.SERIA: var k := nowy(rodzaj, p, balistyka(p, gdzie, sp * 1.3, .22), 3.0); k.rany = rany; k.opor = .22; return k
 	var e := nowy(rodzaj, p, q * sp, 6.0 if rodzaj == P.PRZECIWLOTNICZA else 2.8); e.rany = rany; e.sp = 15; return e
 
 func hind(w: Wrog, dt: float) -> void: # śmigłowiec wroga: patroluje okolicę, a gdy cię zobaczy, krąży wokół i strzela seriami
