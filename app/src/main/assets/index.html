@@ -223,10 +223,10 @@ body.touch #deck,body:not(.touch) #stick,body:not(.touch) #pads{display:none}
 #fly,#take{font-size:20px}#take{padding:10px 16px}
 .btn.new{--p1:#ff6a50;--p2:#e03a24;--p3:#a81c0c;--hi:#ffc2b4;color:#fff;animation:blink 1s ease-in-out infinite}.row>.btn.new[id^=m]:not(#mapX)::before{background:#fff}
 @keyframes blink{0%,100%{filter:none;opacity:1}50%{filter:brightness(1.55) saturate(1.2);opacity:.55}}
-#updDlg{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:12px;background:rgb(20 14 12/.72)}#updDlg[hidden]{display:none}
+#updDlg{position:absolute;inset:0;z-index:9;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:12px;background:rgb(20 14 12/.72)}#updDlg[hidden]{display:none}
 #updDlg>div{display:flex;flex-direction:column;gap:10px;width:min(100%,460px);max-height:100%;padding:16px 18px;background:linear-gradient(#343a28,#1c1f15);box-shadow:inset 0 2px 0 rgb(163 170 132/.55),inset 0 -2px 0 rgb(0 0 0/.5);clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
-#updDlg h2{margin:0;font:400 25px/1.1 "Saira Stencil One",Impact,sans-serif;color:#efb13d}#updTxt{overflow:auto;min-height:0;font-size:16px;line-height:1.35}#updTxt p{margin:0 0 6px}#updTxt ul{margin:0 0 6px;padding-left:1.2em}#updTxt li{margin-bottom:3px}#updTxt small{display:block;font-size:14px;color:#cfc9b4}
-#updDlg .row{display:flex;gap:8px}#updDlg .btn{flex:1;min-height:46px}#updOk{--p1:#ff6a50;--p2:#e03a24;--p3:#a81c0c;--hi:#ffc2b4;color:#fff}
+#updDlg h2{margin:0;font:400 25px/1.1 "Saira Stencil One",Impact,sans-serif;color:#efb13d}#updTxt{flex:0 1 auto;overflow-y:auto;min-height:0;touch-action:pan-x pan-y;overscroll-behavior:contain;padding-right:8px;font-size:16px;line-height:1.35}#updTxt p{margin:0 0 6px}#updTxt ul{margin:0 0 6px;padding-left:1.2em}#updTxt li{margin-bottom:3px}#updTxt small{display:block;font-size:14px;color:#cfc9b4}
+#updDlg .row{display:flex;gap:8px;flex:none}#updDlg h2{flex:none}#updDlg .btn{flex:1;min-height:46px}#updOk{--p1:#ff6a50;--p2:#e03a24;--p3:#a81c0c;--hi:#ffc2b4;color:#fff}
 #menu .col{filter:drop-shadow(0 4px 3px rgb(0 0 0/.4))}
 #rec{background:linear-gradient(#3a3f2f,#262a1e)!important;box-shadow:inset 0 2px 0 #6b7253,inset 0 -2px 0 rgb(0 0 0/.5);clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px)}
 #rec div+div{border-left:2px solid rgb(0 0 0/.35);padding-left:14px}#rec dd{color:#efb13d}
@@ -269,7 +269,7 @@ const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const GAME={code:70,name:'9.8'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
+const GAME={code:71,name:'9.9'}; // przy każdej zmianie: podnieś numer i uruchom tools/wersja.py
 const load=(k,d)=>{try{return{...d,...JSON.parse(localStorage.getItem(k)||'{}')}}catch(e){return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}if(slots&&(k==='apache-stats'||k==='apache-rajd'))syncSlot()};
 let slots=null,cur=0; // trzy zapisy kampanii; slot: {stats,prog,run,t}, run = zapis trwającej misji
 const opts=load('apache-opts',{diff:'normal',left:0,shake:calm?0:1,vib:1,gfx:'auto',shadow:1,view:0,fps:0,saveMode:'auto',mute:0,master:8,music:2,sfx:10,engine:7,dev:0});if(!opts.mus2){if(opts.music===6)opts.music=2;opts.mus2=1;try{localStorage.setItem('apache-opts',JSON.stringify(opts))}catch(e){}} // od 9.5 muzyka standardowo na 2 z 10; głośność ustawiona własnoręcznie zostaje
@@ -1479,7 +1479,7 @@ const verNo=v=>String(v).split('.').reduce((a,n)=>a*1000+(+n||0),0);
 // opis to linie „9.3: tekst”; pokazuje tylko wersje nowsze od tej w telefonie
 function updNotes(t){const l=String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^(\d+(?:\.\d+)+):\s*(.*)$/);return m?[m[1],m[2]]:['',x]}).filter(([v])=>!v||verNo(v)>verNo(GAME.name));
   return l.map(([v,x])=>(l.length>1&&v?`<p><b>Wersja ${esc(v)}</b></p>`:'')+'<ul>'+x.split(/(?<=[.!])\s+(?=[A-ZĄĆĘŁŃÓŚŹŻ])/).map(q=>`<li>${esc(q)}</li>`).join('')+'</ul>').join('')||'<p>Poprawki i ulepszenia.</p>'}
-function openUpd(){const sh=upd.state==='shell';$('updH').textContent='Nowa wersja '+upd.name;$('updTxt').innerHTML='<p>Co się zmieni:</p>'+updNotes(upd.notes)+`<small>${sh?'Ta wersja wymaga pobrania nowej aplikacji.':`Masz wersję ${esc(GAME.name)}. Punkty, śmigłowce i zapisy zostaną.`}</small>`;$('updOk').textContent='OK';$('updOk').disabled=false;$('updNo').hidden=false;$('updDlg').hidden=false;$('updOk').focus({preventScroll:true})}
+function openUpd(){const sh=upd.state==='shell';$('updH').textContent='Nowa wersja '+upd.name;$('updTxt').innerHTML='<p>Co się zmieni:</p>'+updNotes(upd.notes)+`<small>${sh?'Ta wersja wymaga pobrania nowej aplikacji.':`Masz wersję ${esc(GAME.name)}. Punkty, śmigłowce i zapisy zostaną.`}</small>`;$('updOk').textContent='OK';$('updOk').disabled=false;$('updNo').hidden=false;$('updDlg').hidden=false;$('updTxt').scrollTop=0;$('updOk').focus({preventScroll:true})}
 const closeUpd=()=>{if(upd.state!=='loading')$('updDlg').hidden=true};
 $('updNo').onclick=closeUpd;$('updOk').onclick=()=>{if(upd.state==='shell'){APP.openDownload();closeUpd();return}if(upd.state!=='available')return;
   updKeep=upd;upd={...upd,state:'loading'};$('updOk').disabled=true;$('updOk').textContent='Pobieram…';$('updNo').hidden=true;if(!$('opt').hidden)page();APP.install()};

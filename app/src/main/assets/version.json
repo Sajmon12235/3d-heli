@@ -1,9 +1,9 @@
 {
-  "code": 70,
-  "name": "9.8",
+  "code": 71,
+  "name": "9.9",
   "shell": 1,
-  "notes": "9.8: Uratowany major odblokowuje Cobrę od drugiej planszy. Chip AI odblokowuje Apache'a od trzeciej. Z Behemota wypada dysk z tajnymi planami, który odblokowuje Comanche'a na ostatnią planszę. Niższe progi punktów: Apache 90 000, Comanche 130 000. Słabszy ostrzał w trzech pierwszych misjach.\n9.7: AH-6 nazywa się teraz Little Bird i ma 4 lekkie rakiety. Black Hawk ma 6 lekkich rakiet. Cobra ma 8 lekkich i 2 ciężkie. Apache ma 12 lekkich i 4 ciężkie. Comanche ma 16 lekkich i 8 ciężkich.\n9.6: Działko Apache'a i Comanche'a tak samo głośne jak karabiny pozostałych śmigłowców.\n9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
+  "notes": "9.9: Poprawione okno aktualizacji.",
   "files": {
-    "index.html": "98834cd54e02db13f43a94a0159eaac9d63d1b5ced80b7f31285d2560115afc2"
+    "index.html": "acf342d3e40e313ef36ef333866c278898086d82b753e54e65f5602cc189cebd"
   }
 }
