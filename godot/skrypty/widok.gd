@@ -226,11 +226,12 @@ func zdarzenia() -> void:
 	for e in g.zdarzenia:
 		var p: Vector3 = e[1]; var k: float = e[2]; var q := Vector2(p.x - g.x, p.z - g.z).length(); var b := clampf(1 - q / 90, 0, 1)
 		match e[0]:
-			Zasady.Fx.WYBUCH: if q < 90: efekty.wybuch(p, k); dzwieki.graj("boom", minf(.85, .4 * k + .2) * b, .75 if k > 1.5 else 1.4 if k < .7 else 1.0); g.wstrzas = maxf(g.wstrzas, clampf(k * .75 - q * .012, 0, 1.2))
+			Zasady.Fx.WYBUCH: if q < 90: efekty.wybuch(p, k); dzwieki.graj(e[3] if e[3] else "boom", (.62 if e[3] else minf(.85, .4 * k + .2)) * b, 1.0 if e[3] else .75 if k > 1.5 else 1.4 if k < .7 else 1.0); g.wstrzas = maxf(g.wstrzas, clampf(k * .75 - q * .012, 0, 1.2))
 			Zasady.Fx.KURZ: if q < 80: efekty.kurz(p, k)
 			Zasady.Fx.PLUSK: efekty.plusk(p, k)
 			Zasady.Fx.PYL: if q < 80: efekty.pyl(p, k)
 			Zasady.Fx.LUSKA: efekty.luska(p, k)
+			Zasady.Fx.SMUGA: if q < 90: efekty.smuga(p, k)
 			Zasady.Fx.DYM: if q < 80: efekty.dymek(p, k)
 			Zasady.Fx.OGIEN: if q < 80: efekty.ognik(p, k)
 			Zasady.Fx.PARA: if q < 80: efekty.para(p, k)

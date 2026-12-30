@@ -1,9 +1,10 @@
 wlaz 0 -386 -9.2 0 1.4 9.2 0 1.4
 nazwa City Hit
 haslo Odbij miasto!
-opis Miasta bronią wyrzutnie wieloprowadnicowe, które wypuszczają kilkanaście rakiet naraz. Gdy zobaczysz ostrzeżenie o salwie, od razu skręć w bok. Na końcu ze skalnego hangaru wyjedzie Behemot, czołg z laserem. Zniszcz go i odwieź na okręt dysk z tajnymi planami Comanche'a. Little Bird go nie przebije.
+opis Miasta bronią wyrzutnie wieloprowadnicowe, które wypuszczają kilkanaście rakiet naraz. Gdy zobaczysz ostrzeżenie o salwie, od razu skręć w bok. W połowie misji wróg wystrzeli w lotniskowiec rakiety balistyczne: wracaj i zestrzel je, zanim uderzą. Na końcu ze skalnego hangaru wyjedzie Behemot, czołg z laserem. Zniszcz go i odwieź na okręt dysk z tajnymi planami Comanche'a. Little Bird go nie przebije.
 cel tag mlrs Zniszcz wyrzutnie rakiet
 cel tag dump Wysadź składy rakiet
+cel def balist Zestrzel rakiety balistyczne
 cel tag radar Zniszcz stacje radarowe
 cel tag prison Zburz więzienie
 cel tag titan Zniszcz Behemota

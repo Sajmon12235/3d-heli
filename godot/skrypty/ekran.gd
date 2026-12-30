@@ -95,7 +95,7 @@ func mapa(n: int) -> void:
 func opis_misji() -> void:
 	var zywa := g.stan == Widok.Stan.MAPA; var m := g.d.plansze[sel]; var t := "" if zywa else m.opis + "\n"; var i := 1; var L := []
 	if zywa: for c in g.g.cele: L.append([c.tekst, c.ile, c.ile - g.g.zostalo(c)])
-	else: for c in m.cele: L.append([c[2], int(c[1]) if c[0] == "save" else m.wrogowie.filter(func(w): return w[3] == c[1]).size() if c[0] == "tag" else 1, 0])
+	else: for c in m.cele: L.append([c[2], int(c[1]) if c[0] == "save" else m.wrogowie.filter(func(w): return w[3] == c[1]).size() if c[0] == "tag" else Zasady.ile_ataku(c[1]) if c[0] == "def" else 1, 0])
 	for c in L: t += "[color=#%s]%d[/color]  [color=#%s]%s  %d/%d[/color]\n" % ["4fd0c4", i, "fff3dc80" if c[2] >= c[1] else "fff3dc", c[0], c[2], c[1]]; i += 1
 	t += "[color=#4fd0c4]%d[/color]  Wróć na okręt\n" % i; if zywa: t += "Życia: %d. Na pokładzie: %d/%d. %s" % [g.g.zycia, g.g.ludzie, g.g.s.miejsca, "Radary działają, więc wróg strzela z większej odległości." if g.g.radar else ""]
 	pisz_tresc(t); if not zywa: g.pokaz_swiat(sel)
@@ -220,7 +220,7 @@ func przerwa(z: Zasady) -> void: # pauza, wygrana, porażka
 		for s in g.d.smiglowce: if s.misja == z.misja + 1: i += "\nNowy śmigłowiec: %s." % s.nazwa if s.id in g.pr.zdobyte() else "\n%s: od %s pkt, masz %s." % [s.nazwa, Profil.nf(s.cena), Profil.nf(g.pr.stat.pkt)]
 	elif k:
 		t = "Samolot zniszczony" if z.powod == "samolot" else "Zestrzelony"; b = "Powtórz misję" if z.kampania else "Zagraj jeszcze raz"
-		i = "%s: %s." % [nz, {"samolot": "samolot został zniszczony", "okret": "okręt zatonął, bo wyrzutnie na plaży strzelały za długo"}.get(z.powod, "straciłeś wszystkie śmigłowce")] if z.kampania else "Wynik %s, fala %d.%s" % [Profil.nf(z.punkty), z.fala, " Nowy rekord!" if g.rekordowo else ""]
+		i = "%s: %s." % [nz, {"samolot": "samolot został zniszczony", "okret": ["okręt zatonął, bo wyrzutnie na plaży strzelały za długo", "śmigłowce wroga zatopiły lotniskowiec", "rakiety balistyczne zatopiły lotniskowiec", "okręt zatonął"][maxi(0, z.misja)]}.get(z.powod, "straciłeś wszystkie śmigłowce")] if z.kampania else "Wynik %s, fala %d.%s" % [Profil.nf(z.punkty), z.fala, " Nowy rekord!" if g.rekordowo else ""]
 	pisz(x, 44, 600, t, 42, KREM, 0, true); pisz(x, 98, w, i, 16); guz(x, 142, w, 54, b, "i_go", glowny, 25, "glowny", 31); var y := 204.0
 	if not k and z.kampania: guz(x, y, w, 44, "Zapisz", "i_mSave", zapisy.bind("zapisz")); y += 52
 	if k and not ok and z.kampania and g.pr.bieg(g.pr.slot): guz(x, y, w, 44, "Wczytaj", "i_mLoad", zapisy.bind("wczytaj")); y += 52
@@ -341,7 +341,7 @@ func zegar(c: Vector2, v: float, n: String, k: Color, malo: bool) -> void:
 func pasek(x: float, y: float, w: float, v: float, malo: bool) -> void: for i in 10: pole(x + i * w / 10, y, w / 10 - 1.5, 9, (CZERWONY if malo else ZLOTY) if v * 10 > i else Color(1, 1, 1, .13))
 
 func gra(z: Zasady) -> void:
-	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore"); var cel := "%s %d/%d" % [c.tekst, c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else "Fala %d, cele %d/%d" % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else "Fala %d ukończona" % z.fala
+	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore") or z.at_st == 1; var cel := z.opis_ataku() if z.opis_ataku() else "%s %d/%d" % [c.tekst, c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else "Fala %d, cele %d/%d" % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else "Fala %d ukończona" % z.fala
 	var dwa := szer(cel, 13.5, false) > 146; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); var pk := Profil.nf(z.suma() if z.kampania else z.punkty); var pr2 := 17.0; while z.kampania and szer(pk, pr2, true) > 58 and pr2 > 9: pr2 -= .5
 	pisz(X + 13, 13 + (17 - pr2) * .75, 90, pk, pr2, ZLOTY, 0, true)
 	if z.kampania: obraz("i_go", X + 74, 18, 14, 12, Color(KREM, .75)); pisz(X + 90, 15, 20, str(z.zycia), 14, KREM, 0, true); kolo(Vector2(X + 116, 20), 2.6, Color(KREM, .75)); pole(X + 113, 23.5, 6, 7, Color(KREM, .75)); pisz(X + 122, 15, 42, "%d/%d" % [z.ludzie, z.s.miejsca], 14, KREM, 0, true)

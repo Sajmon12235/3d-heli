@@ -1,8 +1,9 @@
 class_name Dzwieki
 extends Node
+const WARIANTY := {"cannon": 3, "wybuch": 3, "wybuch_d": 2, "wybuch_p": 2}
 var klipy := {}; var kanaly: Array[AudioStreamPlayer] = []; var nast := 0; var wirnik: AudioStreamPlayer; var muzyka: AudioStreamPlayer; var utwor := ""; var ostatnio := {}; var o: Dictionary
 func _ready() -> void:
-	for n in ["boom", "cannon0", "cannon1", "cannon2", "click", "foe", "good", "gun", "ping", "rocket", "shell", "alarm", "laser_l", "laser", "odrzut", "ciws", "siada", "tytul"]: klipy[n] = load("res://dzwieki/%s.wav" % n)
+	for n in ["boom", "cannon0", "cannon1", "cannon2", "click", "foe", "good", "gun", "ping", "rocket", "shell", "alarm", "laser_l", "laser", "odrzut", "ciws", "siada", "tytul", "wybuch0", "wybuch1", "wybuch2", "wybuch_d0", "wybuch_d1", "wybuch_p0", "wybuch_p1"]: klipy[n] = load("res://dzwieki/%s.wav" % n)
 	for i in 18: var a := AudioStreamPlayer.new(); add_child(a); kanaly.append(a)
 	var r: AudioStreamWAV = load("res://dzwieki/rotor.wav").duplicate(); r.loop_mode = AudioStreamWAV.LOOP_FORWARD; r.loop_begin = 0; r.loop_end = int(r.get_length() * r.mix_rate)
 	wirnik = AudioStreamPlayer.new(); wirnik.stream = r; wirnik.volume_linear = 0; add_child(wirnik); wirnik.play(); muzyka = AudioStreamPlayer.new(); add_child(muzyka)
@@ -10,7 +11,7 @@ static func gl(v: int) -> float: return pow(v / 10.0, 1.5)
 func ustaw(opcje: Dictionary) -> void: o = opcje; AudioServer.set_bus_mute(0, o.wycisz == 1 or o.ogolna == 0); AudioServer.set_bus_volume_db(0, linear_to_db(maxf(.001, gl(o.ogolna) * 1.4)))
 func graj(n: String, glos: float, ton := 1.0) -> void:
 	glos *= gl(o.strzaly); var t := Time.get_ticks_msec(); if glos < .008 or t - ostatnio.get(n, -99) < 28: return
-	ostatnio[n] = t; if n == "cannon": n += str(randi() % 3)
+	ostatnio[n] = t; if WARIANTY.has(n): n += str(randi() % WARIANTY[n])
 	var a := kanaly[nast]; nast = (nast + 1) % kanaly.size(); a.stream = klipy[n]; a.volume_linear = glos; a.pitch_scale = ton * randf_range(.96, 1.04); a.play()
 func silnik(glos: float, ton: float, dt: float) -> void: wirnik.volume_linear = move_toward(wirnik.volume_linear, glos * 1.3 * gl(o.silnik), dt); wirnik.pitch_scale = maxf(.05, lerpf(wirnik.pitch_scale, ton, minf(1, dt * 5)))
 func ustaw_muzyke(n: String, przycisz: bool, dt: float) -> void:

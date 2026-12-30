@@ -34,6 +34,7 @@ kind fort Twierdza 1 0 230 0 6.6 3000 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 0 2
 kind fgun Działo_twierdzy 1 0 26 0 2.6 400 34 2.4 mg 0 0 1 0 1.35 0 0 0 1 0 0 2.4 9 0.09 2.4 33 2.6
 kind frak Wyrzutnia_twierdzy 1 0 34 0 2.6 500 35 4.2 mix 0 0 1 0 1.35 0 0 0 1 0 0 2.4 6 0.12 6 24 2.8
 kind mega Kolos 0 0 380 9 4.4 3500 38 3 - 0 0 1 0 0 0 0.785 1 0 1 0 2.4 4 0.13 0 27 2
+kind balist Rakieta_balistyczna 0 0 10 14 1.8 250 0 3 - 0 0 1 0 0 0 0.785 1 0 0 0 2.4 4 0.13 0 27 2
 kind titan Behemot 0 0 360 4.2 5.4 4000 40 3 - 0 0 1 0 3.3 0.3 0.785 0 0 0 1 5 4 0.13 0 27 2
 kind gar Garaż_wroga 1 0 80 0 7.2 900 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
 kind barr Blokada_pasa 1 0 40 0 3.4 350 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 0 27 2
