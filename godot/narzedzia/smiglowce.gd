@@ -42,13 +42,14 @@ func antena(p: Vector3, h: float, k: String) -> void: tf = Transform3D(Basis.IDE
 
 # ---------- Little Bird: jajowata kabina, płozy, ławki z uzbrojeniem, stateczniki na szczycie ogona ----------
 func light() -> void:
-	const A := "62633f"; const B := "4b4c30"; const C := "7b7c58"; const G := "173d49"; const GL := "2f6474"
+	const A := "62633f"; const B := "4b4c30"; const C := "7b7c58"
 	var T := [[2.16, -.17, .05, .05, .05, 2], [2.08, -.16, .28, .26, .26, 2], [1.86, -.1, .54, .52, .48, 2], [1.4, .02, .79, .81, .7, 2.1], [.8, .1, .93, .95, .84, 2.2], [.1, .14, .96, .99, .88, 2.2], [-.5, .17, .9, .95, .84, 2.2], [-1.0, .23, .73, .8, .66, 2.1], [-1.45, .34, .47, .56, .42, 2], [-1.95, .43, .25, .29, .24, 2], [-3.4, .51, .17, .19, .17, 2], [-4.8, .57, .12, .14, .12, 2], [-4.98, .57, .06, .07, .06, 2]]
 	bryla(T, func(z, st): return "3a3b27" if z < -4.72 else B if st < -38 else A)
-	# przednia bańka: dwie szyby górne, dwie dolne, słupek środkowy
-	szyba(T, 2.02, 1.02, 8, 56, G, GL); szyba(T, 1.98, .92, 61, 86, G, GL); szyba(T, 2.02, 1.32, -42, 2, G, GL); szyba(T, .84, .2, 62, 84, "1b3138", "35606d") # okna dachowe
+	# przednia bańka: po jednej dużej szybie z każdej strony słupka
+	szyba(T, 2.02, .98, func(u): return lerpf(-34, 2, u), 86.5)
 	for q in [[.86, -.02], [-.14, -.86]]: # drzwi z oknami i klamką
-		naklejka(T, q[0], q[1], -40, 50, C, .008); naklejka(T, q[0] - .04, q[1] + .04, -38, 48, A, .012); szyba(T, q[0] - .1, q[1] + .1, -2, 42, G, GL); naklejka(T, q[1] + .2, q[1] + .1, -12, -8, CZERN, .025)
+		naklejka(T, q[0], q[1], -40, 50, C, .008); naklejka(T, q[0] - .04, q[1] + .04, -38, 48, A, .012); if q[0] > 0: szyba(T, q[0] - .1, q[1] + .1, -2, 42)
+		naklejka(T, q[1] + .24, q[1] + .12, -14, -10, CZERN, .025)
 	naklejka(T, -1.05, -1.4, -10, 24, C, .012); naklejka(T, -2.5, -2.66, -90, 90, PIASEK, .006); naklejka(T, -4.2, -4.3, -90, 90, B, .006)
 	# garb silnika z wlotem i dwiema rurami wydechu
 	var S := [[.52, 1.0, .04, .04, .04, 2], [.42, 1.0, .22, .2, .2, 2.4], [.1, 1.02, .36, .4, .3, 2.6], [-.5, 1.0, .4, .44, .34, 2.6], [-1.0, .92, .36, .4, .34, 2.4], [-1.5, .74, .22, .24, .24, 2.2], [-1.75, .66, .06, .07, .07, 2]]
@@ -72,15 +73,15 @@ func light() -> void:
 
 # ---------- Black Hawk: szeroka kabina z otwartymi drzwiami, dwa silniki, wysięgniki, pochylone śmigło ogonowe ----------
 func hawk() -> void:
-	const A := "5f5a4e"; const B := "444138"; const C := "7a7466"; const G := "173b46"; const GL := "336674"
+	const A := "5f5a4e"; const B := "444138"; const C := "7a7466"
 	var T := [[2.98, -.34, .05, .05, .05, 2], [2.92, -.34, .26, .2, .2, 2.2], [2.68, -.32, .52, .38, .36, 2.5], [2.36, -.22, .7, .56, .5, 2.8], [1.98, -.06, .8, .74, .7, 3.1], [1.62, .02, .86, .86, .8, 3.5], [1.2, .03, .88, .89, .84, 3.8], [-1.0, .03, .88, .89, .84, 3.8], [-1.5, .09, .8, .83, .76, 3.4], [-2.1, .22, .58, .64, .58, 2.8], [-2.7, .32, .36, .42, .4, 2.4], [-3.4, .36, .28, .32, .3, 2.2], [-4.6, .42, .19, .22, .2, 2.1], [-5.2, .46, .12, .14, .13, 2]]
 	bryla(T, func(z, st): return "38352e" if st < -58 else B if st < -30 else A)
 	# szyby czołowe z ramą, okna boczne kabiny, okienka w podłodze
-	szyba(T, 2.5, 1.72, 46, 86, G, GL); szyba(T, 2.42, 1.98, 8, 41, G, GL); naklejka(T, 1.9, 1.24, -50, 42, C, .008); naklejka(T, 1.87, 1.27, -48, 40, A, .012); szyba(T, 1.82, 1.34, 3, 36, G, GL); szyba(T, 2.66, 2.3, -58, -14, G, GL)
+	szyba(T, 2.5, 1.74, func(u): return lerpf(24, 47, u), 86.5); naklejka(T, 1.9, 1.24, -50, 42, C, .008); naklejka(T, 1.87, 1.27, -48, 40, A, .012); szyba(T, 1.82, 1.34, 3, 36)
 	naklejka(T, 2.96, 2.72, -90, 90, B, .008)
 	# otwarte drzwi ładowni: ciemne wnętrze, ławka, strzelec i odsunięte skrzydło drzwi z oknami
 	naklejka(T, 1.12, -.12, -46, 40, "14130f", .01); naklejka(T, 1.16, -.16, 40, 43, C, .02); naklejka(T, 1.16, -.16, -49, -46, C, .02)
-	naklejka(T, -.12, -1.3, -46, 42, C, .02); naklejka(T, -.16, -1.26, -44, 40, A, .03); for z in [-.24, -.76]: szyba(T, z, z - .4, 2, 32, G, GL)
+	naklejka(T, -.12, -1.3, -46, 42, C, .02); naklejka(T, -.16, -1.26, -44, 40, A, .03); szyba(T, -.4, -1.0, 2, 32)
 	for s in [1, -1]:
 		kula(Vector3(s * .82, .3, .52), .17, "6f7550"); klocek(Vector3(s * .76, .0, .5), Vector3(.24, .4, .34), "585d40"); klocek(Vector3(s * .86, .31, .64), Vector3(.12, .09, .1), CZERN); pret(Vector3(s * .84, .05, .56), Vector3(s * 1.05, -.04, .66), .05, "585d40", 6)
 		pret(Vector3(s * .84, -.34, .72), Vector3(s * 1.07, -.16, .72), .035, STALOWY, 6); klocek(Vector3(s * 1.07, -.08, .62), Vector3(.13, .16, .36), "33362f"); klocek(Vector3(s * 1.0, -.2, .56), Vector3(.12, .2, .22), "5c5f45"); karabin(Vector3(s * 1.07, -.07, .82), .66, .045)
@@ -112,13 +113,13 @@ func hawk() -> void:
 
 # ---------- Cobra: wąski kadłub, długa kabina na dwie osoby, skrzydełka, płozy ----------
 func cobra_kadlub() -> void:
-	const A := "6d7248"; const B := "515635"; const C := "868b60"; const G := "173a45"; const GL := "33656f"
+	const A := "6d7248"; const B := "515635"; const C := "868b60"
 	var T := [[3.02, -.02, .05, .05, .05, 2], [2.94, -.02, .2, .17, .18, 2.2], [2.6, .0, .37, .3, .36, 2.5], [1.9, .03, .5, .46, .5, 2.8], [1.1, .05, .57, .58, .57, 3], [.2, .07, .61, .7, .6, 3], [-.8, .11, .61, .74, .58, 3], [-1.45, .2, .51, .62, .48, 2.8], [-1.95, .32, .39, .44, .38, 2.4], [-2.6, .4, .3, .33, .31, 2.2], [-3.8, .52, .21, .23, .21, 2], [-5.0, .64, .14, .15, .14, 2], [-5.2, .66, .06, .06, .06, 2]]
 	bryla(T, func(_z, st): return B if st < -34 else A)
 	naklejka(T, 1.7, .95, -30, 14, C, .008); naklejka(T, 1.66, .99, -28, 12, A, .013); naklejka(T, .3, -.5, -28, 6, C, .008); naklejka(T, .26, -.46, -26, 4, A, .013); naklejka(T, -1.0, -1.5, -10, 20, C, .01); naklejka(T, -2.3, -2.44, -90, 90, PIASEK, .006); naklejka(T, -4.4, -4.52, -90, 90, B, .006)
 	# kabina w dwóch stopniach: strzelec niżej z przodu, pilot wyżej z tyłu
 	var K := [[2.42, .38, .05, .04, .05, 2], [2.3, .4, .22, .12, .2, 2.4], [2.0, .46, .36, .34, .3, 2.8], [1.6, .5, .42, .54, .4, 3], [1.22, .52, .44, .62, .4, 3], [.9, .54, .46, .78, .4, 3], [.55, .56, .47, .93, .4, 3], [.0, .58, .46, .96, .4, 3], [-.4, .58, .43, .88, .4, 2.8], [-.7, .56, .3, .66, .3, 2.4]]
-	bryla(K, C); for q in [[2.2, 1.72], [1.64, 1.12], [1.0, .5], [.42, -.16]]: szyba(K, q[0], q[1], -4 if q[0] < 2.1 else 10, 46, G, GL); naklejka(K, q[0], q[1], 51, 86, "1f4957", .022); naklejka(K, q[0] - .06, lerpf(q[0], q[1], .6), 56, 68, GL, .032)
+	bryla(K, A); szyba(K, 2.26, 1.86, func(u): return lerpf(24, -2, u), 86.5); szyba(K, 1.78, 1.02, -4, 82); szyba(K, .94, -.1, -4, 80)
 	# silnik: wloty po bokach, żaluzje, jedna dysza z tyłu
 	var S := [[-.25, .9, .2, .3, .2, 2.4], [-.45, .92, .44, .6, .3, 2.8], [-.9, .92, .48, .66, .32, 2.8], [-1.4, .86, .42, .54, .32, 2.6], [-1.9, .78, .3, .34, .28, 2.3], [-2.15, .76, .26, .27, .26, 2]]
 	bryla(S, func(_z, st): return B if st < 58 else "474b2f"); for z in [-.95, -1.1, -1.25, -1.4]: naklejka(S, z, z - .08, 8, 40, "26281b", .012)
@@ -142,7 +143,7 @@ func cobra() -> void:
 
 # ---------- Apache: szeroki, płaskie szyby, gondole silników po bokach, radar nad wirnikiem, koła ----------
 func ah64() -> void:
-	const A := "6f6048"; const B := "574b33"; const C := "887860"; const G := "1d3f50"; const GL := "3f7389"
+	const A := "6f6048"; const B := "574b33"; const C := "887860"
 	var T := [[3.16, -.16, .16, .13, .13, 2.4], [3.08, -.16, .26, .2, .22, 2.6], [2.75, -.1, .5, .4, .42, 3], [2.0, -.04, .66, .54, .56, 3.4], [1.3, .0, .76, .62, .64, 3.6], [.2, .05, .82, .72, .7, 3.6], [-.8, .1, .8, .74, .68, 3.4], [-1.5, .18, .66, .64, .56, 3], [-2.1, .27, .48, .46, .4, 2.6], [-2.8, .33, .36, .34, .3, 2.3], [-4.2, .42, .24, .24, .22, 2.1], [-5.6, .5, .16, .17, .16, 2], [-5.95, .52, .08, .08, .08, 2]]
 	bryla(T, func(_z, st): return B if st < -40 else A)
 	# boczne komory awioniki z klapami
@@ -151,7 +152,7 @@ func ah64() -> void:
 		var o := Vector3(s * .66, -.27, 0); bryla(E, A, o); for z in [1.9, 1.4, .9]: naklejka(E, z, z - .42, -20, 34, C, .008, o, [s]); naklejka(E, z - .03, z - .39, -17, 31, A, .013, o, [s])
 	# kabina z płaskich szyb, w dwóch stopniach
 	var K := [[2.62, .3, .3, .06, .1, 3], [2.4, .32, .42, .24, .2, 3.6], [2.0, .4, .5, .58, .3, 4.4], [1.5, .44, .54, .72, .3, 4.6], [1.3, .46, .55, .78, .3, 4.6], [.95, .5, .57, 1.06, .3, 4.6], [.65, .52, .57, 1.14, .3, 4.6], [.0, .54, .55, 1.12, .3, 4.4], [-.35, .54, .48, .9, .3, 3.6], [-.5, .54, .3, .7, .3, 3]]
-	bryla(K, C); for q in [[2.52, 2.02], [1.94, 1.42], [1.24, .74], [.66, .0]]: szyba(K, q[0], q[1], 0, 42, G, GL); naklejka(K, q[0], q[1], 52, 86, "275064", .022); naklejka(K, q[0] - .05, lerpf(q[0], q[1], .55), 58, 70, GL, .032)
+	bryla(K, A); szyba(K, 2.52, 1.96, func(u): return lerpf(30, 47, u), 86.5); szyba(K, 2.3, 1.3, func(u): return lerpf(14, 0, minf(u * 2, 1)), 41); szyba(K, 1.24, .92, 52, 86.5); szyba(K, 1.16, .06, 0, 41)
 	# grzbiet i silniki
 	var S := [[.0, .9, .2, .3, .2, 2.6], [-.25, .94, .44, .62, .3, 3], [-.9, .94, .46, .66, .3, 3], [-1.6, .86, .36, .44, .3, 2.6], [-2.3, .7, .14, .16, .14, 2.2]]
 	bryla(S, func(_z, st): return A if st < 50 else B)
@@ -183,7 +184,7 @@ func ah64() -> void:
 
 # ---------- Comanche: kanciasty, z ostrą krawędzią na burcie, śmigło w obudowie, zakryta piasta ----------
 func rah() -> void:
-	const A := "848b91"; const B := "5c636a"; const C := "a6adb2"; const G := "17404d"; const GL := "3c7787"; const CZR := "e23a2c"
+	const A := "848b91"; const B := "5c636a"; const C := "a6adb2"; const CZR := "e23a2c"
 	var T := [[3.3, .06, -.17, -.09, -.02], [3.16, .2, -.32, -.08, .06], [2.75, .45, -.53, -.05, .2], [1.85, .74, -.75, .0, .5], [.9, .9, -.83, .05, .8], [.0, .96, -.84, .09, 1.0], [-.9, .95, -.76, .13, 1.06], [-1.6, .82, -.6, .18, 1.0], [-2.3, .64, -.38, .25, .9], [-3.4, .46, -.06, .35, .78], [-4.4, .36, .18, .45, .76]]
 	bryla(T, func(_z, st): return B if st < 0 else A, Vector3.ZERO, .3)
 	naklejka(T, 3.2, -4.3, -3, 3, C, .012) # jaśniejsza krawędź burty
@@ -191,7 +192,7 @@ func rah() -> void:
 	for i in 5: naklejka(T, -2.5 - i * .32, -2.72 - i * .32, -34, -10, "25282b", .014) # szczeliny chłodzące wydech w belce ogonowej
 	# kabina
 	var K := [[2.5, .1, .1, .2, .24], [2.3, .3, .12, .3, .42], [1.85, .46, .2, .46, .92], [1.4, .54, .24, .6, 1.2], [1.05, .57, .28, .7, 1.36], [.5, .58, .3, .8, 1.5], [.0, .56, .3, .86, 1.52], [-.4, .5, .3, .86, 1.44], [-.6, .4, .3, .8, 1.3]]
-	bryla(K, C, Vector3.ZERO, .3); for q in [[2.26, 1.74], [1.66, 1.12], [1.0, .46], [.36, -.26]]: szyba(K, q[0], q[1], 4, 44, G, GL); naklejka(K, q[0], q[1], 54, 86, "235161", .022)
+	bryla(K, A, Vector3.ZERO, .3); szyba(K, 2.3, 1.76, 6, 86.5); szyba(K, 1.66, .92, 5, 83); szyba(K, .82, -.16, 5, 80)
 	# grzbiet, wloty i zakryta piasta
 	var S := [[-.1, .3, .8, 1.1, 1.3], [-.5, .54, .8, 1.15, 1.86], [-1.0, .56, .8, 1.15, 1.92], [-1.7, .48, .75, 1.05, 1.6], [-2.6, .3, .7, .85, 1.08], [-3.4, .1, .7, .74, .8]]
 	bryla(S, func(_z, st): return A if st < 0 else B, Vector3.ZERO, .3)

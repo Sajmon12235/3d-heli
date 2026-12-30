@@ -20,7 +20,12 @@ func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var 
 # samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
-func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); return w
+func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); szyby(n, w); return w
+static var szklo: ShaderMaterial
+static func szyby(n: String, r: Node) -> void: # szkło leży w osobnej siatce <nazwa>_s
+	if not ResourceLoader.exists("res://grafika/%s_s.res" % n): return
+	if szklo == null: szklo = ShaderMaterial.new(); szklo.shader = load("res://shadery/szklo.gdshader")
+	var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s_s.res" % n); w.material_override = szklo; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.add_child(w)
 func nowy_samolot() -> Node3D:
 	var k := grafika_z("samolot", zywe); s_podwozie = grafika_z("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
 	for o in SILNIKI: var w := grafika_z("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)
@@ -175,7 +180,7 @@ func zmien_smiglowiec(id: String) -> void:
 	if smig: smig.queue_free()
 	smig_id = id; smig = Node3D.new(); zywe.add_child(smig); var o := zbuduj(d, id, smig, mat); przechyl = o[0]; wirnik = o[1]; ogon = o[2]; dzialko = o[3]
 static func zbuduj(dane: Dane, id: String, rodzic: Node3D, m: Material) -> Array:
-	var c := dane.smiglowiec(id); var p := Node3D.new(); rodzic.add_child(p); var r := [p]; var k := MeshInstance3D.new(); k.mesh = load("res://grafika/h_%s.res" % id); k.material_override = m; p.add_child(k)
+	var c := dane.smiglowiec(id); var p := Node3D.new(); rodzic.add_child(p); var r := [p]; var k := MeshInstance3D.new(); k.mesh = load("res://grafika/h_%s.res" % id); k.material_override = m; p.add_child(k); szyby("h_" + id, k)
 	for i in 3:
 		var n: String = "h_" + id + ["_r", "_t", "_g"][i]; if not ResourceLoader.exists("res://grafika/%s.res" % n): r.append(null); continue
 		var q := MeshInstance3D.new(); q.mesh = load("res://grafika/%s.res" % n); q.material_override = m; q.position = c.osie[i]; p.add_child(q); r.append(q)

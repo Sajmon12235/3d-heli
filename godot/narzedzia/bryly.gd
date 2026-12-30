@@ -3,7 +3,7 @@ extends SceneTree
 # Dziób patrzy w +z. Używają tego samolot.gd, smiglowce.gd i okret.gd.
 
 # trójkąty jednej siatki; każda część jest wygładzana osobno, krawędzie ostrzejsze niż 40 stopni zostają ostre
-var tr: Array = []; var mniej := 1.0; var tf := Transform3D.IDENTITY # tf przesuwa i obraca kolejne części
+var tr: Array = []; var szklo: Array = []; var mniej := 1.0; var tf := Transform3D.IDENTITY # tf przesuwa i obraca kolejne części
 func czesc(t: Array, na_zewnatrz := true) -> void: # t: [a, b, c, kolor]
 	var s := Vector3.ZERO; for q in t: s += q[0] + q[1] + q[2]
 	s /= t.size() * 3.0; var obj := 0.0; for q in t: obj += (q[0] - s).dot((q[1] - s).cross(q[2] - s))
@@ -22,11 +22,15 @@ func dodaj(t: Array, odwroc: bool) -> void:
 		for i in 3:
 			var s := Vector3.ZERO; for n in wpis[Vector3i((q[i] * 900).round())]: if n.normalized().dot(m) > .766: s += n
 			nn.append(s.normalized())
-		tr.append([q[0], q[1], q[2], nn, Color(q[4])])
-func zapisz(nazwa: String) -> void:
+		if q[4] == "szklo": szklo.append([q[0], q[1], q[2], nn, Color.WHITE]) # osobna siatka z materiałem szkła
+		else: tr.append([q[0], q[1], q[2], nn, Color(q[4])])
+func zapisz(nazwa: String) -> void: # szyby trafiają do <nazwa>_s.res
+	siatka(nazwa, tr); if szklo.size(): siatka(nazwa + "_s", szklo)
+	tr = []; szklo = []
+func siatka(nazwa: String, l: Array) -> void:
 	var t := SurfaceTool.new(); t.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for q in tr: for i in 3: t.set_color(q[4]); t.set_normal(q[3][i]); t.add_vertex(q[i])
-	t.index(); var m := t.commit(null, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES); print(nazwa, ": ", tr.size(), " trójkątów, ", m.get_aabb()); ResourceSaver.save(m, "res://grafika/%s.res" % nazwa, ResourceSaver.FLAG_COMPRESS); tr = []
+	for q in l: for i in 3: t.set_color(q[4]); t.set_normal(q[3][i]); t.add_vertex(q[i])
+	t.index(); var m := t.commit(null, Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES); print(nazwa, ": ", l.size(), " trójkątów, ", m.get_aabb()); ResourceSaver.save(m, "res://grafika/%s.res" % nazwa, ResourceSaver.FLAG_COMPRESS)
 
 # ---------- kadłuby z tabeli przekrojów ----------
 func z_tabeli(t: Array, z: float) -> Array: # gładkie przejście między wierszami tabeli
@@ -80,9 +84,9 @@ func naklejka(T: Array, z0: float, z1: float, dol, gora, kolor: String, odst := 
 				var u: float = float(i + e[0]) / nz; var z := lerpf(z0, z1, u); var a: float = dol.call(u) if dol is Callable else dol; var b: float = gora.call(u) if gora is Callable else gora; q.append(pkt(T, z, lerpf(a, b, float(j + e[1]) / na), odst) * Vector3(s, 1, 1) + o)
 			t.append([q[0], q[1], q[2], kolor]); t.append([q[0], q[2], q[3], kolor]); sr += q[0]; n += 1
 		var k := z_tabeli(T, (z0 + z1) / 2); latka(t, sr / n - o - Vector3(0, k[0] if k.size() == 5 else k[2], (z0 + z1) / 2) + Vector3(0, .001, 0))
-func szyba(T: Array, z0: float, z1: float, a0, a1, kolor: String, blask: String, o := Vector3.ZERO, strony := [1, -1]) -> void: # szyba z ukośnym odbiciem nieba
-	naklejka(T, z0, z1, a0, a1, kolor, .022, o, strony); var f := func(u: float, p: float) -> float: var a: float = a0.call(u) if a0 is Callable else a0; var b: float = a1.call(u) if a1 is Callable else a1; return lerpf(a, b, p)
-	naklejka(T, lerpf(z0, z1, .12), lerpf(z0, z1, .88), func(u): return f.call(.12 + u * .76, clampf(.6 - u * .5, .08, .8)), func(u): return f.call(.12 + u * .76, clampf(.92 - u * .5, .08, .92)), blask, .032, o, strony)
+func szyba(T: Array, z0: float, z1: float, a0, a1, o := Vector3.ZERO, strony := [1, -1]) -> void: # tafla szkła w ciemnej uszczelce
+	var g := func(a, d: float): return (func(u): return a.call(u) + d) if a is Callable else a + d
+	naklejka(T, z0 + .022, z1 - .022, g.call(a0, -2.0), g.call(a1, 2.0), "191c1d", .019, o, strony); naklejka(T, z0, z1, a0, a1, "szklo", .027, o, strony)
 
 # ---------- płaty ----------
 const PROFIL := [[0, 0], [.012, .2], [.05, .36], [.13, .47], [.28, .5], [.48, .43], [.7, .27], [.72, .255], [1, .025]]

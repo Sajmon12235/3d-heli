@@ -1,7 +1,7 @@
 extends Node3D
 # Modele z bliska, z kilku stron: godot --path godot res://testy/podglad.tscn -- katalog samolot|smiglowce|okret
 var m := Widok.material_modeli(); var k := Camera3D.new(); var kat := ""; var nr := 0
-func siatka(n: String, r: Node, p := Vector3.ZERO) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = m; w.position = p; r.add_child(w); return w
+func siatka(n: String, r: Node, p := Vector3.ZERO) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = m; w.position = p; r.add_child(w); Widok.szyby(n, w); return w
 func zdj(kier: Vector3, rozm: float, cel: Vector3) -> void:
 	k.size = rozm; k.look_at_from_position(cel + kier.normalized() * 100, cel); for n in 3: await get_tree().process_frame
 	await RenderingServer.frame_post_draw; get_viewport().get_texture().get_image().save_png("%s/p%d.png" % [kat, nr]); nr += 1

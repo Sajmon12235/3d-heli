@@ -59,7 +59,7 @@ func malowanie() -> void:
 	var k2 := katy(8.2, 6.0, 7.2); na_kadlubie(8.6, 7.8, k2[0], k2[1], "aab4bb", .03, 1, 3); na_kadlubie(8.53, 7.87, k2[0] + .8, k2[1] - .8, "e6eaec", .045, 1, 3)
 	# kabina: szyby czołowe i boczne ułożone na garbie, z ramkami
 	na_kadlubie(16.75, 15.35, 41, 90, "39464f", .03, 4, 8)
-	na_kadlubie(16.62, 15.72, 74, 88.8, SZYBA, .05, 3, 3); na_kadlubie(16.58, 15.62, 58.5, 72.4, SZYBA, .05, 3, 3); na_kadlubie(16.5, 15.5, 44, 57, SZYBA, .05, 3, 3)
+	na_kadlubie(16.62, 15.72, 74, 88.8, "szklo", .05, 3, 3); na_kadlubie(16.58, 15.62, 58.5, 72.4, "szklo", .05, 3, 3); na_kadlubie(16.5, 15.5, 44, 57, "szklo", .05, 3, 3)
 	for z in [10.6, -13.6]: na_kadlubie(z + .85, z - .85, -66, -36, "8fa3b0", .03, 3, 3) # luki bagażowe
 
 # ---------- płaty ----------

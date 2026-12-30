@@ -111,10 +111,9 @@ func wieza() -> void:
 	for i in 5: pret(Vector3(X - 1.86, D + .35 + i * .42, 6.55), Vector3(X - 1.86, D + .35 + i * .42, 6.95), .025, CIE, 4)
 	okna(X - 1.56, -7.8, -1.2, D + 3.2, .42, 7); klocek(Vector3(X - 1.62, D + 3.15, .3), Vector3(.3, 1.1, 1.8), JAS); relingi(X - 1.9, -10.1, X + 1.9, 9.1, D + 2.28)
 	# mostek: pochylony pas szyb dookoła
-	bryl(X, 1.3, 8.2, 1.75, D + 4.05, D + 4.55, JAS); bryl(X, 1.25, 8.35, 1.8, D + 4.55, D + 5.2, OKN, -.1); bryl(X, 1.05, 8.5, 1.98, D + 5.2, D + 5.5, JAS, .05)
+	bryl(X, 1.3, 8.2, 1.75, D + 4.05, D + 4.55, JAS); bryl(X, 1.25, 8.35, 1.8, D + 4.55, D + 5.2, "szklo", -.1); bryl(X, 1.05, 8.5, 1.98, D + 5.2, D + 5.5, JAS, .05)
 	for i in 8: var z := 1.8 + i * .88; for s in [1, -1]: pret(Vector3(X + s * 1.8, D + 4.55, z), Vector3(X + s * 1.91, D + 5.2, z), .045, JAS, 4)
 	for i in 5: var x := X - 1.3 + i * .65; for q in [[1.25, -.1], [8.35, .1]]: pret(Vector3(x, D + 4.55, q[0]), Vector3(x, D + 5.2, q[0] + q[1]), .045, JAS, 4)
-	for i in 7: klocek(Vector3(X - 1.88, D + 5.02, 2.1 + i * .88), Vector3(.03, .13, .42), "5b98aa")
 	klocek(Vector3(X - 2.3, D + 4.5, 6.6), Vector3(.9, .1, 2.0), CIE); relingi(X - 2.72, 5.65, X - 1.9, 7.55, D + 4.55); pret(Vector3(X - 1.7, D + 3.6, 6.6), Vector3(X - 2.6, D + 4.46, 6.6), .06, CIE)
 	# dach mostka: kopuły łączności, reflektor, szperacz
 	pion([[1.35, .001, BIA], [1.28, .3, BIA], [1.08, .53, BIA], [.8, .62, BIA], [.5, .56, BIA], [.3, .42, BIA], [.0, .42, JAS]], Vector3(X, D + 5.5, 5.4), 20); pion([[.8, .001, BIA], [.74, .2, BIA], [.55, .33, BIA], [.3, .3, BIA], [.0, .22, JAS]], Vector3(X - 1.0, D + 5.5, 3.2), 14)
@@ -163,12 +162,12 @@ func wyposazenie() -> void:
 	tf = Transform3D.IDENTITY
 func zaparkowane() -> void: # dwie Cobry ze złożonymi łopatami
 	for q in [[-6.0, .5], [-19.0, .5]]:
-		var b := tr.size(); mniej = .55; cobra_kadlub(); kula(Vector3(0, -.56, 2.175), .19, "474b2f"); karabin(Vector3(0, -.59, 2.45), 1.0, .06); klocek(Vector3(0, 2.32, -.39), Vector3(.24, .14, 1.3), "474b2f"); for s in [1, -1]: klocek(Vector3(0, 2.3, -.39 + s * 2.4), Vector3(.44, .05, 3.6), "26292a"); klocek(Vector3(0, 2.3, -.39 + s * 4.3), Vector3(.44, .05, .3), PIASEK)
+		var b := tr.size(); var bs := szklo.size(); mniej = .55; cobra_kadlub(); kula(Vector3(0, -.56, 2.175), .19, "474b2f"); karabin(Vector3(0, -.59, 2.45), 1.0, .06); klocek(Vector3(0, 2.32, -.39), Vector3(.24, .14, 1.3), "474b2f"); for s in [1, -1]: klocek(Vector3(0, 2.3, -.39 + s * 2.4), Vector3(.44, .05, 3.6), "26292a"); klocek(Vector3(0, 2.3, -.39 + s * 4.3), Vector3(.44, .05, .3), PIASEK)
 		mniej = 1.0; klocek(Vector3(.32, 1.977, -5.568), Vector3(.03, 1.7, .2), "262a2b", Basis(Vector3.RIGHT, .5))
-		var P := Transform3D(Basis(Vector3.UP, q[1]), Vector3(-1.8, D + 1.13, q[0] + .6)); for i in range(b, tr.size()): var t: Array = tr[i]; for j in 3: t[j] = P * t[j]; t[3][j] = P.basis * t[3][j]
+		var P := Transform3D(Basis(Vector3.UP, q[1]), Vector3(-1.8, D + 1.13, q[0] + .6)); for t in tr.slice(b) + szklo.slice(bs): for j in 3: t[j] = P * t[j]; t[3][j] = P.basis * t[3][j]
 func _init() -> void:
 	kadl(); malunek(); wieza(); wyposazenie(); zaparkowane()
-	var P := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(4, 0, 152)); for t in tr: for j in 3: t[j] = P * t[j]; t[3][j] = P.basis * t[3][j]
+	var P := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(4, 0, 152)); for t in tr + szklo: for j in 3: t[j] = P * t[j]; t[3][j] = P.basis * t[3][j]
 	zapisz("okret")
 	# radar: wygięta kratownica, środek obrotu w radar_okretu
 	for i in 7: var a := (i - 3) * .17; klocek(Vector3(sin(a) * 2.6, .05, cos(a) * 2.6 - 2.5), Vector3(.46, .8, .06), BIA, Basis(Vector3.UP, a)); klocek(Vector3(sin(a) * 2.6, .05, cos(a) * 2.6 - 2.45), Vector3(.05, .84, .1), JAS, Basis(Vector3.UP, a))
