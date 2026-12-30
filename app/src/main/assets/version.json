@@ -1,9 +1,9 @@
 {
-  "code": 67,
-  "name": "9.5",
+  "code": 68,
+  "name": "9.6",
   "shell": 1,
-  "notes": "9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
+  "notes": "9.6: Działko Apache'a i Comanche'a tak samo głośne jak karabiny pozostałych śmigłowców.\n9.5: Muzyka standardowo na 20%. Działko cichsze o kolejne 30%.\n9.4: Działko Apache'a i Comanche'a cichsze o 30%. Comanche szerszy o 15%.\n9.3: Gra sama sprawdza aktualizacje. Przycisk nowej wersji miga na czerwono. Przed aktualizacją widać listę zmian, a instalacja rusza po naciśnięciu OK.",
   "files": {
-    "index.html": "3fd96a578ed5184086c0e572c92f500aac3fb3f1b2efec405092a1267690a608"
+    "index.html": "535fa5cb946e274d2b1f1df76e0375cf482399b4e9d05129088218c7a139afe2"
   }
 }
