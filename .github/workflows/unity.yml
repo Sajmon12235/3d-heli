@@ -1,0 +1,44 @@
+name: Heli Attack 2 (Unity)
+on:
+  push:
+    branches: [unity]
+    paths: ['unity/**', '.github/workflows/unity.yml']
+permissions:
+  contents: write
+jobs:
+  zasady:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet run -c Release --project unity/testy
+  apk:
+    needs: zasady
+    runs-on: ubuntu-latest
+    env: { MA_LICENCJE: "${{ secrets.UNITY_LICENSE != '' }}" }
+    steps:
+      - if: env.MA_LICENCJE != 'true'
+        run: echo "::warning::Brak sekretu UNITY_LICENSE, więc APK nie powstanie. Instrukcja jest w unity/README.md."
+      - if: env.MA_LICENCJE == 'true'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+      - if: env.MA_LICENCJE == 'true'
+        uses: actions/checkout@v4
+      - if: env.MA_LICENCJE == 'true'
+        uses: actions/cache@v4
+        with: { path: unity/Library, key: "unity-${{ hashFiles('unity/Assets/**', 'unity/Packages/**') }}", restore-keys: unity- }
+      - if: env.MA_LICENCJE == 'true'
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with: { projectPath: unity, targetPlatform: Android, buildMethod: HeliAttack.Editor.Build.Android, versioning: None, allowDirtyBuild: true }
+      - if: env.MA_LICENCJE == 'true'
+        uses: actions/upload-artifact@v4
+        with: { name: heli-attack-2, path: unity/build/Android/heli-attack-2.apk }
+      - if: env.MA_LICENCJE == 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --prerelease --target unity --title "Heli Attack 2 (próba w Unity)" --notes "Próbna wersja na Androida 8.0 lub nowszego, telefony 64-bitowe."
+          gh release upload heli-attack-2 unity/build/Android/heli-attack-2.apk --clobber
