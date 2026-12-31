@@ -18,3 +18,4 @@
 1.17: Żółty licznik w misjach pokazuje sumę punktów ze wszystkich plansz i nie zeruje się na kolejnej. Wynik samej misji widać na pauzie i po wygranej.
 1.18: Jungle Strike: w połowie misji osiem śmigłowców wroga atakuje lotniskowiec, trzeba je strącić. City Hit: na lotniskowiec lecą rakiety balistyczne, zestrzel je w powietrzu. Nowe, mocniejsze dźwięki wybuchów pojazdów, dużych celów i maszyn w powietrzu.
 1.19: Poprawiony tekst w Jak grać.
+1.20: Wybuchy bez trzeszczenia. Ekran nie czerwienieje i nie szarpie, gdy wróg Cię trafi.

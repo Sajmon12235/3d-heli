@@ -181,7 +181,6 @@ func _draw() -> void:
 	if g.stan == Widok.Stan.LOGO: logo(); return
 	if z == null: menu()
 	else:
-		if z.bol > 0: pole(0, 0, W, H, Color(.75, .1, .05, z.bol * .28))
 		if g.stan == Widok.Stan.ATAK: ekran_ataku(z)
 		elif g.stan == Widok.Stan.GRA and z.faza == Zasady.Faza.WYBOR: pusc(); wybor(z)
 		elif g.stan == Widok.Stan.GRA: gra(z)

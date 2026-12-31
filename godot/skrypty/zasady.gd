@@ -39,7 +39,7 @@ const LUPY := {"major": ["Major uratowany", "Major bezpieczny"], "chip": ["Chip 
 var d: Dane; var pr: Profil; var s: Dane.Smiglowiec; var pl: Dane.Plansza; var misja: int; var kampania: bool; var faza := Faza.GRA; var powod := ""; var nowe: Array = []; var byl := ""
 var wrogowie: Array[Wrog] = []; var wraki: Array[Wrog] = []; var pociski: Array[Pocisk] = []; var flary: Array[Flara] = []; var rzeczy: Array[Rzecz] = []; var cele: Array[Cel] = []; var potem: Array = []; var dzialka: Array[Dzialko] = []; var samolot: Samolot
 var przeszkody: Array[Vector4] = []; var zdarzenia: Array = []; var przywiezione: Array = []
-var punkty := 0; var w_banku := 0; var zycia := 3; var uratowani := 0; var czas := 0.0; var okret := 100.0; var tonie := 0.0; var wstrzas := 0.0; var bol := 0.0; var wlaz := 0.0; var cd_ataku := 0.0
+var punkty := 0; var w_banku := 0; var zycia := 3; var uratowani := 0; var czas := 0.0; var okret := 100.0; var tonie := 0.0; var wstrzas := 0.0; var wlaz := 0.0; var cd_ataku := 0.0
 var fala := 0; var razem := 0; var przerwa := 0.0
 # atak na lotniskowiec (cel typu "def"): 0 czeka, 1 trwa, 2 odparty; najpierw odliczanie, żeby gracz zdążył wrócić
 const ATAKI := {"nalot": [4, 4], "balist": [2, 3, 3, 4]}; var at_cel: Cel; var at_st := 0; var at_t := 0.0; var at_grupa := 0; var at_koniec := 0
@@ -153,7 +153,7 @@ func ostrzezenie() -> String:
 # ---------- start ----------
 func gotow() -> void:
 	obsluga = 0; x = d.ladowisko.x; y = d.ladowisko.y; z = d.ladowisko.z; obroty = .3; stoi = true; vx = 0; vz = 0; hp = 100; pelne_uzbrojenie()
-	lecial = false; ludzie = 0; niesie = ""; cd_ognia = 0; cd_rakiet = 0; cd_flar = 0; martwy = 0; pitch = 0; roll = 0; yaw = PI * .75; rozbity = false; namiar = null; bol = 0; wstrzas = 0
+	lecial = false; ludzie = 0; niesie = ""; cd_ognia = 0; cd_rakiet = 0; cd_flar = 0; martwy = 0; pitch = 0; roll = 0; yaw = PI * .75; rozbity = false; namiar = null; wstrzas = 0
 func pelne_uzbrojenie() -> void: amunicja = s.pociski; lekkie = s.lekkie; ciezkie = s.ciezkie; paliwo = s.bak
 
 func dodaj_wroga(o: Array) -> Wrog:
@@ -349,12 +349,12 @@ func podmuch(a: float, b: float, r: float, n: float, wys := 0.0) -> void:
 
 func ran(n: float) -> void:
 	if martwy > 0 or faza != Faza.GRA: return
-	n *= TRUDNOSC * sila * s.rany; hp -= n; bol = minf(1, .35 + n / 30); wstrzas = maxf(wstrzas, minf(.8, n / 28)); fx(Fx.WIBRUJ, ja(), 60 if n > 8 else 20); if hp > 0: return
+	n *= TRUDNOSC * sila * s.rany; hp -= n; fx(Fx.WIBRUJ, ja(), 60 if n > 8 else 20); if hp > 0: return
 	hp = 0; martwy = .01; fx(Fx.WYBUCH, ja()); baner("Trafiony!")
 
 # ---------- krok gry ----------
 func krok(dt: float) -> void:
-	czas += dt; combo_t -= dt; bol = maxf(0, bol - dt * 1.8); wstrzas = maxf(0, wstrzas - dt * 2.4); if faza != Faza.GRA: return
+	czas += dt; combo_t -= dt; wstrzas = maxf(0, wstrzas - dt * 2.4); if faza != Faza.GRA: return
 	if kampania and martwy <= 0: auto_t -= dt; if auto_t <= 0: auto_t = 30; fx(Fx.ZAPIS, ja())
 	bank(); lec(dt); if faza != Faza.GRA: return
 	radar = kampania and wrogowie.any(func(w): return w.k.id == "radar")
