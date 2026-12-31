@@ -3,3 +3,4 @@
 1.25: Air Force Down has a finale. At the end of the runway turrets catch the plane with cables and an F-35 arrives, hovering and firing its cannon and missiles at you. More vehicles attack the plane.
 1.26: New F-35 model in the Air Force Down finale: a bulkier body, large intakes, dark canopy, retracted landing gear and a flame from the rear nozzle.
 1.27: The F-35 is now scaled to match the Comanche and circles closer to you.
+1.28: The F-35 has 50% more armor.

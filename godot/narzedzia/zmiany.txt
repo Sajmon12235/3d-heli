@@ -26,3 +26,4 @@
 1.25: Air Force Down ma finał. Na końcu pasa wieżyczki łapią samolot linami i nadlatuje F-35, który w zawisie ostrzeliwuje cię z działka i rakietami. Samolot atakuje więcej pojazdów.
 1.26: Nowy model F-35 w finale Air Force Down: masywny kadłub, duże wloty, ciemna kabina, schowane podwozie i płomień z tylnej dyszy.
 1.27: F-35 ma teraz wielkość dopasowaną do Comanche'a i krąży bliżej ciebie.
+1.28: F-35 ma o połowę więcej pancerza.
