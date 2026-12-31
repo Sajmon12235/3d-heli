@@ -64,9 +64,11 @@ jobs:
           gh release view heli-attack-2 >/dev/null 2>&1 || gh release create heli-attack-2 --target main --title "$T" --notes "$N"
           gh release edit heli-attack-2 --title "$T" --notes "$N" --prerelease=false --latest
           # wersja.json na końcu: gra widzi nową wersję dopiero, gdy pliki są już na miejscu
-          gh release upload heli-attack-2 heli-attack-2.apk gra.pck --clobber; gh release upload heli-attack-2 wersja.json --clobber
+          # GitHub czasem zwraca błąd 500 w połowie podmiany pliku, więc wysyłkę ponawiamy
+          wgraj() { for i in 1 2 3 4 5 6; do if gh release upload "$@" --clobber; then return 0; fi; sleep 20; done; return 1; }
+          wgraj heli-attack-2 heli-attack-2.apk; wgraj heli-attack-2 gra.pck; wgraj heli-attack-2 wersja.json
           # dawny odnośnik (wydanie apk) też prowadzi do tej gry; ostatnia wersja w Three.js zostaje obok pod inną nazwą
           if gh release view apk >/dev/null 2>&1; then
             if ! gh release view apk --json assets -q '.assets[].name' | grep -qx stara-9.9.apk; then gh release download apk -p 3d-heli.apk -O stara-9.9.apk; gh release upload apk stara-9.9.apk; fi
-            cp heli-attack-2.apk 3d-heli.apk; gh release upload apk 3d-heli.apk --clobber; gh release edit apk --title "Heli Attack (dawny odnośnik)" --notes "Plik 3d-heli.apk to aktualna gra, ta sama co w wydaniu heli-attack-2. Plik stara-9.9.apk to ostatnia wersja sprzed przejścia na Godota."
+            cp heli-attack-2.apk 3d-heli.apk; wgraj apk 3d-heli.apk; gh release edit apk --title "Heli Attack (dawny odnośnik)" --notes "Plik 3d-heli.apk to aktualna gra, ta sama co w wydaniu heli-attack-2. Plik stara-9.9.apk to ostatnia wersja sprzed przejścia na Godota."
           fi
