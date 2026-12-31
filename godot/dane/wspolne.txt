@@ -36,6 +36,8 @@ kind frak Wyrzutnia_twierdzy 1 0 34 0 2.6 500 35 4.2 mix 0 0 1 0 1.35 0 0 0 1 0 
 kind mega Kolos 0 0 380 9 4.4 3500 38 3 - 0 0 1 0 0 0 0.785 1 0 1 0 2.4 4 0.13 0 27 2
 kind balist Rakieta_balistyczna 0 0 10 14 1.8 250 0 3 - 0 0 1 0 0 0 0.785 1 0 0 0 2.4 4 0.13 0 27 2
 kind titan Behemot 0 0 360 4.2 5.4 4000 40 3 - 0 0 1 0 3.3 0.3 0.785 0 0 0 1 5 4 0.13 0 27 2
+kind lodz Łódź_podwodna 0 0 80 1.3 1.9 1500 48 10 - 0 0 1 0 4.55 2.2 0 0 0 0 0 4.6 4 0.13 16 27 2
+kind torpeda Torpeda 0 0 5 7 1.7 100 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 4.5 27 2
 kind gar Garaż_wroga 1 0 80 0 7.2 900 0 3 - 1 0 1 0 0 0 0.785 0 0 0 0 2.4 4 0.13 0 27 2
 kind barr Blokada_pasa 1 0 40 0 3.4 350 0 3 - 0 0 1 0 0 0 0 0 0 0 0 2.4 4 0.13 0 27 2
 item fuel Paliwo_+35 #ffd23e

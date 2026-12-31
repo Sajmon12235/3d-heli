@@ -285,7 +285,7 @@ func ustaw(dt: float) -> void:
 		if not m.padl:
 			m.padl = true; m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load(plik("camp_open"))
 			else:
-				for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak; for c in q.get_children(): c.material_override = mat_wrak
+				if w.k.id != "lodz": for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak; for c in q.get_children(): c.material_override = mat_wrak
 				if m.wieza and not w.k.lata: m.wieza.rotation.z = randf_range(-.5, .5); m.wieza.position.y -= .15
 				if w.k.staly and w.k.id != "aa" and w.k.id != "flak": m.korzen.scale.y = .42
 		m.korzen.visible = w_zasiegu(w.x, w.z); m.korzen.position = Vector3(w.x, w.y, w.z); if not w.k.staly or w.spada: m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll)

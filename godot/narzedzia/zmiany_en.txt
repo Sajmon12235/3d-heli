@@ -1,1 +1,2 @@
 1.23: The game now speaks Polish, English, German, French, Spanish, Russian and Chinese. It picks your phone's language on its own, and you can change it in Options, on the Language tab. Vehicles no longer wobble when hit.
+1.24: Air Force Down now opens with an attack by three submarines. They surface, send torpedoes at the carrier and fire missiles at your helicopter. Torpedoes can be destroyed. Lobby buttons moved to the left edge of the screen.

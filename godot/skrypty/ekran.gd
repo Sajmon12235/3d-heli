@@ -214,7 +214,8 @@ func menu() -> void:
 	var t := g.wejscie - .5; var pr := g.pr; if t < 3.7: return
 	var u := clampf((t - 3.7) / .45, 0, 1); var k := 1 + .5 * pow(1 - u, 3); var X := x0; draw_set_transform(Vector2(X + 250, 40) * S * (1 - k), 0, Vector2(k, k)); obraz("tytul", X, 0, 540, 97, Color(1, 1, 1, u)); draw_set_transform(Vector2.ZERO)
 	if t < 4.4: return
-	var e := 1 - pow(1 - clampf((t - 4.4) / .6, 0, 1), 3); var x := x0 + 40 - 460 * (1 - e); const w := 374.0; var slot = pr.sloty[pr.slot]; var any := pr.sloty.any(func(q): return q != null); var bieg = pr.bieg(pr.slot)
+	var e := 1 - pow(1 - clampf((t - 4.4) / .6, 0, 1), 3); var x := lewa(96, 322) + 10 - 460 * (1 - e); const w := 374.0; # przy samym brzegu, omija tylko wycięcie na aparat
+	var slot = pr.sloty[pr.slot]; var any := pr.sloty.any(func(q): return q != null); var bieg = pr.bieg(pr.slot)
 	if slot: pisz(x, 102, w, tr("Zapis %d: %s pkt") % [pr.slot + 1, Profil.nf(pr.stat.pkt)], 14)
 	plyta("plyta", x, 124, w, 46, Color(.55, .58, .5)); for i in 3: var q := x + 12 + i * 126; pisz(q, 126, 120, ["Rekord fal", "Misje", "Zniszczone"][i], zmiesc(["Rekord fal", "Misje", "Zniszczone"][i], 13, 114, false)); pisz(q, 142, 120, [Profil.nf(pr.rekord), "%d/4" % pr.ukonczone, Profil.nf(pr.stat.zniszczone)][i], 21, ZLOTY, 0, true)
 	guz(x, 178, w, 47, "Nowa gra" if slot == null else "Kontynuuj misję" if bieg else "Kampania", "i_go", glowny, 22, "glowny", 28)
@@ -232,7 +233,7 @@ func przerwa(z: Zasady) -> void: # pauza, wygrana, porażka
 		for s in g.d.smiglowce: if s.misja == z.misja + 1: i += "\n" + tr("Nowy śmigłowiec: %s.") % s.nazwa if s.id in g.pr.zdobyte() else "\n" + tr("%s: od %s pkt, masz %s.") % [s.nazwa, Profil.nf(s.cena), Profil.nf(g.pr.stat.pkt)]
 	elif k:
 		t = "Samolot zniszczony" if z.powod == "samolot" else "Zestrzelony"; b = "Powtórz misję" if z.kampania else "Zagraj jeszcze raz"
-		i = "%s: %s." % [nz, tr({"samolot": "samolot został zniszczony", "okret": ["okręt zatonął, bo wyrzutnie na plaży strzelały za długo", "śmigłowce wroga zatopiły lotniskowiec", "rakiety balistyczne zatopiły lotniskowiec", "okręt zatonął"][maxi(0, z.misja)]}.get(z.powod, "straciłeś wszystkie śmigłowce"))] if z.kampania else tr("Wynik %s, fala %d.%s") % [Profil.nf(z.punkty), z.fala, " " + tr("Nowy rekord!") if g.rekordowo else ""]
+		i = "%s: %s." % [nz, tr({"samolot": "samolot został zniszczony", "okret": ["okręt zatonął, bo wyrzutnie na plaży strzelały za długo", "śmigłowce wroga zatopiły lotniskowiec", "rakiety balistyczne zatopiły lotniskowiec", "łodzie podwodne zatopiły lotniskowiec"][maxi(0, z.misja)]}.get(z.powod, "straciłeś wszystkie śmigłowce"))] if z.kampania else tr("Wynik %s, fala %d.%s") % [Profil.nf(z.punkty), z.fala, " " + tr("Nowy rekord!") if g.rekordowo else ""]
 	pisz(x, 44, 600, t, zmiesc(t, 42, 520, true), KREM, 0, true); pisz(x, 98, w, i, zmiesc(i, 16, w, false, 2)); guz(x, 142, w, 54, b, "i_go", glowny, 25, "glowny", 31); var y := 204.0
 	if not k and z.kampania: guz(x, y, w, 44, "Zapisz", "i_mSave", zapisy.bind("zapisz")); y += 52
 	if k and not ok and z.kampania and g.pr.bieg(g.pr.slot): guz(x, y, w, 44, "Wczytaj", "i_mLoad", zapisy.bind("wczytaj")); y += 52
@@ -357,8 +358,8 @@ func zegar(c: Vector2, v: float, n: String, k: Color, malo: bool) -> void:
 func pasek(x: float, y: float, w: float, v: float, malo: bool) -> void: for i in 10: pole(x + i * w / 10, y, w / 10 - 1.5, 9, (CZERWONY if malo else ZLOTY) if v * 10 > i else Color(1, 1, 1, .13))
 
 func gra(z: Zasady) -> void:
-	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta(); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore") or z.at_cel and z.at_st < 2; var cel := z.opis_ataku() if z.opis_ataku() else "%s %d/%d" % [tr(c.tekst), c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else tr("Fala %d, cele %d/%d") % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else tr("Fala %d ukończona") % z.fala
-	var cr := zmiesc(cel, 13.5, 154, false, 2); var dwa := szer(cel, cr, false) > 146; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); var pk := Profil.nf(z.suma() if z.kampania else z.punkty); var pr2 := 17.0; while z.kampania and szer(pk, pr2, true) > 58 and pr2 > 9: pr2 -= .5
+	var X := lewa(0, 160) + 10; var c := z.nastepny(); var zl := z.eskorta() and (z.at_cel == null or z.at_st == 2); var bar := zl or z.kampania and z.wrogowie.any(func(w): return w.k.id == "shore") or z.at_cel and z.at_st < 2; var cel := z.opis_ataku() if z.opis_ataku() else "%s %d/%d" % [tr(c.tekst), c.ile - z.zostalo(c), c.ile] if c else "Wróć na okręt" if z.kampania else tr("Fala %d, cele %d/%d") % [z.fala, z.razem - z.wrogowie.size(), z.razem] if z.wrogowie.size() else tr("Fala %d ukończona") % z.fala
+	var cr := zmiesc(cel, 13.5, 154, false, 2); var dwa := szer(cel, cr, false) > 154; var hh := (128.0 if dwa else 112.0) + (16 if bar else 0); obraz("panel", X - 2, 10, 172, hh); var pk := Profil.nf(z.suma() if z.kampania else z.punkty); var pr2 := 17.0; while z.kampania and szer(pk, pr2, true) > 58 and pr2 > 9: pr2 -= .5
 	pisz(X + 13, 13 + (17 - pr2) * .75, 90, pk, pr2, ZLOTY, 0, true)
 	if z.kampania: obraz("i_go", X + 74, 18, 14, 12, Color(KREM, .75)); pisz(X + 90, 15, 20, str(z.zycia), 14, KREM, 0, true); kolo(Vector2(X + 116, 20), 2.6, Color(KREM, .75)); pole(X + 113, 23.5, 6, 7, Color(KREM, .75)); pisz(X + 122, 15, 42, "%d/%d" % [z.ludzie, z.s.miejsca], 14, KREM, 0, true)
 	zegar(Vector2(X + (45 if z.kampania else 84), 63), z.hp / 100, "Pancerz", LIMONKA if z.hp >= 65 else ZLOTY, z.hp < 35); if z.kampania: zegar(Vector2(X + 123, 63), z.paliwo / z.s.bak, "Paliwo", MORSKI, z.paliwo < Zasady.MALO)
@@ -430,6 +431,7 @@ func radar(z: Zasady) -> void:
 	for w in z.wrogowie:
 		if z.ukryty(w) or z.kampania and hypot2(w.x - z.x, w.z - z.z) > 56: continue
 		var p: Vector2 = gdzie.call(w.x, w.z); if w.k.lata: draw_colored_polygon(PackedVector2Array([(p + Vector2(0, -5)) * S, (p + Vector2(4.5, 3.5)) * S, (p + Vector2(-4.5, 3.5)) * S]), Color("ff9ae0"))
+		elif w.lowi == 7: kolo(p, 2.2, Color("ffb13a"))
 		else: kolo(p, 2.5 if w.k.droga else 3.5, Color("ffd23e") if w.k.id == "sam" else Color("7dff9a") if w.k.id == "camp" else Color("ff5a40"))
 	if z.samolot and z.samolot.st < 6: kolo(gdzie.call(z.samolot.x, z.samolot.z), 4, Color("8fc3dc"))
 	var k := kier(sin(z.yaw), cos(z.yaw)); var n := Vector2(-k.y, k.x); draw_colored_polygon(PackedVector2Array([(c + k * 6) * S, (c - k * 4 + n * 4) * S, (c - k * 2) * S, (c - k * 4 - n * 4) * S]), KREM)

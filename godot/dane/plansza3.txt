@@ -1,7 +1,8 @@
 nazwa Air Force Down
 haslo Osłoń samolot!
-opis Podleć do samolotu, a zacznie kołować na koniec pasa. Usuwaj przed nim blokady i niszcz pojazdy, które do was strzelają. Im mniej garaży, tym mniej wrogów. Broń go, aż wystartuje.
+opis Zaraz po starcie wynurzą się trzy łodzie podwodne. Zatop je i niszcz torpedy płynące w lotniskowiec. Potem podleć do samolotu, a zacznie kołować na koniec pasa. Usuwaj przed nim blokady i niszcz pojazdy, które do was strzelają. Im mniej garaży, tym mniej wrogów. Broń go, aż wystartuje.
 samolot 22
+cel def lodzie Zatop łodzie podwodne
 cel plane 1 Osłaniaj samolot do startu
 cel tag block Usuń blokady z pasa
 cel tag gar Zniszcz garaże wroga
