@@ -41,6 +41,8 @@ Gra jest po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chi
 
 ## Sklep Play i płatności
 
+Ta część istnieje tylko na gałęzi `sklep` i czeka na konto w Konsoli Play. Nowości z `main` dołącza się przez `git merge main`. Plik AAB zbuduje się dopiero po połączeniu tej gałęzi z `main` i `godot`, bo klucz podpisu widzi tylko gałąź `godot`. Ostatni gotowy plik leży w wydaniu `sklep-play`.
+
 Są dwa wydania z tego samego kodu. APK z GitHuba ma wszystko odblokowane i aktualizuje się samo. Wersja do Sklepu Play (zestaw eksportu `Sklep`, pakiet `pl.sgtech.heliattack`) ma za darmo pierwszą misję, Fale i dwa śmigłowce, reszta wymaga zakupu, a aktualizuje ją tylko Sklep.
 
 - Zakup obsługuje `skrypty/sklep.gd`. Produkt w Konsoli Play musi mieć identyfikator `pelna_wersja` (jednorazowy). Bez zakupu można zdobyć tylko dwa pierwsze śmigłowce. Liczbę darmowych misji ustawia stała `DARMOWE`, śmigłowców `SMIGLOWCE`, a cenę podaje Konsola.
