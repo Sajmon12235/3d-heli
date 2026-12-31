@@ -21,3 +21,4 @@
 1.20: Wybuchy bez trzeszczenia. Ekran nie czerwienieje i nie szarpie, gdy wróg Cię trafi.
 1.21: Jungle Strike i City Hit: atak na lotniskowiec zaczyna się zaraz po starcie, a pasek okrętu widać od początku. Wybuchy są o połowę cichsze.
 1.22: Ostrzeliwane budynki i hangary stoją nieruchomo.
+1.23: Gra mówi teraz po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chińsku. Sama wybiera język telefonu, a zmienisz go w Opcjach, w zakładce Język. Trafione pojazdy już się nie kołyszą.

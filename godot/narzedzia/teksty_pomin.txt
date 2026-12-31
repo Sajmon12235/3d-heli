@@ -1,0 +1,14 @@
+i_mNew
+i_mMis
+i_mLoad
+i_mSave
+i_mWave
+i_mOpt
+i_mHelp
+i_mUpd
+i_mLobby
+Zdobądź 
+A
+B
+Podwozie
+\u200b

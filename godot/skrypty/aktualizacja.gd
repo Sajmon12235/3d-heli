@@ -32,6 +32,6 @@ static func numer(v: String) -> int:
 	for p in v.split("."): n = n * 1000 + int(p)
 	return n
 func zmiany() -> String: # opis to linie „1.1: tekst”; pokazuje tylko wersje nowsze od tej w telefonie
-	var l := Array(str(dane.get("opis", "")).split("\n")).filter(func(x): return x.contains(": ") and numer(x.get_slice(": ", 0)) > numer(nazwa)); var t := ""
-	for x in l: t += ("[b]Wersja %s[/b]\n" % x.get_slice(": ", 0) if l.size() > 1 else "") + "[ul]%s[/ul]\n" % x.substr(x.find(": ") + 2).replace(". ", ".\n")
-	return t if t else "Poprawki i ulepszenia.\n"
+	var l := Array(str(dane.get("opis" if TranslationServer.get_locale() == "pl" else "opis_en", "")).split("\n")).filter(func(x): return x.contains(": ") and numer(x.get_slice(": ", 0)) > numer(nazwa)); var t := ""
+	for x in l: t += ("[b]" + tr("Wersja %s") % x.get_slice(": ", 0) + "[/b]\n" if l.size() > 1 else "") + "[ul]%s[/ul]\n" % x.substr(x.find(": ") + 2).replace(". ", ".\n")
+	return t if t else tr("Poprawki i ulepszenia.") + "\n"

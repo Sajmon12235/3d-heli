@@ -43,7 +43,7 @@ static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
 func _ready() -> void:
-	pr = Profil.new(d); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
+	pr = Profil.new(d); preload("res://skrypty/jezyk.gd").ustaw(pr.opcje.jezyk); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
 	grafika_z("okret", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = grafika_z("okret_radar", self); radar_o.position = d.radar_okretu
 	for o in d.dzialka: var h := grafika_z("okret_dzialko", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := grafika_z("okret_dzialko_l", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])
 	slonce = DirectionalLight3D.new(); slonce.shadow_opacity = .8; slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; slonce.shadow_bias = .04; slonce.shadow_normal_bias = 1.0; slonce.shadow_blur = 1.2; add_child(slonce); slonce.look_at_from_position(Vector3.ZERO, Vector3(.36, -.78, -.52))
@@ -107,10 +107,10 @@ func zacznij(nr: int, zapis = null) -> void: # nr -1 to tryb Fale
 		wlaz = siatka("wlaz%d" % nr, zywe); wlaz.position = Vector3(g.pl.wlaz.x, 0, g.pl.wlaz.y); drzwi = []; for i in 2: var q := siatka("drzwi%d" % nr, wlaz); q.position = g.pl.drzwi[i]; q.rotation.y = PI * i; drzwi.append(q)
 	if g.samolot: samolot = nowy_samolot()
 	swiatlo("day" if nr < 0 else "noon", 1); zdarzenia()
-	if zapis: if g.stoi: banerek("Zapis %d" % (pr.slot + 1), "Leć dalej")
+	if zapis: if g.stoi: banerek(tr("Zapis %d") % (pr.slot + 1), "Leć dalej")
 	if zapis: if not g.stoi: stan = Stan.PAUZA
 func banerek(a: String, b := "") -> void: baner = [a, b]; baner_t = 3.2
-func komunikat(t: String) -> void: dymek = t; dymek_t = 1.6
+func komunikat(t: String) -> void: dymek = tr(t); dymek_t = 1.6
 func zapisz_misje(i := -1) -> bool:
 	if g == null or not g.moze_zapisac(): return false
 	if i < 0: i = pr.slot
@@ -135,7 +135,7 @@ func atak() -> void:
 	if stan != Stan.GRA or g.faza != Zasady.Faza.GRA: return
 	g.bank()
 	if not g.atak_gotowy():
-		if g.martwy <= 0: banerek("Okręt przeładowuje" if g.cd_ataku > 0 else "Za mało punktów", "Gotowy za %d s" % ceili(g.cd_ataku) if g.cd_ataku > 0 else "Atak kosztuje %s pkt, masz %s" % [Profil.nf(Zasady.ATAK), Profil.nf(pr.stat.pkt)])
+		if g.martwy <= 0: banerek("Okręt przeładowuje" if g.cd_ataku > 0 else "Za mało punktów", tr("Gotowy za %d s") % ceili(g.cd_ataku) if g.cd_ataku > 0 else tr("Atak kosztuje %s pkt, masz %s") % [Profil.nf(Zasady.ATAK), Profil.nf(pr.stat.pkt)])
 		dzwieki.graj("click", .25, .7); return
 	stan = Stan.ATAK; dzwieki.graj("ping", .18); var c: Zasady.Wrog = g.namiar if g.namiar and not g.namiar.k.lata else null; var bd := 45.0
 	if c == null: for w in g.wrogowie: if not w.k.lata and g.widac(w): var q := Vector2(w.x - g.x, w.z - g.z).length(); if q < bd: bd = q; c = w
@@ -273,7 +273,7 @@ func ustaw(dt: float) -> void:
 	var sw := {}; for l in laser: l.visible = false
 	for w in g.wrogowie:
 		sw[w.id] = 1; var m := model(w); m.korzen.visible = w_zasiegu(w.x, w.z) and not ((w.k.kolos or w.k.behemot) and w.up <= 0); if not m.korzen.visible: continue
-		m.korzen.position = Vector3(w.x, w.y, w.z); m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll); m.korzen.scale = Vector3.ONE * w.k.skala * (1.04 if w.trafiony > 0 and not w.k.staly else 1.0); if m.wieza: m.wieza.rotation.y = w.wieza
+		m.korzen.position = Vector3(w.x, w.y, w.z); m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll); m.korzen.scale = Vector3.ONE * w.k.skala; if m.wieza: m.wieza.rotation.y = w.wieza
 		if w.k.klapa: for i in 2: m.czesci[i].position.x = (-1 if i else 1) * minf(1, w.up * 2) * 1.5
 		if w.k.klapa: m.wieza.visible = w.up > .15; m.wieza.position.y = w.k.wieza.y - 2.5 * (1 - clampf((w.up - .3) / .7, 0, 1))
 		if w.k.kolos: for i in 4: m.czesci[i].visible = i > 3 - w.wirniki; m.czesci[i].rotation.y = w.wieza * (1 if i & 1 else -1)

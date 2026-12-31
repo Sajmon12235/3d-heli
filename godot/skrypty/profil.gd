@@ -1,7 +1,7 @@
 class_name Profil
 # Ustawienia, punkty, odblokowane śmigłowce i trzy zapisy kampanii (user://zapis.json)
 const PLIK := "user://zapis.json"; const ZAPIS_MISJI := [1, 1, 1, 1] # podnieś, gdy zmieni się układ misji i stare zapisy w toku przestaną pasować
-var opcje := {"zapis": "auto", "lewy": 1, "wstrzas": 1, "wibracje": 1, "dev": 0, "grafika": "auto", "cienie": 1, "klatki": 0, "wycisz": 0, "ogolna": 8, "muzyka": 2, "strzaly": 10, "silnik": 7, "widok": 1}
+var opcje := {"zapis": "auto", "lewy": 1, "wstrzas": 1, "wibracje": 1, "dev": 0, "grafika": "auto", "cienie": 1, "klatki": 0, "wycisz": 0, "ogolna": 8, "muzyka": 2, "strzaly": 10, "silnik": 7, "widok": 1, "jezyk": "auto"}
 var stat := pusty_stat(); var ukonczone := 0; var sloty: Array = [null, null, null]; var slot := 0; var rekord := 0; var d: Dane; var trwaly := true
 
 static func pusty_stat() -> Dictionary: return {"pkt": 0, "zniszczone": 0, "fala": 0, "smiglowiec": "light", "widziane": ["light"]}

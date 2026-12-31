@@ -190,7 +190,7 @@ func nowa_fala() -> void:
 	if fala > 4: w += ["tank", "sam", "jeep"]
 	for i in n: dodaj_wroga([["truck", "jeep", "tanker"][i] if fala == 1 and i < 3 else "tank" if fala == 2 and i == 0 else "sam" if fala == 3 and i == 0 else w[rng.randi() % w.size()], 0.0, 0.0, "", 0, rng.randi() % 1])
 	if fala > pr.stat.fala: pr.stat.fala = fala
-	razem = n; baner("Fala %d" % fala, "Wystartuj i leć nad ląd. Cele: %d" % n if stoi else "Cele do zniszczenia: %d" % n)
+	razem = n; baner(tr("Fala %d") % fala, tr("Wystartuj i leć nad ląd. Cele: %d") % n if stoi else tr("Cele do zniszczenia: %d") % n)
 
 # ---------- broń gracza ----------
 func celuj() -> void:
@@ -306,7 +306,7 @@ func policz_atak() -> void:
 	at_koniec += 1; if at_st != 1 or at_koniec < at_cel.ile or tonie > 0: return
 	at_st = 2; zarob(2500); cel_gotowy("Premia +3000", "Nalot odparty" if at_cel.tag == "nalot" else "Lotniskowiec ocalony")
 func opis_ataku() -> String: # tekst na ekranie: odliczanie do pierwszej fali
-	return "" if at_st != 1 or at_grupa else ("Nalot na okręt za %d s" if at_cel.tag == "nalot" else "Rakiety balistyczne za %d s") % ceili(at_t)
+	return "" if at_st != 1 or at_grupa else tr("Nalot na okręt za %d s" if at_cel.tag == "nalot" else "Rakiety balistyczne za %d s") % ceili(at_t)
 func atak(dt: float) -> void:
 	var nalot := at_cel.tag == "nalot"
 	if at_st == 0: # rusza zaraz po starcie z pokładu
@@ -318,7 +318,7 @@ func atak(dt: float) -> void:
 	var zywe := 0; for w in wrogowie: if w.lowi > 2: zywe += 1
 	if at_t > 0 and (at_grupa == 0 or zywe > (1 if nalot else 0) or at_t > (34.0 if nalot else 12.0)): return
 	var n: int = g[at_grupa]; at_grupa += 1; at_t = 45.0 if nalot else 15.0; fx(Fx.ALARM, ja())
-	baner("Fala %d z %d" % [at_grupa, g.size()], "%d śmigłowce nad morzem" % n if nalot else "Nadlatują rakiety: %d" % n)
+	baner(tr("Fala %d z %d") % [at_grupa, g.size()], tr("%d śmigłowce nad morzem") % n if nalot else tr("Nadlatują rakiety: %d") % n)
 	for i in n:
 		var w: Wrog
 		if nalot: # co czwarty osłania pozostałych i poluje na gracza
@@ -400,7 +400,7 @@ func lec(dt: float) -> void:
 		cd_rakiet -= dt; cd_ognia -= dt; cd_flar = maxf(0, cd_flar - dt); if ogien and cd_ognia <= 0: cd_ognia = s.tempo; strzel()
 		dz_yaw = clampf(kat(atan2(cel.x - x, cel.z - z) - yaw), -1.6, 1.6); dz_pitch = atan2(y - cel.y, maxf(4, hyp(cel.x - x, cel.z - z))) * .8
 		if not kampania and wrogowie.is_empty():
-			if przerwa <= 0: przerwa = 3; punkty += fala * 250; hp = minf(100, hp + 25); ciezkie = s.ciezkie; lekkie = s.lekkie; baner("Teren czysty", "Premia +%d, pancerz +25" % (fala * 250)); fx(Fx.DOBRZE, ja())
+			if przerwa <= 0: przerwa = 3; punkty += fala * 250; hp = minf(100, hp + 25); ciezkie = s.ciezkie; lekkie = s.lekkie; baner("Teren czysty", tr("Premia +%d, pancerz +25") % (fala * 250)); fx(Fx.DOBRZE, ja())
 			przerwa -= dt; if przerwa <= 0: przerwa = 0; nowa_fala()
 	else:
 		martwy += dt; yaw += 7 * dt; var ziemia := 1 + wzgorze(x, z, 0)
@@ -413,7 +413,7 @@ func lec(dt: float) -> void:
 			var w := mokro(x, z)
 			for n in ludzie: upusc("man", (clampf(x, 10 - LIMX, LIMX - 10) if w else x) + n * 3, brzeg(x) - 6 if w else z + 3)
 			if niesie: upusc(niesie, clampf(x, 10 - LIMX, LIMX - 10), brzeg(x) - 6 if w else z)
-			pociski.clear(); gotow(); lecial = true; auto_t = .5; baner("Nowy śmigłowiec", "Pozostałe życia: %d" % zycia)
+			pociski.clear(); gotow(); lecial = true; auto_t = .5; baner("Nowy śmigłowiec", tr("Pozostałe życia: %d") % zycia)
 	var sn := sin(yaw); var cs := cos(yaw); var px := (vx - ox) / dt * .5 + vx; var pz := (vz - oz) / dt * .5 + vz
 	pitch = damp(pitch, clampf((px * sn + pz * cs) * .018, -.38, .38), 5, dt); roll = damp(roll, clampf(-(px * cs - pz * sn) * .02, -.42, .42), 5, dt)
 	if hp < 35 and martwy <= 0 and los(dt * 14): fx(Fx.DYM, Vector3(x - sn, y + 1, z - cs), .6)
@@ -425,7 +425,7 @@ func pelny() -> bool: return hp > 99.5 and lekkie > s.lekkie - .05 and ciezkie >
 func obsluz(dt: float) -> void: # ludzie wysiadają, tankowanie i naprawa, potem wybór śmigłowca, na końcu podsumowanie misji
 	hp = minf(100, hp + 13 * dt); ciezkie = minf(s.ciezkie, ciezkie + s.ciezkie * .22 * dt); lekkie = minf(s.lekkie, lekkie + s.lekkie * .22 * dt)
 	if kampania: paliwo = minf(s.bak, paliwo + s.bak * .22 * dt); amunicja = minf(s.pociski, amunicja + s.pociski * .22 * dt)
-	if kampania and ludzie > 0: uratowani += ludzie; zarob(ludzie * 1000); napis(ja() + Vector3.UP * 2, "Uratowani: %d, +%d" % [ludzie, ludzie * 1000]); ludzie = 0; fx(Fx.DOBRZE, ja())
+	if kampania and ludzie > 0: uratowani += ludzie; zarob(ludzie * 1000); napis(ja() + Vector3.UP * 2, tr("Uratowani: %d, +%d") % [ludzie, ludzie * 1000]); ludzie = 0; fx(Fx.DOBRZE, ja())
 	if kampania and niesie: przywiezione.append(niesie); napis(ja() + Vector3.UP * 2, "+3000"); zarob(3000); baner(LUPY[niesie][1], "Wykonaj pozostałe cele" if nastepny() else ""); niesie = ""; fx(Fx.DOBRZE, ja())
 	var zajety := not pelny(); if lecial or zajety: obsluga += dt
 	else: obsluga = 0
@@ -462,7 +462,7 @@ func wciagaj(dt: float) -> void: # zwolnij nad ładunkiem, żeby go zaczepić; p
 		"fuel": paliwo = minf(s.bak, paliwo + 35)
 		"ammo": amunicja = minf(s.pociski, amunicja + roundf(s.pociski * .45)); lekkie = minf(s.lekkie, lekkie + ceilf(s.lekkie / 2.0)); ciezkie = minf(s.ciezkie, ciezkie + ceilf(s.ciezkie / 2.0))
 		"armor": hp = minf(100, hp + 35)
-		"man": ludzie += 1; t = "Na pokładzie %d/%d" % [ludzie, s.miejsca]
+		"man": ludzie += 1; t = tr("Na pokładzie %d/%d") % [ludzie, s.miejsca]
 		_: niesie = w.rodzaj; baner(LUPY[niesie][0], "Zawieź go na okręt"); auto_t = .5
 	napis(ja() + Vector3.UP * 2, t); fx(Fx.DOBRZE, ja())
 
@@ -637,7 +637,7 @@ func kolos(w: Wrog, dt: float) -> void: # czterowirnikowa forteca z podziemnego 
 	var n := sin(w.yaw); var c := cos(w.yaw); var tx := 0.0; var tz := 0.0
 	for i in 4:
 		var r: Vector2 = WIRNIKI[i]; var p := Vector3(w.x + r.x * c + r.y * n, w.y + 1, w.z - r.x * n + r.y * c)
-		if cz < .75 - i * .25 and w.wirniki > 3 - i: w.wirniki = 3 - i; fx(Fx.WYBUCH, p, 1.7); wstrzas = maxf(wstrzas, .6); baner("Kolos traci wirnik", "Został 1" if i == 2 else "Zostały %d" % (3 - i))
+		if cz < .75 - i * .25 and w.wirniki > 3 - i: w.wirniki = 3 - i; fx(Fx.WYBUCH, p, 1.7); wstrzas = maxf(wstrzas, .6); baner("Kolos traci wirnik", "Został 1" if i == 2 else tr("Zostały %d") % (3 - i))
 		if w.wirniki <= 3 - i: tx += r.y; tz += r.x; if los(dt * 22): fx(Fx.OGIEN if los(.35) else Fx.DYM, p)
 	w.pitch = tx * .016 + w.v * .008; w.roll = -tz * .013; if not lowy or stoi and nad_okretem(x, z, 0) or dd > k.zasieg: return
 	var q := dt / .95 * (1.25 if cz < .5 else 1.0)

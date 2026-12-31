@@ -1,0 +1,1 @@
+1.23: The game now speaks Polish, English, German, French, Spanish, Russian and Chinese. It picks your phone's language on its own, and you can change it in Options, on the Language tab. Vehicles no longer wobble when hit.

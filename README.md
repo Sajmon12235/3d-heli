@@ -13,7 +13,7 @@ Cztery misje z bossami (Twierdza, Kolos, Behemot, obrona samolotu), tryb fal, ka
 Każda zmiana w `main` buduje w wydaniu `heli-attack-2` plik APK oraz paczkę aktualizacji (Android 8.0 lub nowszy, telefon 64-bitowy).
 
 1. Podnieś `dane/wersja.txt`: `kod nazwa powłoka`. Powłokę podnieś tylko wtedy, gdy zmieniły się `modele/`, ustawienia projektu albo doszła nowa `class_name`: wtedy gra prosi o pobranie całego APK.
-2. Dopisz linię `nazwa: opis zmian` w `narzedzia/zmiany.txt`. Gra pokaże ją przed aktualizacją.
+2. Dopisz linię `nazwa: opis zmian` w `narzedzia/zmiany.txt`. Gra pokaże ją przed aktualizacją. To samo po angielsku dopisz w `narzedzia/zmiany_en.txt`: zobaczą to gracze w pozostałych językach.
 
 Gałęzi `godot` nie usuwaj: jej pamięć podręczna w Actions trzyma klucz podpisu APK, a bez niego nowej wersji nie da się zainstalować na starszej.
 
@@ -31,6 +31,13 @@ Pobierz [Godot 4.7](https://godotengine.org/download), zaimportuj folder `godot`
 - `testy/automat.gd` gra wszystkie misje bez grafiki: `godot --headless --path godot -s testy/automat.gd`.
 - `testy/zdjecia.tscn` przechodzi ekrany i bossów, zapisując zdjęcia, `testy/dotyk.tscn` sprawdza dwa palce naraz.
 - `testy/podglad.tscn` pokazuje modele z bliska: na końcu polecenia dopisz `samolot`, `smiglowce`, `okret` albo `wrogowie`.
+
+## Języki
+
+Gra jest po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chińsku. Domyślnie bierze język systemu (nieznany zastępuje angielski), a wybór jest w Opcjach. Kluczem jest polski tekst w kodzie, tłumaczenia leżą w `dane/jezyk_<kod>.txt`.
+
+- Po zmianie lub dodaniu tekstu uruchom `python3 narzedzia/teksty.py`. Pokaże brakujące i zbędne tłumaczenia.
+- Po zmianie tekstów chińskich lub rosyjskich uruchom `python3 narzedzia/czcionki.py <katalog z czcionkami>`, bo czcionki zawierają tylko używane znaki.
 
 ## Starsze wersje
 
