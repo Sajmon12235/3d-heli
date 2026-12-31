@@ -107,13 +107,6 @@ func opis_misji() -> void:
 func zamknij_mape() -> void:
 	var zywa := g.stan == Widok.Stan.MAPA; zamknij(); if zywa: g.stan = Widok.Stan.GRA
 	elif g.g == null: g.pokaz_swiat(0)
-func karty() -> Array: return KARTY.keys().filter(func(k): return k != "akt" or not g.sklep.aktywny)
-func pelna(nr: int) -> void: # okno zakupu; po zakupie prowadzi do misji, którą gracz chciał zagrać
-	otworz("sklep"); po_zakupie = clampi(nr, 0, 3)
-var po_zakupie := 1
-func po_zakupach() -> void: # w trakcie misji zostajemy w niej, a nowe śmigłowce od razu są do wyboru
-	zamknij(); if g.g == null: mapa(po_zakupie)
-	elif g.g.faza == Zasady.Faza.WYBOR: g.g.lecial = true; g.g.pytaj()
 func zapisy(co: String) -> void: otworz("zapisy"); na_co = co
 func aktualizuj() -> void: otworz("akt"); pisz_tresc(tr("Co się zmieni:") + "\n" + akt.zmiany() + "\n[color=#cfc9b4]%s[/color]" % (tr("Ta wersja wymaga pobrania nowej aplikacji.") if akt.stan == "powloka" else tr("Masz wersję %s. Punkty, śmigłowce i zapisy zostaną.") % akt.nazwa))
 func wstecz() -> bool: # przycisk Wstecz: true, gdy zamknął okno
@@ -210,7 +203,6 @@ func _draw() -> void:
 		"zapisy": rysuj_zapisy()
 		"mapa": rysuj_odprawe()
 		"akt": rysuj_akt()
-		"sklep": rysuj_sklep()
 	if g.dymek_t > 0: var w := szer(g.dymek, 15, false) + 28; var a := clampf(g.dymek_t * 3, 0, 1); pole((W - w) / 2, H - 46, w, 30, Color(.17, .11, .1, .92 * a)); srodkiem((W - w) / 2, H - 46, w, 30, g.dymek, 15, Color(KREM, a))
 	if g.pr.opcje.klatki: pisz(W / 2 - 60, H - 20, 120, tr("%d kl./s") % g.fps, 12, KREM, 1)
 
@@ -231,15 +223,14 @@ func menu() -> void:
 	if bieg: l.append(["Misje", "i_mMis", mapa.bind(int(bieg.misja))])
 	if any: l.append(["Wczytaj", "i_mLoad", zapisy.bind("wczytaj")])
 	l.append(["Fale", "i_mWave", g.zacznij.bind(-1)]); rzad(x, 232, w, 39, l); var n := akt.jest()
-	if g.sklep.aktywny: rzad(x, 278, w, 39, [["Opcje", "i_mOpt", opcje.bind("gra")], ["Jak grać", "i_mHelp", opcje.bind("pomoc")]] + ([] if g.sklep.kupiona else [["Pełna wersja", "i_mNew", pelna.bind(mini(pr.ukonczone, 3)), "plyta_nowa"]]))
-	else: rzad(x, 278, w, 39, [["Opcje", "i_mOpt", opcje.bind("gra")], ["Jak grać", "i_mHelp", opcje.bind("pomoc")], [tr("Nowa wersja %s") % str(akt.dane.get("nazwa", "")) if n else "Aktualizacja", "i_mUpd", aktualizuj if n else opcje.bind("akt"), "plyta_nowa" if n else "plyta"]])
+	rzad(x, 278, w, 39, [["Opcje", "i_mOpt", opcje.bind("gra")], ["Jak grać", "i_mHelp", opcje.bind("pomoc")], [tr("Nowa wersja %s") % str(akt.dane.get("nazwa", "")) if n else "Aktualizacja", "i_mUpd", aktualizuj if n else opcje.bind("akt"), "plyta_nowa" if n else "plyta"]])
 func rzad(x: float, y: float, w: float, h: float, l: Array) -> void:
 	var q := (w - 9.0 * (l.size() - 1)) / l.size(); for i in l.size(): var t: String = l[i][0]; guz(x + i * (q + 9), y, q, h, t, l[i][1] if q > 105 or szer(t, 13, true) < q - 34 else "", l[i][2], 14 if szer(t, 14, true) < q - 30 else 11.5, l[i][3] if l[i].size() > 3 else "plyta")
 func przerwa(z: Zasady) -> void: # pauza, wygrana, porażka
 	pole(0, 0, W, H, Color(0, 0, 0, .32)); var x := x0 + 40; const w := 430.0; var k := g.stan == Widok.Stan.KONIEC; var ok := z.faza == Zasady.Faza.WYGRANA; var nz := z.pl.nazwa; var t := "Pauza"; var i := tr("%s: %s pkt w tej misji, razem %s.") % [nz, Profil.nf(z.punkty), Profil.nf(z.suma())] if z.kampania else tr("Fala %d, wynik %s.") % [z.fala, Profil.nf(z.punkty)]; var b := "Leć dalej"
 	if k and ok:
 		t = "Misja wykonana"; b = "Następna misja" if z.misja < 3 else "Zagraj jeszcze raz"; i = tr("%s: %s punktów, razem masz %s.") % [nz, Profil.nf(z.punkty), Profil.nf(z.suma())]
-		for s in g.d.smiglowce: if s.misja == z.misja + 1: i += "\n" + tr("Nowy śmigłowiec: %s.") % s.nazwa if s.id in g.pr.zdobyte() else "\n" + tr("%s: w pełnej wersji gry.") % s.nazwa if g.pr.platny(s) else "\n" + tr("%s: od %s pkt, masz %s.") % [s.nazwa, Profil.nf(s.cena), Profil.nf(g.pr.stat.pkt)]
+		for s in g.d.smiglowce: if s.misja == z.misja + 1: i += "\n" + tr("Nowy śmigłowiec: %s.") % s.nazwa if s.id in g.pr.zdobyte() else "\n" + tr("%s: od %s pkt, masz %s.") % [s.nazwa, Profil.nf(s.cena), Profil.nf(g.pr.stat.pkt)]
 	elif k:
 		t = "Samolot zniszczony" if z.powod == "samolot" else "Zestrzelony"; b = "Powtórz misję" if z.kampania else "Zagraj jeszcze raz"
 		i = "%s: %s." % [nz, tr({"samolot": "samolot został zniszczony", "okret": ["okręt zatonął, bo wyrzutnie na plaży strzelały za długo", "śmigłowce wroga zatopiły lotniskowiec", "rakiety balistyczne zatopiły lotniskowiec", "łodzie podwodne zatopiły lotniskowiec"][maxi(0, z.misja)]}.get(z.powod, "straciłeś wszystkie śmigłowce"))] if z.kampania else tr("Wynik %s, fala %d.%s") % [Profil.nf(z.punkty), z.fala, " " + tr("Nowy rekord!") if g.rekordowo else ""]
@@ -254,8 +245,7 @@ func wybor(z: Zasady) -> void:
 		var c := g.d.smiglowce[i]; var on: bool = c.id == pr.stat.smiglowiec; var ma: bool = c.id in l; var x := X + i * (w + 6); if on: pole(x - 2.5, y - 2.5, w + 5, h + 5, KREM)
 		pole(x, y, w, h, CIEMNY); if g.pokaz: var t := g.pokaz.get_texture(); var q := minf(w, 58.0 * Pokaz.SZ / Pokaz.WY); draw_texture_rect_region(t, R(x + (w - q) / 2, y + 2, q, q * Pokaz.WY / Pokaz.SZ), Rect2(i * Pokaz.SZ, 0, Pokaz.SZ, Pokaz.WY), Color(1, 1, 1, 1.0 if ma else .35))
 		var kol := KREM if ma else Color(KREM, .55); pisz(x + 9, y + 58, w, c.nazwa, 17.5, kol, 0, true); if c.id in z.nowe: pole(x + w - 40, y + 5, 35, 16, CZERWONY); srodkiem(x + w - 40, y + 5, 35, 16, "Nowy", 10.5)
-		var yy := y + 84; var pl: bool = not ma and pr.platny(c); if pl: pisz(x + 9, yy - 2, w - 12, "Pełna wersja", zmiesc("Pełna wersja", 12.5, w - 14, false), ZLOTY); yy += 17; dotyk(x, y, w, h, pelna.bind(1))
-		elif not ma: pisz(x + 9, yy - 2, w - 12, tr("%s / %s pkt") % [Profil.nf(pr.stat.pkt), Profil.nf(c.cena)] if pr.brama(c) else "Zdobądź " + c.lup, 12.5, ROZ); yy += 17 if szer("Zdobądź " + c.lup, 12.5, false) < w - 12 or pr.brama(c) else 30
+		var yy := y + 84; if not ma: pisz(x + 9, yy - 2, w - 12, tr("%s / %s pkt") % [Profil.nf(pr.stat.pkt), Profil.nf(c.cena)] if pr.brama(c) else "Zdobądź " + c.lup, 12.5, ROZ); yy += 17 if szer("Zdobądź " + c.lup, 12.5, false) < w - 12 or pr.brama(c) else 30
 		for o in [["Szybkość", 1.0], ["Pancerz", .55 / c.rany], ["Paliwo", c.bak / 200], ["Miejsca", c.miejsca / 8.0]]:
 			var bw := minf(44, w * .36); pisz(x + 9, yy, w, o[0], zmiesc(o[0], 12.5, w - bw - 22, false), kol); for j in 5: var bx: float = x + w - bw - 8 + j * bw / 5; pole(bx, yy + 5, bw / 5 - 1, 8, Color(1, 1, 1, .16)); pole(bx, yy + 5, (bw / 5 - 1) * clampf(o[1] * 5 - j, 0, 1), 8, kol)
 			yy += 17
@@ -264,15 +254,15 @@ func wybor(z: Zasady) -> void:
 
 # ---------- opcje, zapisy, mapa, aktualizacja ----------
 func rysuj_opcje() -> void:
-	var o := okienko(minf(680, W - 24), 336); var x := o.x; var y := o.y; var w := minf(680, W - 24); dotyk(0, 0, W, H, func(): pass); pole(x, y, w, 48, Color(.12, .07, .07)); var q := (w - 52) / karty().size(); var i := 0
-	for k in karty():
+	var o := okienko(minf(680, W - 24), 336); var x := o.x; var y := o.y; var w := minf(680, W - 24); dotyk(0, 0, W, H, func(): pass); pole(x, y, w, 48, Color(.12, .07, .07)); var q := (w - 52) / KARTY.size(); var i := 0
+	for k in KARTY:
 		if k == karta: pole(x + i * q, y, q, 48, CIEMNY); pole(x + i * q, y + 45, q, 3, CZERWONY)
 		srodkiem(x + i * q, y, q, 46, KARTY[k], 15); dotyk(x + i * q, y, q, 48, opcje.bind(k)); i += 1
 	for s in [1, -1]: draw_line(Vector2(x + w - 33, y + 24 - 7 * s) * S, Vector2(x + w - 19, y + 24 + 7 * s) * S, KREM, 2 * S, true)
 	dotyk(x + w - 52, y, 52, 48, zamknij); y += 56; var p: Dictionary = g.pr.opcje; var X := x + w - 18; var wiersz := func(t: String, l: Array, k: String) -> void: pass
 	var L := []
 	match karta:
-		"gra": L = [["Zapis kampanii", [["Automatyczny", "auto"], ["Ręczny", "reczny"]], "zapis"], ["Drążek lotu", [["Po lewej", 1], ["Po prawej", 0]], "lewy"], ["Wstrząsy ekranu", TN, "wstrzas"], ["Wibracje", TN, "wibracje"], ["Tryb deweloperski (wszystkie plansze i śmigłowce)", TN, "dev"]]; if g.sklep.aktywny: L.pop_back()
+		"gra": L = [["Zapis kampanii", [["Automatyczny", "auto"], ["Ręczny", "reczny"]], "zapis"], ["Drążek lotu", [["Po lewej", 1], ["Po prawej", 0]], "lewy"], ["Wstrząsy ekranu", TN, "wstrzas"], ["Wibracje", TN, "wibracje"], ["Tryb deweloperski (wszystkie plansze i śmigłowce)", TN, "dev"]]
 		"grafika": L = [["Jakość grafiki", [["Auto", "auto"], ["Niska", "low"], ["Średnia", "mid"], ["Wysoka", "high"]], "grafika"], ["Cienie", TN, "cienie"], ["Licznik klatek", TN, "klatki"]]
 		"dzwiek": L = [["Dźwięk", [["Włączony", 0], ["Wyciszony", 1]], "wycisz"], ["Głośność ogólna", [], "ogolna"], ["Muzyka", [], "muzyka"], ["Strzały i wybuchy", [], "strzaly"], ["Silnik śmigłowca", [], "silnik"]]
 		"pomoc": przewijane(x + 20, y, w - 40, 268); return
@@ -316,16 +306,6 @@ func rysuj_akt() -> void:
 	if akt.stan == "pobieram": pole(o.x + 18, o.y + 285, 434, 12, JASNY); pole(o.x + 18, o.y + 285, 434 * akt.postep() / 100.0, 12, ZLOTY); srodkiem(o.x + 18, o.y + 298, 434, 24, tr("Pobieram… %d%%") % akt.postep(), 14); return
 	guz(o.x + 18, o.y + 330 - 62, 211, 46, "Później", "", zamknij, 16); guz(o.x + 241, o.y + 330 - 62, 211, 46, "OK", "", akt.instaluj, 18, "czerwony")
 
-func rysuj_sklep() -> void:
-	const w := 520.0; const h := 330.0; var o := okienko(w, h); var s: Node = g.sklep; dotyk(0, 0, W, H, func(): pass); var x := o.x + 20; var y := o.y; const q := w - 40
-	pisz(x, y + 12, q, "Dziękujemy!" if s.kupiona else "Pełna wersja", 28, ZLOTY, 0, true); y += 56
-	if s.kupiona:
-		pisz(x, y, q, "Pełna wersja jest odblokowana. Wszystkie misje i śmigłowce czekają.", 17); guz(x, o.y + h - 66, q, 48, "Gramy", "i_go", po_zakupach, 20, "czerwony"); return
-	for t in ["Trzy kolejne misje: Jungle Strike, City Hit i Air Force Down", "Śmigłowce Cobra, Apache i Comanche", "Pojedynki z Kolosem, Behemotem i F-35", "Płacisz raz. Bez reklam i bez abonamentu"]: kolo(Vector2(x + 6, y + 11), 3.5, CZERWONY); var r := zmiesc(t, 16, q - 22, false); pisz(x + 20, y, q - 20, t, r); y += 29
-	if s.info: pisz(x, y + 8, q, s.info, zmiesc(s.info, 14.5, q, false, 2), ROZ)
-	y = o.y + h - 118; if s.stan in ["kupuje", "lacze"] or s.po_polaczeniu: srodkiem(x, y, q, 48, "Łączę ze Sklepem Play…", 17)
-	elif s.stan != "czeka": guz(x, y, q, 48, tr("Odblokuj za %s") % s.cena if s.cena.strip_edges() else "Odblokuj", "", s.kup, 20, "czerwony")
-	guz(x, o.y + h - 58, q / 2 - 5, 42, "Przywróć zakup", "", s.przywroc, 15); guz(x + q / 2 + 5, o.y + h - 58, q / 2 - 5, 42, "Później", "", zamknij, 15)
 func rysuj_odprawe() -> void:
 	pole(0, 0, W, H, Color(.17, .11, .1, .6)); pola.clear(); dotyk(0, 0, W, H, func(): pass); var x := x0 + 10; var w := x1 - x0 - 20; var mw := minf(w * .51, 420); var zywa := g.stan == Widok.Stan.MAPA; pole(x, 10, w, 340, CIEMNY); plotno.position = Vector2(x, 10) * S; plotno.size = Vector2(mw, 340) * S; plotno.queue_redraw()
 	var X := x + mw + 18; var q := w - mw - 36; var y := 22.0
@@ -336,7 +316,6 @@ func rysuj_odprawe() -> void:
 		y += 92
 	pisz(X, y, q, g.d.plansze[sel].nazwa, 25, KREM, 0, true); y += 34; przewijane(X, y, q, 286 - y, 15)
 	if zywa: guz(X, 296, q, 44, "Leć dalej", "", zamknij_mape, 19, "czerwony")
-	elif not g.sklep.wolno(sel): guz(X, 296, q * .36 - 5, 44, "Wróć", "", zamknij_mape, 16); guz(X + q * .36 + 5, 296, q * .64 - 5, 44, "Pełna wersja", "", func(): var n := sel; zamknij_mape(); pelna(n), 19, "czerwony")
 	else: guz(X, 296, q * .36 - 5, 44, "Wróć", "", zamknij_mape, 16); guz(X + q * .36 + 5, 296, q * .64 - 5, 44, "Startuj", "", func(): var n := sel; zamknij(); g.zacznij(n), 19, "czerwony")
 
 const MAPY := [["c98650", "e8b676", "b06a45"], ["3f6d38", "7fa957", "4b6b3c"], ["59635a", "a9ab97", "6d7478"], ["5f7a45", "94a86a", "78828a"]]

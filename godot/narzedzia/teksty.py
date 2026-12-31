@@ -5,7 +5,7 @@ import re,json,sys,pathlib
 G=pathlib.Path(__file__).resolve().parent.parent; T={}
 POMIJ=re.compile(r'^(res:|user:|https?:|[a-z0-9_./%*-]*$|[A-Z]?[a-z]+/|\[|#|KEY|--|shader|presents$|View$|Bearer|Cache|Linux|Heli Attack|\+?%|x%d|OK$|stara|cors|heli-)')
 def dodaj(t,skad): T.setdefault(t.replace('\\n','\n'),skad)
-for p in ['zasady','ekran','widok','aktualizacja','sklep']:
+for p in ['zasady','ekran','widok','aktualizacja']:
     for n,l in enumerate((G/f'skrypty/{p}.gd').read_text(encoding='utf-8').split('\n'),1):
         l=re.sub(r'(^|\s)#(?![0-9a-fA-F]{3}).*$','',l) if not re.search(r'"[^"]*#[^"]*"',l) else re.sub(r'\s# [^"]*$','',l)
         for t in re.findall(r'"((?:[^"\\]|\\.)*)"',l):

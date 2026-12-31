@@ -6,8 +6,7 @@ static func czytaj_stan() -> Dictionary: var j = JSON.parse_string(FileAccess.ge
 static func zapisz_stan(s: Dictionary) -> void: var f := FileAccess.open(STAN, FileAccess.WRITE); if f: f.store_string(JSON.stringify(s))
 func _ready() -> void:
 	var s := czytaj_stan(); var kod := int(FileAccess.get_file_as_string("res://dane/wersja.txt").get_slice(" ", 0))
-	if OS.has_feature("sklep"): pass # wydanie do Sklepu Play aktualizuje tylko Sklep
-	elif s.get("kod", 0) > kod and FileAccess.file_exists(PACZKA):
+	if s.get("kod", 0) > kod and FileAccess.file_exists(PACZKA):
 		if s.get("stan") == "proba": s.stan = "zla"; zapisz_stan(s) # poprzednie uruchomienie nie dotarło do lobby
 		if s.get("stan") in ["nowa", "dobra"]:
 			if s.stan == "nowa": s.stan = "proba"; zapisz_stan(s)

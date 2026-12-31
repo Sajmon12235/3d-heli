@@ -39,14 +39,6 @@ Gra jest po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chi
 - Po zmianie lub dodaniu tekstu uruchom `python3 narzedzia/teksty.py`. Pokaże brakujące i zbędne tłumaczenia.
 - Po zmianie tekstów chińskich lub rosyjskich uruchom `python3 narzedzia/czcionki.py <katalog z czcionkami>`, bo czcionki zawierają tylko używane znaki.
 
-## Sklep Play i płatności
-
-Są dwa wydania z tego samego kodu. APK z GitHuba ma wszystko odblokowane i aktualizuje się samo. Wersja do Sklepu Play (zestaw eksportu `Sklep`, pakiet `pl.sgtech.heliattack`) ma za darmo pierwszą misję, Fale i dwa śmigłowce, reszta wymaga zakupu, a aktualizuje ją tylko Sklep.
-
-- Zakup obsługuje `skrypty/sklep.gd`. Produkt w Konsoli Play musi mieć identyfikator `pelna_wersja` (jednorazowy). Bez zakupu można zdobyć tylko dwa pierwsze śmigłowce. Liczbę darmowych misji ustawia stała `DARMOWE`, śmigłowców `SMIGLOWCE`, a cenę podaje Konsola.
-- Plik AAB buduje `.github/workflows/sklep.yml` przy każdej zmianie na gałęzi `godot`. Leży w wydaniu `sklep-play`.
-- Test zakupu z udawanym Sklepem: `godot --headless --path godot -s testy/sklep.gd`. Wygląd na komputerze: uruchom grę z `-- --sklep`.
-
 ## Starsze wersje
 
 Ostatnia wersja w Three.js (9.9) jest w historii `main` pod commitem `e8e3969`, a wersja 1.2 sprzed kampanii w gałęzi `oryginalna`. Kroje Saira mają licencję OFL (pliki w `godot/czcionki`).
