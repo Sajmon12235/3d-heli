@@ -35,6 +35,6 @@ Dopóki działają, wróg strzela częściej i z daleka.
 Fale
 Tryb bez paliwa i limitu działka: przetrwaj jak najdłużej.
 Obrona lotniskowca
-W Jungle Strike nadlatują śmigłowce, a w City Hit rakiety balistyczne. Gdy usłyszysz alarm, wracaj nad okręt i zestrzel wszystkie. Pasek „Okręt" pokazuje, ile jeszcze wytrzyma.
+Zaraz po starcie w Jungle Strike nadlatują śmigłowce, a w City Hit rakiety balistyczne. Zostań przy okręcie i zestrzel wszystkie. Pasek „Okręt" pokazuje, ile jeszcze wytrzyma.
 Punkty
 Szybkie zniszczenia jedno po drugim mnożą punkty: w misji do 2 razy, w Falach do 5. W głębi lądu cele są warte więcej, a jedna misja daje najwyżej 60 000 punktów.

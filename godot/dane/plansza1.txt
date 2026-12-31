@@ -1,10 +1,10 @@
 wlaz 0 -390 -9.4 0.3 0 9.4 0.3 0
 nazwa Jungle Strike
 haslo Leć nad dżunglę!
-opis W dżungli ukryto bazy śmigłowców szturmowych. Strącaj je w powietrzu, uważaj na szybkostrzelną artylerię na gąsienicach i dotrzyj do ukrytego hangaru na końcu doliny. W połowie misji śmigłowce wroga zaatakują lotniskowiec: wracaj i strąć je wszystkie. Gdy podlecisz do hangaru, właz się otworzy i wyleci z niego Kolos, czterowirnikowa forteca. Zestrzel go i odwieź na okręt chip AI. Little Bird go nie przebije.
+opis W dżungli ukryto bazy śmigłowców szturmowych. Strącaj je w powietrzu, uważaj na szybkostrzelną artylerię na gąsienicach i dotrzyj do ukrytego hangaru na końcu doliny. Zaraz po starcie śmigłowce wroga zaatakują lotniskowiec: strąć je wszystkie. Gdy podlecisz do hangaru, właz się otworzy i wyleci z niego Kolos, czterowirnikowa forteca. Zestrzel go i odwieź na okręt chip AI. Little Bird go nie przebije.
+cel def nalot Odeprzyj nalot na lotniskowiec
 cel tag hind Zestrzel śmigłowce wroga
 cel tag zsu Zniszcz artylerię na gąsienicach
-cel def nalot Odeprzyj nalot na lotniskowiec
 cel tag hbase Zniszcz lądowiska wroga
 cel tag radar Zniszcz stacje radarowe
 cel tag mega Zestrzel Kolosa

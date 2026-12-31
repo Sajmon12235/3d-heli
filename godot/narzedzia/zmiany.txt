@@ -19,3 +19,4 @@
 1.18: Jungle Strike: w połowie misji osiem śmigłowców wroga atakuje lotniskowiec, trzeba je strącić. City Hit: na lotniskowiec lecą rakiety balistyczne, zestrzel je w powietrzu. Nowe, mocniejsze dźwięki wybuchów pojazdów, dużych celów i maszyn w powietrzu.
 1.19: Poprawiony tekst w Jak grać.
 1.20: Wybuchy bez trzeszczenia. Ekran nie czerwienieje i nie szarpie, gdy wróg Cię trafi.
+1.21: Jungle Strike i City Hit: atak na lotniskowiec zaczyna się zaraz po starcie, a pasek okrętu widać od początku. Wybuchy są o połowę cichsze.

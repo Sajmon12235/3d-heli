@@ -306,13 +306,13 @@ func policz_atak() -> void:
 	at_koniec += 1; if at_st != 1 or at_koniec < at_cel.ile or tonie > 0: return
 	at_st = 2; zarob(2500); cel_gotowy("Premia +3000", "Nalot odparty" if at_cel.tag == "nalot" else "Lotniskowiec ocalony")
 func opis_ataku() -> String: # tekst na ekranie: odliczanie do pierwszej fali
-	return "" if at_st != 1 or at_grupa else ("Nalot na lotniskowiec za %d s. Wracaj!" if at_cel.tag == "nalot" else "Rakiety nadlecą za %d s. Wracaj!") % ceili(at_t)
+	return "" if at_st != 1 or at_grupa else ("Nalot na okręt za %d s" if at_cel.tag == "nalot" else "Rakiety balistyczne za %d s") % ceili(at_t)
 func atak(dt: float) -> void:
 	var nalot := at_cel.tag == "nalot"
-	if at_st == 0: # rusza, gdy gracz wykona dwa inne cele
-		if martwy > 0 or stoi or cele.size() - otwarte().size() < 2: return
-		at_st = 1; at_t = clampf(hyp(x - OKRET.x, z - OKRET.y) / 15 + 6, 12, 42); fx(Fx.ALARM, ja()); auto_t = .5
-		baner("Nalot na lotniskowiec!" if nalot else "Wykryto start rakiet!", "Wracaj i strąć śmigłowce" if nalot else "Zestrzel je, zanim trafią w lotniskowiec"); return
+	if at_st == 0: # rusza zaraz po starcie z pokładu
+		if martwy > 0 or stoi or not lecial: return
+		at_st = 1; at_t = clampf(hyp(x - OKRET.x, z - OKRET.y) / 15 + 6, 8, 42); fx(Fx.ALARM, ja()); auto_t = .5
+		baner("Nalot na lotniskowiec!" if nalot else "Wykryto start rakiet!", "Strąć wszystkie śmigłowce" if nalot else "Zestrzel je, zanim trafią w lotniskowiec"); return
 	if at_st != 1 or tonie > 0: return
 	at_t -= dt; var g: Array = ATAKI[at_cel.tag]; if at_grupa >= g.size(): return
 	var zywe := 0; for w in wrogowie: if w.lowi > 2: zywe += 1
