@@ -7,6 +7,7 @@ class Model:
 	var kadlub: MeshInstance3D
 	var wieza: MeshInstance3D
 	var czesci: Array = []
+	var plomien: Node3D
 	var padl := false
 
 var d := Dane.new(); var pr: Profil; var g: Zasady; var stan := Stan.LOGO; var napisy: Array = []; var baner := ["", ""]; var baner_t := 0.0; var dymek := ""; var dymek_t := 0.0; var rekordowo := false
@@ -23,11 +24,11 @@ const BUDOWLE := ["f_bunker", "f_camp", "camp_open", "f_depot", "f_dump", "f_gen
 const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
 func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); szyby(n, w); return w
-static var szklo: ShaderMaterial; static var szklo_p: ShaderMaterial
+static var szklo: ShaderMaterial; static var szklo_p: ShaderMaterial; static var szklo_b: ShaderMaterial
 static func szyby(n: String, r: Node) -> void: # szkło leży w osobnej siatce <nazwa>_s
 	if not ResourceLoader.exists("res://grafika/%s_s.res" % n): return
-	if szklo == null: szklo = ShaderMaterial.new(); szklo.shader = load("res://shadery/szklo.gdshader"); szklo_p = ShaderMaterial.new(); szklo_p.shader = load("res://shadery/szklo_p.gdshader")
-	var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s_s.res" % n); w.material_override = szklo_p if n == "h_light" else szklo; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.add_child(w)
+	if szklo == null: szklo = ShaderMaterial.new(); szklo.shader = load("res://shadery/szklo.gdshader"); szklo_p = ShaderMaterial.new(); szklo_p.shader = load("res://shadery/szklo_p.gdshader"); szklo_b = szklo.duplicate(); szklo_b.set_shader_parameter("wnetrze", Color(.035, .037, .04)); szklo_b.set_shader_parameter("zenit", Color(.2, .22, .25)); szklo_b.set_shader_parameter("horyzont", Color(.66, .68, .68)) # ciemna, przydymiona kabina F-35
+	var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s_s.res" % n); w.material_override = szklo_p if n == "h_light" else szklo_b if n == "f_f35" else szklo; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; r.add_child(w)
 func nowy_samolot() -> Node3D:
 	var k := grafika_z("samolot", zywe); s_podwozie = grafika_z("samolot_podwozie", k); s_wiatraki = []; s_lampy = []
 	for o in SILNIKI: var w := grafika_z("samolot_wentylator", k); w.position = o; s_wiatraki.append(w)
@@ -270,10 +271,17 @@ func zdarzenia() -> void:
 	g.zdarzenia.clear()
 
 # ---------- obiekty na scenie ----------
+var m_plomien: Array = [] # osłona i rdzeń płomienia z dyszy F-35
+func nowy_plomien(r: Node3D) -> Node3D: # wzdłuż osi obróconej dyszy z narzedzia/f35.gd
+	var o := Basis(Vector3.RIGHT, -1.36); var k := Node3D.new(); r.add_child(k); k.position = Vector3(0, -.55, -7.25) + o * Vector3(0, 0, -.85); k.basis = Basis(Quaternion(Vector3.DOWN, o * Vector3.FORWARD))
+	if m_plomien.is_empty(): for i in 2: var t := Efekty.material("plomien"); t.set_shader_parameter("rdzen", float(i)); t.render_priority = 5 + i; m_plomien.append(t)
+	for i in 2: var w := MeshInstance3D.new(); var c := CylinderMesh.new(); c.height = [5.6, 3.8][i]; c.top_radius = [.64, .42][i]; c.bottom_radius = [.2, .06][i]; c.radial_segments = 16; c.rings = 10; c.cap_top = false; c.cap_bottom = false; w.mesh = c; w.position.y = -c.height / 2; w.material_override = m_plomien[i]; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; k.add_child(w)
+	return k
 func model(w: Zasady.Wrog) -> Model:
 	if modele.has(w.id): return modele[w.id]
 	var m := Model.new(); m.korzen = Node3D.new(); zywe.add_child(m.korzen); m.kadlub = siatka("f_" + w.k.id, m.korzen); if jest("f_%s_t" % w.k.id): m.wieza = siatka("f_%s_t" % w.k.id, m.korzen); m.wieza.position = w.k.wieza
 	if w.k.klapa: for i in 2: var q := siatka("lid", m.korzen); q.position.y = 1.46; q.rotation.y = PI * i; m.czesci.append(q)
+	if w.k.id == "f35": m.plomien = nowy_plomien(m.korzen)
 	if w.k.kolos: for r in Zasady.WIRNIKI: var q := siatka("rotor4", m.korzen); q.position = Vector3(r.x, 1.15, r.y); m.czesci.append(q)
 	if w.k.behemot: for r in [[3.7, 4, "subgun"], [-3.7, 4, "subgun"], [3.7, -3.9, "subpod"], [-3.7, -3.9, "subpod"]]: var q := siatka(r[2], m.korzen); q.position = Vector3(r[0], 2.75, r[1]); m.czesci.append(q)
 	modele[w.id] = m; return m
@@ -282,6 +290,7 @@ func w_zasiegu(a: float, b: float) -> bool: return absf(a - g.x) + absf(b - g.z)
 func ustaw(dt: float) -> void:
 	for i in 4: var m: Zasady.Dzialko = g.dzialka[i]; ciws[i][0].rotation.y = PI / 2 + m.yaw; ciws[i][1].rotation.x = m.pitch
 	var sw := {}; for l in laser: l.visible = false
+	for t in m_plomien: t.set_shader_parameter("czas", fmod(g.czas, 200.0))
 	for w in g.wrogowie:
 		sw[w.id] = 1; var m := model(w); m.korzen.visible = w_zasiegu(w.x, w.z) and not ((w.k.kolos or w.k.behemot) and w.up <= 0); if not m.korzen.visible: continue
 		m.korzen.position = Vector3(w.x, w.y, w.z); m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll); m.korzen.scale = Vector3.ONE * w.k.skala; if m.wieza: m.wieza.rotation.y = w.wieza
@@ -294,7 +303,8 @@ func ustaw(dt: float) -> void:
 	for w in g.wraki:
 		sw[w.id] = 1; var m := model(w)
 		if not m.padl:
-			m.padl = true; m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load(plik("camp_open"))
+			m.padl = true; if m.plomien: m.plomien.visible = false
+			m.korzen.scale = Vector3.ONE * w.k.skala; if w.uwolniony: m.kadlub.mesh = load(plik("camp_open"))
 			else:
 				if w.k.id != "lodz": for q in [m.kadlub, m.wieza] + m.czesci: if q: q.material_override = mat_wrak; for c in q.get_children(): c.material_override = mat_wrak
 				if m.wieza and not w.k.lata: m.wieza.rotation.z = randf_range(-.5, .5); m.wieza.position.y -= .15

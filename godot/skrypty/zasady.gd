@@ -742,17 +742,17 @@ func f35(w: Wrog, dt: float) -> void: # finałowy przeciwnik: przylatuje, zawisa
 	w.wznies = damp(w.wznies, maxf(nad_wzgorzem(w.x, w.z, w.vx, w.vz), 3.5 if absf(w.x - p.x) < 22 and absf(w.z - p.z) < 30 else 0.0), 2, dt); w.y = damp(w.y, 11 + w.wznies + sin(czas * 1.5) * .35, 3, dt)
 	w.yaw += clampf(kat((atan2(dx, dz) if lowy else atan2(p.x - w.x, p.z - w.z)) - w.yaw) * 3, -1.7, 1.7) * dt; w.pitch = damp(w.pitch, clampf((w.vx * n + w.vz * c) * .018, -.2, .2), 4, dt); w.roll = damp(w.roll, clampf(-(w.vx * c - w.vz * n) * .03, -.38, .38), 4, dt)
 	if los(dt * 26): fx(Fx.PARA, Vector3(w.x + rnd(-6, 6), .4, w.z + rnd(-6, 6)), .9) # podmuch dysz podrywa pył
-	if los(dt * 16): fx(Fx.PARA, Vector3(w.x - n * 7 + rnd(-.4, .4), w.y - 3, w.z - c * 7 + rnd(-.4, .4)), .8)
+	if los(dt * 16): fx(Fx.PARA, Vector3(w.x - n * 9.6 + rnd(-.4, .4), w.y - 3, w.z - c * 9.6 + rnd(-.4, .4)), .8)
 	if cz < .55 and los(dt * (24 if cz < .3 else 10)): fx(Fx.OGIEN if los(.35) else Fx.DYM, Vector3(w.x - n * 3 + rnd(-1, 1), w.y + .5, w.z - c * 3 + rnd(-1, 1)), 1.3)
 	if not lowy or stoi and nad_okretem(x, z, 0) or dd > k.zasieg or absf(kat(atan2(dx, dz) - w.yaw)) > .5: return
 	var q := dt / .95 * (1.3 if cz < .5 else 1.0)
-	w.c1 -= q; if w.c1 < 0: w.b1 = (w.b1 + 1) % 14; z_burty(w, P.SERIA, 38, 2.8, 2.0, Vector3(1.3, 0, 5.5), w.y - .9); w.c1 = .07 if w.b1 else 1.7; fx(Fx.WROG, w.poz()); fx(Fx.BLYSK, w.poz() + Vector3(n * 6.5 + c * 1.3, -.9, c * 6.5 - n * 1.3), .35)
-	w.c2 -= q; if w.c2 < 0: w.c2 = 6.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 13, 13, 0, Vector3(e * 4.6, 0, -.5), w.y - .8)
+	w.c1 -= q; if w.c1 < 0: w.b1 = (w.b1 + 1) % 14; z_burty(w, P.SERIA, 38, 2.8, 2.0, Vector3(0, 0, 1.6), w.y - 1.6); w.c1 = .07 if w.b1 else 1.7; fx(Fx.WROG, w.poz()); fx(Fx.BLYSK, w.poz() + Vector3(n * 1.6, -1.6, c * 1.6), .4)
+	w.c2 -= q; if w.c2 < 0: w.c2 = 6.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 13, 13, 0, Vector3(e * 1.2, 0, 1.8), w.y - 1.7)
 	if cz > .6: return # uszkodzony dokłada salwy niekierowanych rakiet
 	w.c3 -= q
 	if w.c3 < 0:
 		if w.b2 == 0: salwa_t = czas + 1.4
-		w.b2 = (w.b2 + 1) % 8; z_burty(w, P.SALWOWA, rnd(24, 27), 6, 2.8, Vector3(3.2 if w.b2 & 1 else -3.2, 0, 0), w.y - .8); w.c3 = .1 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
+		w.b2 = (w.b2 + 1) % 8; z_burty(w, P.SALWOWA, rnd(24, 27), 6, 2.8, Vector3(1.3 if w.b2 & 1 else -1.3, 0, 1.8), w.y - 1.7); w.c3 = .1 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
 
 func behemot(w: Wrog, dt: float) -> void: # czołg na czterech gąsienicach z laserem, ukryty w hangarze wykutym w skale
 	var k := w.k; var on := martwy <= 0; var dx := x - w.x; var dz := z - w.z; var dd := hyp(dx, dz)

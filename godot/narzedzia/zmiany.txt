@@ -24,3 +24,4 @@
 1.23: Gra mówi teraz po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chińsku. Sama wybiera język telefonu, a zmienisz go w Opcjach, w zakładce Język. Trafione pojazdy już się nie kołyszą.
 1.24: Air Force Down zaczyna się od ataku trzech łodzi podwodnych. Wynurzają się, wysyłają torpedy w lotniskowiec i strzelają rakietami do śmigłowca. Torpedy można zniszczyć. Przyciski w lobby są przy lewym brzegu ekranu.
 1.25: Air Force Down ma finał. Na końcu pasa wieżyczki łapią samolot linami i nadlatuje F-35, który w zawisie ostrzeliwuje cię z działka i rakietami. Samolot atakuje więcej pojazdów.
+1.26: Nowy model F-35 w finale Air Force Down: masywny kadłub, duże wloty, ciemna kabina, schowane podwozie i płomień z tylnej dyszy.
