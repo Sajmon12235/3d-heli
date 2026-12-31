@@ -271,6 +271,7 @@
 "Zakup się nie udał. Spróbuj ponownie.": "The purchase failed. Try again.",
 "Na tym koncie Google nie ma zakupu pełnej wersji.": "This Google account has not purchased the full version.",
 "Płatność jest w toku. Pełna wersja odblokuje się po jej zakończeniu.": "Your payment is being processed. The full version unlocks when it completes.",
+"%s: w pełnej wersji gry.": "%s: in the full version.",
 "Broń okrętu, startuj!": "Defend the ship, take off!",
 "Wyrzutnie na plaży ostrzeliwują okręt: zniszcz je najpierw. Potem przebij się do twierdzy na końcu pustyni. Gdy podlecisz, wysuną się z niej działa: zniszcz wszystkie, zburz twierdzę i odwieź uwięzionego majora na okręt. Twierdzy Little Bird nie przebije.": "Launchers on the beach are shelling the ship: destroy them first. Then break through to the fortress at the end of the desert. When you get close, its guns will rise: destroy them all, bring down the fortress and fly the captured major back to the ship. Little Bird cannot pierce the fortress.",
 "Obroń okręt: zniszcz wyrzutnie": "Defend the ship: destroy the launchers",

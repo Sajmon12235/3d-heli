@@ -3,6 +3,7 @@ extends Node
 # Rozmawia wprost z wtyczką GodotGooglePlayBilling. Bez class_name, żeby działało też jako aktualizacja starszej aplikacji.
 const PRODUKT := "pelna_wersja" # identyfikator produktu w Konsoli Play: jednorazowy, nie subskrypcja
 const DARMOWE := 1 # tyle pierwszych misji jest za darmo; tryb Fale (numer -1) też
+const SMIGLOWCE := 2 # tyle pierwszych śmigłowców można zdobyć za darmo
 const PLIK := "user://zakup.json"; const OK := 0; const ANULOWANO := 1; const JUZ_KUPIONE := 7; const KUPIONE := 1; const OCZEKUJE := 2
 var aktywny := OS.has_feature("sklep"); var kupiona := false; var cena := ""; var stan := "nic"; var info := ""; var u: Object; var szukam := false; var po_polaczeniu := ""
 # stan: nic, lacze, gotowy, kupuje, czeka (płatność w toku, np. przelew), blad
@@ -17,6 +18,7 @@ func podlacz() -> void:
 	u.initPlugin(); u.connect("connected", polaczono); u.connect("disconnected", func(): stan = "nic" if stan in ["gotowy", "lacze"] else stan); u.connect("connect_error", func(_k, _t): blad("Nie udało się połączyć ze Sklepem Play. Sprawdź internet i spróbuj ponownie."))
 	u.connect("query_product_details_response", produkty); u.connect("query_purchases_response", zakupy); u.connect("on_purchase_updated", po_zakupie); polacz()
 func wolno(nr: int) -> bool: return not aktywny or kupiona or nr < DARMOWE
+func maszyna(nr: int) -> bool: return not aktywny or kupiona or nr < SMIGLOWCE
 func blad(t: String) -> void: stan = "blad"; info = t; szukam = false; po_polaczeniu = ""
 func polacz() -> void:
 	if u == null: blad("Zakup działa tylko w grze zainstalowanej ze Sklepu Play."); return

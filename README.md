@@ -41,9 +41,9 @@ Gra jest po polsku, angielsku, niemiecku, francusku, hiszpańsku, rosyjsku i chi
 
 ## Sklep Play i płatności
 
-Są dwa wydania z tego samego kodu. APK z GitHuba ma wszystko odblokowane i aktualizuje się samo. Wersja do Sklepu Play (zestaw eksportu `Sklep`, pakiet `pl.sgtech.heliattack`) ma za darmo pierwszą misję i Fale, reszta wymaga zakupu, a aktualizuje ją tylko Sklep.
+Są dwa wydania z tego samego kodu. APK z GitHuba ma wszystko odblokowane i aktualizuje się samo. Wersja do Sklepu Play (zestaw eksportu `Sklep`, pakiet `pl.sgtech.heliattack`) ma za darmo pierwszą misję, Fale i dwa śmigłowce, reszta wymaga zakupu, a aktualizuje ją tylko Sklep.
 
-- Zakup obsługuje `skrypty/sklep.gd`. Produkt w Konsoli Play musi mieć identyfikator `pelna_wersja` (jednorazowy). Liczbę darmowych misji ustawia stała `DARMOWE`, a cenę podaje Konsola.
+- Zakup obsługuje `skrypty/sklep.gd`. Produkt w Konsoli Play musi mieć identyfikator `pelna_wersja` (jednorazowy). Bez zakupu można zdobyć tylko dwa pierwsze śmigłowce. Liczbę darmowych misji ustawia stała `DARMOWE`, śmigłowców `SMIGLOWCE`, a cenę podaje Konsola.
 - Plik AAB buduje `.github/workflows/sklep.yml` przy każdej zmianie na gałęzi `godot`. Leży w wydaniu `sklep-play`.
 - Test zakupu z udawanym Sklepem: `godot --headless --path godot -s testy/sklep.gd`. Wygląd na komputerze: uruchom grę z `-- --sklep`.
 

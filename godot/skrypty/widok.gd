@@ -54,7 +54,7 @@ static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
 func _ready() -> void:
-	pr = Profil.new(d); sklep = preload("res://skrypty/sklep.gd").new(); add_child(sklep); if sklep.aktywny: pr.opcje.dev = 0; pr.bez_dev()
+	pr = Profil.new(d); sklep = preload("res://skrypty/sklep.gd").new(); add_child(sklep); pr.sklep = sklep; if sklep.aktywny: pr.opcje.dev = 0; pr.bez_dev()
 	preload("res://skrypty/jezyk.gd").ustaw(pr.opcje.jezyk); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
 	grafika_z("okret", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = grafika_z("okret_radar", self); radar_o.position = d.radar_okretu
 	for o in d.dzialka: var h := grafika_z("okret_dzialko", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := grafika_z("okret_dzialko_l", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])

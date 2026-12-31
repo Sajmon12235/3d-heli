@@ -2,7 +2,7 @@ class_name Profil
 # Ustawienia, punkty, odblokowane śmigłowce i trzy zapisy kampanii (user://zapis.json)
 const PLIK := "user://zapis.json"; const ZAPIS_MISJI := [1, 1, 1, 1] # podnieś, gdy zmieni się układ misji i stare zapisy w toku przestaną pasować
 var opcje := {"zapis": "auto", "lewy": 1, "wstrzas": 1, "wibracje": 1, "dev": 0, "grafika": "auto", "cienie": 1, "klatki": 0, "wycisz": 0, "ogolna": 8, "muzyka": 2, "strzaly": 10, "silnik": 7, "widok": 1, "jezyk": "auto"}
-var stat := pusty_stat(); var ukonczone := 0; var sloty: Array = [null, null, null]; var slot := 0; var rekord := 0; var d: Dane; var trwaly := true
+var stat := pusty_stat(); var ukonczone := 0; var sloty: Array = [null, null, null]; var slot := 0; var rekord := 0; var d: Dane; var trwaly := true; var sklep: Node # w wydaniu do Sklepu Play ogranicza śmigłowce do czasu zakupu
 
 static func pusty_stat() -> Dictionary: return {"pkt": 0, "zniszczone": 0, "fala": 0, "smiglowiec": "light", "widziane": ["light"]}
 func _init(dane: Dane, na_dysku := true) -> void:
@@ -27,7 +27,8 @@ func uzyj(p: Dictionary) -> void:
 	stat.pkt = int(stat.pkt); stat.zniszczone = int(stat.zniszczone); stat.fala = int(stat.fala); stat.widziane = Array(stat.widziane).duplicate(); ukonczone = int(p.get("ukonczone", 0)); bez_dev()
 
 func brama(s: Dane.Smiglowiec) -> bool: return s.misja <= ukonczone # łup z bossa dowieziony na okręt
-func zdobyte() -> Array: return d.smiglowce.filter(func(s): return brama(s) and (stat.pkt >= s.cena or s.id in stat.widziane)).map(func(s): return s.id)
+func platny(s: Dane.Smiglowiec) -> bool: return sklep != null and not sklep.maszyna(d.smiglowce.find(s))
+func zdobyte() -> Array: return d.smiglowce.filter(func(s): return not platny(s) and brama(s) and (stat.pkt >= s.cena or s.id in stat.widziane)).map(func(s): return s.id)
 func dostepne() -> Array: return d.smiglowce.map(func(s): return s.id) if opcje.dev else zdobyte()
 func bez_dev() -> void: # bez trybu dewelopera latasz tylko zdobytą maszyną
 	if opcje.dev: return

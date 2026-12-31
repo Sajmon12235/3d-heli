@@ -271,6 +271,7 @@
 "Zakup się nie udał. Spróbuj ponownie.": "购买失败。请重试。",
 "Na tym koncie Google nie ma zakupu pełnej wersji.": "此 Google 帐号未购买完整版。",
 "Płatność jest w toku. Pełna wersja odblokuje się po jej zakończeniu.": "付款处理中。完成后将解锁完整版。",
+"%s: w pełnej wersji gry.": "%s：完整版提供。",
 "Broń okrętu, startuj!": "保卫航母，起飞！",
 "Wyrzutnie na plaży ostrzeliwują okręt: zniszcz je najpierw. Potem przebij się do twierdzy na końcu pustyni. Gdy podlecisz, wysuną się z niej działa: zniszcz wszystkie, zburz twierdzę i odwieź uwięzionego majora na okręt. Twierdzy Little Bird nie przebije.": "海滩上的发射器正在炮击航母：先摧毁它们。然后突破到沙漠尽头的要塞。靠近时火炮会升起：全部摧毁，夷平要塞，并把被俘的少校送回航母。Little Bird 无法击穿要塞。",
 "Obroń okręt: zniszcz wyrzutnie": "保卫航母：摧毁发射器",
