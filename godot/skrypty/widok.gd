@@ -10,7 +10,7 @@ class Model:
 	var plomien: Node3D
 	var padl := false
 
-var d := Dane.new(); var pr: Profil; var g: Zasady; var stan := Stan.LOGO; var napisy: Array = []; var baner := ["", ""]; var baner_t := 0.0; var dymek := ""; var dymek_t := 0.0; var rekordowo := false
+var d := Dane.new(); var sklep: Node; var pr: Profil; var g: Zasady; var stan := Stan.LOGO; var napisy: Array = []; var baner := ["", ""]; var baner_t := 0.0; var dymek := ""; var dymek_t := 0.0; var rekordowo := false
 var efekty: Efekty; var dzwieki: Dzwieki; var ekran: Ekran; var kamera: Camera3D; var zywe: Node3D; var swiat: Node3D; var swiat_nr := -1; var slonce: DirectionalLight3D; var otoczenie: Environment; var pora := "day"
 var smig: Node3D; var smig_id := ""; var przechyl: Node3D; var wirnik: Node3D; var ogon: Node3D; var dzialko: Node3D; var podwozie: Node3D; var obrot := 0.0; var lina: MeshInstance3D
 var modele := {}; var rzeczy := {}; var smugi: MultiMesh; var rakiety: MultiMesh; var mat: StandardMaterial3D; var mat_wrak: StandardMaterial3D; var woda: ShaderMaterial; var ciws: Array = []; var radar_o: Node3D; var wlaz: Node3D; var drzwi: Array = []; var samolot: Node3D; var laser: Array = []; var celownik: MeshInstance3D
@@ -54,7 +54,8 @@ static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
 func _ready() -> void:
-	pr = Profil.new(d); preload("res://skrypty/jezyk.gd").ustaw(pr.opcje.jezyk); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
+	pr = Profil.new(d); sklep = preload("res://skrypty/sklep.gd").new(); add_child(sklep); if sklep.aktywny: pr.opcje.dev = 0; pr.bez_dev()
+	preload("res://skrypty/jezyk.gd").ustaw(pr.opcje.jezyk); mat = material_modeli(); mat_wrak = mat.duplicate(); mat_wrak.albedo_color = Color(.17, .12, .1); woda = Efekty.material("woda"); m_bryla = Efekty.material("bryla"); m_bryla.set_shader_parameter("szum", load("res://grafika/szum.png"))
 	grafika_z("okret", self); siatka("water", self, woda).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; radar_o = grafika_z("okret_radar", self); radar_o.position = d.radar_okretu
 	for o in d.dzialka: var h := grafika_z("okret_dzialko", self); h.position = o[2]; h.scale = Vector3.ONE * .74; var q := grafika_z("okret_dzialko_l", h); q.position = Vector3(0, 1.05, .25); ciws.append([h, q])
 	slonce = DirectionalLight3D.new(); slonce.shadow_opacity = .8; slonce.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL; slonce.shadow_bias = .04; slonce.shadow_normal_bias = 1.0; slonce.shadow_blur = 1.2; add_child(slonce); slonce.look_at_from_position(Vector3.ZERO, Vector3(.36, -.78, -.52))
@@ -114,6 +115,7 @@ func czysc() -> void:
 	modele.clear(); rzeczy.clear(); smig = null; smig_id = ""; napisy.clear(); baner_t = 0; efekty.czysc(); lina.visible = false; smugi.visible_instance_count = 0; rakiety.visible_instance_count = 0; puff_t = 0; wlaz = null; samolot = null; celownik.visible = false; for l in laser: l.visible = false
 	for l in liny: l.visible = false
 func zacznij(nr: int, zapis = null) -> void: # nr -1 to tryb Fale
+	if not sklep.wolno(nr): ekran.pelna(nr); return
 	czysc(); pokaz_swiat(maxi(0, nr)); g = Zasady.new(d, pr, nr, int(Time.get_unix_time_from_system() * 1000) % 1000003, zapis); stan = Stan.GRA; wejscie = 1e9; punkt = Vector3(g.x, 4, g.z); ekran.zamknij()
 	if g.pl.ma_wlaz and nr >= 0:
 		wlaz = siatka("wlaz%d" % nr, zywe); wlaz.position = Vector3(g.pl.wlaz.x, 0, g.pl.wlaz.y); drzwi = []; for i in 2: var q := siatka("drzwi%d" % nr, wlaz); q.position = g.pl.drzwi[i]; q.rotation.y = PI * i; drzwi.append(q)

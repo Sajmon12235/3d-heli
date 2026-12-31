@@ -1,0 +1,53 @@
+name: Heli Attack do Sklepu Play
+# Buduje plik AAB z płatnościami Google Play Billing. Działa na gałęzi `godot`, bo tylko tam jest widoczny klucz podpisu.
+# To wydanie ma zablokowane misje 2–4 do czasu zakupu i nie aktualizuje się samo. APK z GitHuba robi godot.yml.
+on:
+  push:
+    branches: [godot]
+    paths: ['godot/**', '.github/workflows/sklep.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: sklep, cancel-in-progress: true }
+env:
+  WERSJA: 4.7.2-stable
+  WTYCZKA: e494f370ee591fa11823ad2749a070ed1149de99 # godot-google-play-billing 3.3.0, Billing Library 9.1.0
+jobs:
+  aab:
+    if: github.ref == 'refs/heads/godot'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: actions/cache/restore@v4
+        with: { path: ~/klucz, key: klucz-heli-attack-2, fail-on-cache-miss: true }
+      - name: Godot i szablony (z sumą kontrolną)
+        run: |
+          cd "$RUNNER_TEMP"; U=https://github.com/godotengine/godot/releases/download/$WERSJA
+          for f in Godot_v${WERSJA}_linux.x86_64.zip Godot_v${WERSJA}_export_templates.tpz SHA512-SUMS.txt; do curl -fsSL --retry 4 -O $U/$f; done
+          sha512sum -c --ignore-missing SHA512-SUMS.txt
+          unzip -q Godot_v${WERSJA}_linux.x86_64.zip; sudo mv Godot_v${WERSJA}_linux.x86_64 /usr/local/bin/godot
+          T=~/.local/share/godot/export_templates/${WERSJA/-/.}; mkdir -p $T ~/.config/godot; unzip -qj Godot_v${WERSJA}_export_templates.tpz 'templates/android_*' templates/version.txt -d $T
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\nexport/android/android_sdk_path = "%s"\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.config/godot/editor_settings-4.7.tres
+      - name: Test zakupu
+        run: godot --headless --path godot --import; godot --headless --path godot -s testy/sklep.gd | tee sklep.txt; grep -q 'SKLEP. WSZYSTKO DOBRZE' sklep.txt
+      - name: Wtyczka płatności ze źródeł
+        run: |
+          git init -q wt && cd wt && git fetch -q --depth 1 https://github.com/godot-sdk-integrations/godot-google-play-billing "$WTYCZKA" && git checkout -q FETCH_HEAD && test "$(git rev-parse HEAD)" = "$WTYCZKA"
+          chmod +x gradlew; ./gradlew --no-daemon -q assemble; find addons -type f
+          mkdir -p ../godot/addons; cp -r addons/GodotGooglePlayBilling ../godot/addons/; cd ..; rm -rf wt
+          printf '\n[editor_plugins]\n\nenabled=PackedStringArray("res://addons/GodotGooglePlayBilling/plugin.cfg")\n' >> godot/project.godot
+      - name: AAB
+        run: |
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH=~/klucz/heli.jks GODOT_ANDROID_KEYSTORE_RELEASE_USER=heli GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=heliattack
+          read -r KOD NAZWA _ < godot/dane/wersja.txt; sed -i "s/^version\/code=.*/version\/code=$KOD/; s/^version\/name=.*/version\/name=\"$NAZWA\"/" godot/export_presets.cfg
+          godot --headless --path godot --import
+          godot --headless --path godot --install-android-build-template --export-release Sklep "$PWD/heli-attack-sklep.aab" 2>&1 | tee eksport.txt | tail -60
+          ls -la heli-attack-sklep.aab; jarsigner -verify heli-attack-sklep.aab | head -3
+          curl -fsSL --retry 4 -o bt.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bt.jar dump manifest --bundle heli-attack-sklep.aab > manifest.xml; grep -oE 'package="[^"]*"|versionCode="[^"]*"|versionName="[^"]*"|minSdkVersion="[^"]*"|targetSdkVersion="[^"]*"|com.android.vending.BILLING|GodotGooglePlayBilling' manifest.xml | sort -u
+          grep -q com.android.vending.BILLING manifest.xml; grep -q org.godotengine.plugin.v2.GodotGooglePlayBilling manifest.xml; grep -q 'targetSdkVersion="36"' manifest.xml
+          unzip -l heli-attack-sklep.aab | grep -E '\.so$|\.dex$'
+      - uses: actions/upload-artifact@v4
+        with: { name: heli-attack-sklep, path: heli-attack-sklep.aab }

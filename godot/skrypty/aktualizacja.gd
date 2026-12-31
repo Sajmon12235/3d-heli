@@ -6,6 +6,7 @@ var stan := "nic"; var dane := {}; var blad := ""; var kod := 1; var nazwa := "1
 func _ready() -> void:
 	if OS.get_name() == "Linux": for x in OS.get_cmdline_user_args(): if x.begins_with("--adres="): adres = x.substr(8) # tylko do testów na komputerze
 	var w := FileAccess.get_file_as_string("res://dane/wersja.txt").strip_edges().split(" "); kod = int(w[0]); nazwa = w[1]; powloka = int(w[2]); http = HTTPRequest.new(); http.timeout = 120; http.use_threads = true; add_child(http)
+	if OS.has_feature("sklep"): return # Google zabrania grom ze Sklepu Play aktualizować się samodzielnie
 	var t := Timer.new(); t.wait_time = 60; t.autostart = true; t.timeout.connect(func(): sprawdz(180)); add_child(t)
 	get_tree().create_timer(5).timeout.connect(func(): var s := START.czytaj_stan(); if s.get("stan") == "proba": s.stan = "dobra"; START.zapisz_stan(s)) # gra działa, aktualizacja zostaje
 func jest() -> bool: return stan == "nowa" or stan == "powloka"
@@ -17,6 +18,7 @@ func pobierz(plik: String, do_pliku := "") -> Array:
 		await get_tree().create_timer(1 + i).timeout
 	return []
 func sprawdz(odstep: float) -> void:
+	if OS.has_feature("sklep"): return
 	var t := Time.get_ticks_msec() / 1000.0; if stan in ["sprawdzam", "pobieram", "gotowa"] or t - kiedy < odstep: return
 	kiedy = t; var bylo := stan; stan = "sprawdzam"; var r := await pobierz("wersja.json"); var j = JSON.parse_string(r[3].get_string_from_utf8()) if r.size() else null
 	if not j is Dictionary: stan = bylo if bylo in ["nowa", "powloka"] else "blad"; blad = "Nie udało się połączyć. Sprawdź internet i spróbuj ponownie."; return
