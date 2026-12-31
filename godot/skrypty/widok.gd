@@ -273,7 +273,7 @@ func ustaw(dt: float) -> void:
 	var sw := {}; for l in laser: l.visible = false
 	for w in g.wrogowie:
 		sw[w.id] = 1; var m := model(w); m.korzen.visible = w_zasiegu(w.x, w.z) and not ((w.k.kolos or w.k.behemot) and w.up <= 0); if not m.korzen.visible: continue
-		m.korzen.position = Vector3(w.x, w.y, w.z); m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll); m.korzen.scale = Vector3.ONE * w.k.skala * (1.04 if w.trafiony > 0 else 1.0); if m.wieza: m.wieza.rotation.y = w.wieza
+		m.korzen.position = Vector3(w.x, w.y, w.z); m.korzen.rotation = Vector3(w.pitch, w.yaw, w.roll); m.korzen.scale = Vector3.ONE * w.k.skala * (1.04 if w.trafiony > 0 and not w.k.staly else 1.0); if m.wieza: m.wieza.rotation.y = w.wieza
 		if w.k.klapa: for i in 2: m.czesci[i].position.x = (-1 if i else 1) * minf(1, w.up * 2) * 1.5
 		if w.k.klapa: m.wieza.visible = w.up > .15; m.wieza.position.y = w.k.wieza.y - 2.5 * (1 - clampf((w.up - .3) / .7, 0, 1))
 		if w.k.kolos: for i in 4: m.czesci[i].visible = i > 3 - w.wirniki; m.czesci[i].rotation.y = w.wieza * (1 if i & 1 else -1)
