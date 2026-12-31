@@ -283,7 +283,7 @@ func zran(w: Wrog, n: float) -> void:
 		for i in w.ludzie: upusc("man", w.x + 4 + i % 2 * 3.4, w.z + 4 + (i >> 1) * 3.4)
 		return
 	combo = mini(combo + 1, 2 if kampania else 5) if combo_t > 0 else 1; combo_t = 4; var ile := roundi(w.k.punkty * combo * glebia / 10) * 10; zarob(ile); pr.stat.zniszczone += 1; napis(Vector3(w.x, 3 + w.y, w.z), "+%d" % ile)
-	var duzy := id == "tanker" or id == "lodz" or w.k.staly and id != "aa" and id != "flak" or w.k.skala > 1; fx(Fx.WYBUCH, Vector3(w.x, w.y if w.k.lata else 1.2, w.z), 2.1 if duzy else 1.3, "wybuch_d" if duzy or id == "f35" or w.k.kolos or w.k.behemot else "wybuch_p" if w.k.lata else "wybuch"); wstrzas = maxf(wstrzas, .6 if duzy else .35)
+	var duzy := id == "tanker" or id == "lodz" or id == "f35" or w.k.staly and id != "aa" and id != "flak" or w.k.skala > 1; fx(Fx.WYBUCH, Vector3(w.x, w.y if w.k.lata else 1.2, w.z), 2.1 if duzy else 1.3, "wybuch_d" if duzy or id == "f35" or w.k.kolos or w.k.behemot else "wybuch_p" if w.k.lata else "wybuch"); wstrzas = maxf(wstrzas, .6 if duzy else .35)
 	if w.lowi == 5: w.t = 0; policz_atak(); return # rakieta rozpada się w powietrzu
 	if w.lowi == 7: w.t = 0; for i in 5: fx(Fx.PLUSK, Vector3(w.x + rnd(-1, 1), .4, w.z + rnd(-1, 1)), 1.6)
 	if w.lowi == 7: return
@@ -737,22 +737,22 @@ func f35(w: Wrog, dt: float) -> void: # finałowy przeciwnik: przylatuje, zawisa
 		w.y = damp(w.y, 12 + minf(18, l * .2), 2, dt); w.yaw += clampf(kat((atan2(ax, az) if l > 20 else atan2(dx, dz)) - w.yaw) * 3, -1.8, 1.8) * dt; w.pitch = damp(w.pitch, -.3 if l < 45 and l > 6 else 0.0, 2.5, dt); if l < 5: w.otwarty = true; baner("F-35", "Zestrzel go i uwolnij samolot")
 		return
 	var lowy := martwy <= 0 and hyp(x - p.x, z - p.z) < 95 and dd < 80; w.czekaj -= dt; if w.czekaj < 0: w.czekaj = rnd(3.5, 6.5); w.kier = -w.kier if los(.6) else w.kier
-	w.kat += dt * w.kier * (.42 if lowy else .15); var R := 18.0; var sx := x if lowy else w.dom.x; var sz := z if lowy else w.dom.y
+	w.kat += dt * w.kier * (.42 if lowy else .15); var R := 14.5; var sx := x if lowy else w.dom.x; var sz := z if lowy else w.dom.y
 	var wx := clampf(sx + sin(w.kat) * R, 10 - LIMX, LIMX - 10) - w.x; var wz := clampf(sz + cos(w.kat) * R, MINZ + 5, p.z + 90) - w.z; var l := maxf(1, hyp(wx, wz)); var v := minf(k.predkosc, l); w.vx = damp(w.vx, wx / l * v, 1.3, dt); w.vz = damp(w.vz, wz / l * v, 1.3, dt); w.x += w.vx * dt; w.z += w.vz * dt; w.v = hyp(w.vx, w.vz)
 	w.wznies = damp(w.wznies, maxf(nad_wzgorzem(w.x, w.z, w.vx, w.vz), 3.5 if absf(w.x - p.x) < 22 and absf(w.z - p.z) < 30 else 0.0), 2, dt); w.y = damp(w.y, 11 + w.wznies + sin(czas * 1.5) * .35, 3, dt)
 	w.yaw += clampf(kat((atan2(dx, dz) if lowy else atan2(p.x - w.x, p.z - w.z)) - w.yaw) * 3, -1.7, 1.7) * dt; w.pitch = damp(w.pitch, clampf((w.vx * n + w.vz * c) * .018, -.2, .2), 4, dt); w.roll = damp(w.roll, clampf(-(w.vx * c - w.vz * n) * .03, -.38, .38), 4, dt)
 	if los(dt * 26): fx(Fx.PARA, Vector3(w.x + rnd(-6, 6), .4, w.z + rnd(-6, 6)), .9) # podmuch dysz podrywa pył
-	if los(dt * 16): fx(Fx.PARA, Vector3(w.x - n * 9.6 + rnd(-.4, .4), w.y - 3, w.z - c * 9.6 + rnd(-.4, .4)), .8)
-	if cz < .55 and los(dt * (24 if cz < .3 else 10)): fx(Fx.OGIEN if los(.35) else Fx.DYM, Vector3(w.x - n * 3 + rnd(-1, 1), w.y + .5, w.z - c * 3 + rnd(-1, 1)), 1.3)
+	if los(dt * 16): fx(Fx.PARA, Vector3(w.x - n * 5.6 + rnd(-.3, .3), w.y - 2.4, w.z - c * 5.6 + rnd(-.3, .3)), .6)
+	if cz < .55 and los(dt * (24 if cz < .3 else 10)): fx(Fx.OGIEN if los(.35) else Fx.DYM, Vector3(w.x - n * 1.8 + rnd(-.6, .6), w.y + .4, w.z - c * 1.8 + rnd(-.6, .6)), 1.0)
 	if not lowy or stoi and nad_okretem(x, z, 0) or dd > k.zasieg or absf(kat(atan2(dx, dz) - w.yaw)) > .5: return
 	var q := dt / .95 * (1.3 if cz < .5 else 1.0)
-	w.c1 -= q; if w.c1 < 0: w.b1 = (w.b1 + 1) % 14; z_burty(w, P.SERIA, 38, 2.8, 2.0, Vector3(0, 0, 1.6), w.y - 1.6); w.c1 = .07 if w.b1 else 1.7; fx(Fx.WROG, w.poz()); fx(Fx.BLYSK, w.poz() + Vector3(n * 1.6, -1.6, c * 1.6), .4)
-	w.c2 -= q; if w.c2 < 0: w.c2 = 6.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 13, 13, 0, Vector3(e * 1.2, 0, 1.8), w.y - 1.7)
+	w.c1 -= q; if w.c1 < 0: w.b1 = (w.b1 + 1) % 14; z_burty(w, P.SERIA, 38, 2.8, 2.0, Vector3(0, 0, .9), w.y - .95); w.c1 = .07 if w.b1 else 1.7; fx(Fx.WROG, w.poz()); fx(Fx.BLYSK, w.poz() + Vector3(n * .9, -.95, c * .9), .3)
+	w.c2 -= q; if w.c2 < 0: w.c2 = 6.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 13, 13, 0, Vector3(e * .7, 0, 1), w.y - 1)
 	if cz > .6: return # uszkodzony dokłada salwy niekierowanych rakiet
 	w.c3 -= q
 	if w.c3 < 0:
 		if w.b2 == 0: salwa_t = czas + 1.4
-		w.b2 = (w.b2 + 1) % 8; z_burty(w, P.SALWOWA, rnd(24, 27), 6, 2.8, Vector3(1.3 if w.b2 & 1 else -1.3, 0, 1.8), w.y - 1.7); w.c3 = .1 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
+		w.b2 = (w.b2 + 1) % 8; z_burty(w, P.SALWOWA, rnd(24, 27), 6, 2.8, Vector3(.75 if w.b2 & 1 else -.75, 0, 1), w.y - 1); w.c3 = .1 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
 
 func behemot(w: Wrog, dt: float) -> void: # czołg na czterech gąsienicach z laserem, ukryty w hangarze wykutym w skale
 	var k := w.k; var on := martwy <= 0; var dx := x - w.x; var dz := z - w.z; var dd := hyp(dx, dz)

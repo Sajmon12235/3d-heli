@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Heli Attack"
-config/version="1.26"
+config/version="1.27"
 run/main_scene="res://start.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://ikona.png"
