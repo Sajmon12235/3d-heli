@@ -1,11 +1,13 @@
 nazwa Air Force Down
 haslo Osłoń samolot!
-opis Zaraz po starcie wynurzą się trzy łodzie podwodne. Zatop je i niszcz torpedy płynące w lotniskowiec. Potem podleć do samolotu, a zacznie kołować na koniec pasa. Usuwaj przed nim blokady i niszcz pojazdy, które do was strzelają. Im mniej garaży, tym mniej wrogów. Broń go, aż wystartuje.
+opis Zaraz po starcie wynurzą się trzy łodzie podwodne. Zatop je i niszcz torpedy płynące w lotniskowiec. Potem podleć do samolotu, a zacznie kołować na koniec pasa. Usuwaj przed nim blokady i niszcz pojazdy, które do was strzelają. Im mniej garaży, tym mniej wrogów. Na końcu pasa czeka pułapka: wieżyczki złapią samolot linami i nadleci F-35. Zestrzel go, zerwij liny i broń samolotu, aż wystartuje.
 samolot 22
 cel def lodzie Zatop łodzie podwodne
 cel plane 1 Osłaniaj samolot do startu
 cel tag block Usuń blokady z pasa
 cel tag gar Zniszcz garaże wroga
+cel trap lina Zniszcz wieżyczki z linami
+cel trap f35 Zestrzel F-35
 foe barr 7.05 -72 block 0 0
 foe barr -7.05 -72 block 0 0
 foe barr -7.05 -194 block 0 1

@@ -38,7 +38,17 @@ func ozyw_samolot(p: Zasady.Samolot, dt: float) -> void:
 	var zly := p.st == 6; s_obrot = lerpf(s_obrot, 0.0 if zly or p.st == 0 else 34.0 if p.st >= 3 else 16.0, minf(1, dt * .7)); for w in s_wiatraki: w.rotation.z += s_obrot * dt
 	var u := smoothstep(4.0, 11.0, p.y); s_podwozie.position.y = u * 2.3; s_podwozie.scale = Vector3(1 - u * .35, 1 - u * .55, 1); s_podwozie.visible = u < .98
 	for i in s_lampy.size(): s_lampy[i].visible = not zly and (i < 2 or fmod(g.czas + i * .5, 1.2) < .14)
-	var m := mat_wrak if zly else mat; if samolot.material_override != m: samolot.material_override = m; s_podwozie.material_override = m; for w in s_wiatraki: w.material_override = m
+	if g.pulapka(): samolot.rotation.z = sin(g.czas * 9) * .008 + sin(g.czas * 2.3) * .012; samolot.position.y += absf(sin(g.czas * 1.7)) * .18 # szarpie się na linach
+	rysuj_liny(p); var m := mat_wrak if zly else mat; if samolot.material_override != m: samolot.material_override = m; s_podwozie.material_override = m; for w in s_wiatraki: w.material_override = m
+var liny: Array = [] # po dwie stalowe liny od każdej wieżyczki do kadłuba
+func rysuj_liny(p: Zasady.Samolot) -> void:
+	if liny.is_empty(): for i in 8: var w := MeshInstance3D.new(); var c := CylinderMesh.new(); c.top_radius = .19; c.bottom_radius = .19; c.height = 1; c.radial_segments = 6; c.rings = 1; w.mesh = c; var ml := StandardMaterial3D.new(); ml.albedo_color = Color(.62, .5, .26); ml.roughness = .7; w.material_override = ml; add_child(w); liny.append(w)
+	var i := 0
+	for w in g.wrogowie:
+		if w.k.id != "lapacz" or w.up < 1 or i > 7: continue
+		var s := signf(w.x - p.x); var a := Vector3(w.x - s * .9, 4.1, w.z)
+		for j in 2: var b := samolot.position + Vector3(s * 2.5, 4.6 + j * 1.2, (w.z - p.z) * (.62 + j * .22)); b = a.lerp(b, w.c1) + Vector3(0, sin(w.c1 * PI) * 2.5, 0); var v := b - a; var l: MeshInstance3D = liny[i]; i += 1; l.visible = true; l.position = (a + b) / 2; l.basis = Basis(Quaternion(Vector3.UP, v.normalized())).scaled_local(Vector3(1, maxf(.1, v.length()), 1))
+	while i < 8: liny[i].visible = false; i += 1
 static func jest(n: String) -> bool: return ResourceLoader.exists(plik(n))
 static func material_modeli() -> StandardMaterial3D: var m := StandardMaterial3D.new(); m.vertex_color_use_as_albedo = true; m.vertex_color_is_srgb = true; m.roughness = .85; m.metallic_specular = .25; m.cull_mode = BaseMaterial3D.CULL_DISABLED; return m
 
@@ -101,6 +111,7 @@ func punkt_menu() -> Vector3: var q := proporcje() * 4.2; return d.ladowisko + V
 func czysc() -> void:
 	for n in zywe.get_children(): n.queue_free()
 	modele.clear(); rzeczy.clear(); smig = null; smig_id = ""; napisy.clear(); baner_t = 0; efekty.czysc(); lina.visible = false; smugi.visible_instance_count = 0; rakiety.visible_instance_count = 0; puff_t = 0; wlaz = null; samolot = null; celownik.visible = false; for l in laser: l.visible = false
+	for l in liny: l.visible = false
 func zacznij(nr: int, zapis = null) -> void: # nr -1 to tryb Fale
 	czysc(); pokaz_swiat(maxi(0, nr)); g = Zasady.new(d, pr, nr, int(Time.get_unix_time_from_system() * 1000) % 1000003, zapis); stan = Stan.GRA; wejscie = 1e9; punkt = Vector3(g.x, 4, g.z); ekran.zamknij()
 	if g.pl.ma_wlaz and nr >= 0:

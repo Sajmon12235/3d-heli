@@ -24,7 +24,7 @@ class Rzecz:
 class Cel:
 	var tekst: String; var typ: String; var tag: String; var ile := 0
 class Samolot: # st: 0 czeka, 1 kołuje, 2 zawraca, 3 rozgrzewa silniki, 4 rozbieg, 5 w powietrzu, 6 rozbity, 7 odleciał
-	var x := 0.0; var y := 0.0; var z := 22.0; var yaw := PI; var v := 0.0; var vz := 0.0; var st := 0; var t := 0.0; var hp := 1800.0; var cd := 5.0; var pitch := 0.0; var szum := 0.0; var stoi := false; var koniec := 3.4
+	var x := 0.0; var y := 0.0; var z := 22.0; var yaw := PI; var v := 0.0; var vz := 0.0; var st := 0; var t := 0.0; var hp := 1800.0; var cd := 5.0; var pitch := 0.0; var szum := 0.0; var stoi := false; var koniec := 3.4; var pul := 0; var pt := 0.0 # pul, pułapka na końcu pasa: 0 przed, 1 liny, 2 walka z F-35, 3 wolny
 class Dzialko:
 	var p: Vector3; var yaw: float; var spocz: float; var pitch := 0.0; var obrot := 0.0; var cd := 0.0
 
@@ -64,6 +64,7 @@ func _init(dane: Dane, profil: Profil, nr: int, ziarno: int, zapis = null) -> vo
 	for c in pl.cele:
 		var q := Cel.new(); q.typ = c[0]; q.tag = c[1] if c[0] != "save" else ""; q.tekst = c[2]; q.ile = int(c[1]) if c[0] == "save" else 1; cele.append(q)
 		if q.typ == "def": q.ile = ile_ataku(q.tag); at_cel = q
+		if q.typ == "trap" and q.tag == "lina": q.ile = 4
 		if q.typ == "tag": q.ile = pl.wrogowie.filter(func(w): return w[3] == q.tag).size()
 	if zapis: wczytaj(zapis); return
 	for w in pl.wrogowie: dodaj_wroga(w)
@@ -108,6 +109,7 @@ func zostalo(c: Cel) -> int:
 	match c.typ:
 		"plane": return 0 if samolot and (samolot.st == 5 or samolot.st == 7) else 1
 		"bring": return 0 if c.tag in przywiezione else 1
+		"trap": return c.ile if samolot.pul < 1 else 0 if samolot.pul > 2 else maxi(1 if c.tag == "f35" and samolot.pul == 1 else 0, wrogowie.filter(func(w): return w.tag == c.tag).size())
 		"save": return maxi(0, c.ile - uratowani)
 		"def": return 0 if at_st == 2 else c.ile - at_koniec
 	var n := 0
@@ -116,8 +118,10 @@ func zostalo(c: Cel) -> int:
 func otwarte() -> Array: return cele.filter(func(c): return zostalo(c) > 0)
 func nastepny() -> Cel:
 	if at_st == 1: return at_cel
+	if pulapka(): for c in cele: if c.typ == "trap" and zostalo(c) > 0: return c
 	for c in cele: if zostalo(c) > 0: return c
 	return null
+func pulapka() -> bool: return samolot != null and samolot.st == 3 and (samolot.pul == 1 or samolot.pul == 2)
 func pora() -> String: return PORY[mini(3, (cele.size() - otwarte().size()) >> 1)]
 
 # cele do strzałki, radaru i mapy: [x, z, czy na okręt]
@@ -126,6 +130,7 @@ func miejsca_celow() -> Array:
 	if o.is_empty() or ludzie > 0 and (ludzie >= s.miejsca or not rzeczy.any(func(i): return i.rodzaj == "man")): l.append([L.x, L.z, true])
 	if at_st == 1: # najpierw obrona lotniskowca
 		l = wrogowie.filter(func(w): return w.lowi > 2).map(func(w): return [w.x, w.z, false]); return l if l.size() else [[L.x, L.z, true]]
+	if pulapka(): return l + wrogowie.filter(func(w): return w.tag == "lina" or w.tag == "f35").map(func(w): return [w.x, w.z, false])
 	var blok := -1e9; for w in wrogowie: if w.tag == "block": blok = maxf(blok, w.z)
 	for g in ([o[0]] if o.size() and o[0].tag == "shore" else o):
 		if g.typ == "plane":
@@ -178,6 +183,7 @@ func dodaj_wroga(o: Array) -> Wrog:
 	if k.klapa: w.up = 0; w.czekaj = rnd(0, .9)
 	if k.kolos: w.up = 0; w.y = -6
 	if k.behemot: w.up = 0; w.c2 = 4; w.c3 = 7
+	if k.id == "lapacz": w.up = 0; w.y = -5; w.c1 = 0
 	if k.id == "lodz": w.up = 0; w.y = -6.5; w.yaw = atan2((OKRET.x - w.x) * .8, OKRET.y - w.z); w.kat = rnd(0, TAU)
 	if k.lata: w.kat = rnd(0, TAU); w.kier = -1.0 if los(.5) else 1.0; if not k.kolos: w.y = 9.6
 	w.tx = w.x; w.tz = w.z; wrogowie.append(w); return w
@@ -206,7 +212,7 @@ func celuj() -> void:
 		for w in wrogowie:
 			if absf(w.x - x) > 34 or absf(w.z - z) > 34 or not widac(w): continue
 			var q := hyp(w.x - x, w.z - z); if q > 34: continue
-			var o := q + absf(kat(atan2(w.x - x, w.z - z) - yaw)) * 7 + (0.0 if w.k.zasieg > 0 else 6.0) - (4.0 if w == namiar else 0.0) - (12.0 if w.lowi == 5 or w.lowi == 7 else 0.0); if o < bs: bs = o; best = w
+			var o := q + absf(kat(atan2(w.x - x, w.z - z) - yaw)) * 7 + (0.0 if w.k.zasieg > 0 else 6.0) - (4.0 if w == namiar else 0.0) - (12.0 if w.lowi == 5 or w.lowi == 7 or w.k.id == "f35" else 5.0 if w.k.id == "lapacz" else 0.0); if o < bs: bs = o; best = w
 		if best == null: cel = Vector3(x + sin(yaw) * 16, .5, z + cos(yaw) * 16)
 	namiar = best
 	if best: # z wyprzedzeniem
@@ -277,7 +283,7 @@ func zran(w: Wrog, n: float) -> void:
 		for i in w.ludzie: upusc("man", w.x + 4 + i % 2 * 3.4, w.z + 4 + (i >> 1) * 3.4)
 		return
 	combo = mini(combo + 1, 2 if kampania else 5) if combo_t > 0 else 1; combo_t = 4; var ile := roundi(w.k.punkty * combo * glebia / 10) * 10; zarob(ile); pr.stat.zniszczone += 1; napis(Vector3(w.x, 3 + w.y, w.z), "+%d" % ile)
-	var duzy := id == "tanker" or id == "lodz" or w.k.staly and id != "aa" and id != "flak" or w.k.skala > 1; fx(Fx.WYBUCH, Vector3(w.x, w.y if w.k.lata else 1.2, w.z), 2.1 if duzy else 1.3, "wybuch_d" if duzy or w.k.kolos or w.k.behemot else "wybuch_p" if w.k.lata else "wybuch"); wstrzas = maxf(wstrzas, .6 if duzy else .35)
+	var duzy := id == "tanker" or id == "lodz" or w.k.staly and id != "aa" and id != "flak" or w.k.skala > 1; fx(Fx.WYBUCH, Vector3(w.x, w.y if w.k.lata else 1.2, w.z), 2.1 if duzy else 1.3, "wybuch_d" if duzy or id == "f35" or w.k.kolos or w.k.behemot else "wybuch_p" if w.k.lata else "wybuch"); wstrzas = maxf(wstrzas, .6 if duzy else .35)
 	if w.lowi == 5: w.t = 0; policz_atak(); return # rakieta rozpada się w powietrzu
 	if w.lowi == 7: w.t = 0; for i in 5: fx(Fx.PLUSK, Vector3(w.x + rnd(-1, 1), .4, w.z + rnd(-1, 1)), 1.6)
 	if w.lowi == 7: return
@@ -294,6 +300,11 @@ func zran(w: Wrog, n: float) -> void:
 	if w.k.behemot:
 		laser_t = 0; w.wiazka = 0; for i in 12: potem.append([.1 + i * .17, Vector3(w.x + rnd(-6, 6), rnd(1, 5), w.z + rnd(-6, 6)), rnd(1.2, 2.4)])
 		wstrzas = 1; w.t = 25; upusc("disk", clampf(w.x + 8, 10 - LIMX, LIMX - 10), w.z + 9); baner("Behemot zniszczony", "Zabierz dysk z planami")
+	if id == "lapacz":
+		var zos := wrogowie.filter(func(o): return o.tag == "lina").size(); upusc(["ammo", "armor", "fuel", "ammo"][zos], w.x + signf(w.x - samolot.x) * 9, w.z); baner("Lina zerwana" if zos else "Liny zerwane", tr("Zostały %d") % zos if zos > 1 else "Została 1" if zos else "Zestrzel F-35" if wrogowie.any(func(o): return o.tag == "f35") else "")
+	if id == "f35":
+		w.vx = signf(w.x - samolot.x) * 13; w.vz = 8; wstrzas = 1; upusc("armor", clampf(w.x, 10 - LIMX, LIMX - 10), w.z + 6); baner("F-35 zestrzelony", "Zniszcz wieżyczki z linami" if wrogowie.any(func(o): return o.tag == "lina") else "")
+		for i in 6: potem.append([.12 + i * .16, Vector3(w.x + w.vx * i * .1 + rnd(-3, 3), maxf(1, w.y - i * 1.4), w.z + rnd(-3, 3)), rnd(1.1, 2)])
 	if id == "fort" or w.k.kolos:
 		var F := id == "fort"; for i in 9: potem.append([.15 + i * .16, Vector3(w.x + rnd(-6, 6), rnd(1, 6) if F else w.y, w.z + rnd(-5, 5)), rnd(1.2, 2.2)])
 		wstrzas = 1; w.vx = 0; w.vz = 0
@@ -399,7 +410,7 @@ func krok(dt: float) -> void:
 	if kampania and martwy <= 0: auto_t -= dt; if auto_t <= 0: auto_t = 30; fx(Fx.ZAPIS, ja())
 	bank(); lec(dt); if faza != Faza.GRA: return
 	radar = kampania and wrogowie.any(func(w): return w.k.id == "radar")
-	for w in wrogowie.duplicate(): if not w.martwy and (not kampania or w.k.id == "shore" or w.lowi > 2 or absf(w.z - z) < 115): rusz(w, dt)
+	for w in wrogowie.duplicate(): if not w.martwy and (not kampania or w.k.id == "shore" or w.lowi > 2 or w.tag == "f35" or w.tag == "lina" or absf(w.z - z) < 115): rusz(w, dt)
 	for i in range(wraki.size() - 1, -1, -1): spadaj(wraki[i], dt); if wraki[i].t < 0: wraki.remove_at(i)
 	wciagaj(dt); obrona(dt); if at_cel: atak(dt)
 	for i in range(flary.size() - 1, -1, -1): var f := flary[i]; f.t -= dt; f.v = Vector3(f.v.x * (1 - dt), f.v.y - 7 * dt, f.v.z * (1 - dt)); f.p += f.v * dt; if f.t < 0 or f.p.y < 0: flary.remove_at(i)
@@ -527,7 +538,7 @@ func obrona(dt: float) -> void: # działka okrętu strzelają do rakiet z plaży
 # ---------- samolot ----------
 func zran_samolot(n: float) -> void:
 	var p := samolot; if p.st > 4 or faza != Faza.GRA: return
-	var a := p.hp; p.hp -= n * sila * TRUDNOSC
+	var a := p.hp; p.hp -= n * sila * TRUDNOSC * (.45 if pulapka() else 1.0)
 	for q in [.6, .3]: if a > PHP * q and p.hp <= PHP * q: baner("Samolot obrywa" if q > .5 else "Samolot płonie", "Zniszcz pojazdy wokół niego")
 	if p.hp <= 0: p.hp = 0; p.st = 6; p.v = 0; p.vz = 0; baner("Samolot zniszczony"); for i in 14: potem.append([i * .2, Vector3(p.x + rnd(-5, 5), rnd(2, 7), p.z + rnd(-18, 18)), rnd(1.2, 2.4)])
 func w_samolot(q: Vector3) -> bool: var p := samolot; var dx := q.x - p.x; var dz := q.z - p.z; var c := cos(p.yaw); var n := sin(p.yaw); return absf(dx * c - dz * n) < 3.2 and absf(dx * n + dz * c) < 21 and absf(q.y - p.y - 4) < 3.6
@@ -549,10 +560,19 @@ func lec_samolotem(dt: float) -> void:
 		1:
 			var blok := wrogowie.any(func(w): return w.tag == "block" and w.z < p.z and p.z - w.z < 36); if blok and not p.stoi: baner("Pas zablokowany", "Zniszcz blokadę przed samolotem")
 			p.stoi = blok; p.v = damp(p.v, 0.0 if blok else 3.0, 1.6 if blok else .8, dt); p.z -= p.v * dt; p.vz = -p.v; if p.z < -367: p.st = 2; p.v = 0; p.vz = 0; baner("Samolot zawraca", "Zaraz będzie startował")
-		2: p.yaw = maxf(0, p.yaw - dt * .36); if p.yaw <= 0: p.st = 3; p.t = 15; baner("Silniki na pełną moc", "Utrzymaj wrogów z daleka")
+		2: p.yaw = maxf(0, p.yaw - dt * .36); if p.yaw <= 0: p.st = 3; p.t = 15
 		3:
-			p.t -= dt; if los(dt * 30): fx(Fx.PARA, Vector3(p.x + (-1 if los(.5) else 1) * rnd(6, 13), 2.6, p.z - 3 - rnd(0, 6)))
-			if p.t < 0: p.st = 4; baner("Startuje!")
+			if p.pul < 3 and los(dt * 16): fx(Fx.PARA, Vector3(p.x + (-1 if los(.5) else 1) * rnd(6, 13), 2.6, p.z - 3 - rnd(0, 6)))
+			match p.pul: # pułapka: wieżyczki łapią samolot linami, potem nadlatuje F-35
+				0:
+					p.pul = 1; p.pt = 6; fx(Fx.ALARM, ja()); baner("Pułapka!", "Wieżyczki łapią samolot linami"); for o in LAPACZE: var w := dodaj_wroga(["lapacz", p.x + o.x, p.z + o.y, "lina", 0, 0]); w.yaw = atan2(-o.x, -o.y * .4); w.czekaj = rnd(0, .8)
+				1:
+					p.pt -= dt; if p.pt < 0: p.pul = 2; var w := dodaj_wroga(["f35", p.x + 46, MINZ - 95, "f35", 0, 0]); w.y = 30; w.yaw = 0; w.dom = Vector2(p.x + 20, p.z + 34); w.c1 = 1; w.c2 = 2.5; w.c3 = 6; fx(Fx.ALARM, ja()); baner("Nadlatuje F-35!", "Zestrzel go i uwolnij samolot")
+				2: if not wrogowie.any(func(w): return w.tag == "lina" or w.tag == "f35"): p.pul = 3; p.t = 9; zarob(3000); auto_t = .5; fx(Fx.DOBRZE, ja()); baner("Samolot wolny!", "Silniki na pełną moc")
+			if p.pul < 3: p.st = 3
+			else: p.t -= dt
+			if p.pul == 3 and los(dt * 30): fx(Fx.PARA, Vector3(p.x + (-1 if los(.5) else 1) * rnd(6, 13), 2.6, p.z - 3 - rnd(0, 6)))
+			if p.pul == 3 and p.t < 0: p.st = 4; baner("Startuje!")
 		_:
 			p.v = minf(46, p.v + dt * 3); p.z += p.v * dt; p.vz = p.v; var up := p.v > 33; p.pitch = damp(p.pitch, .2 if up else 0.0, 1.2, dt); if up: p.y += dt * minf(9, (p.v - 33) * 1.6)
 			if q < 60: wstrzas = maxf(wstrzas, .28)
@@ -564,9 +584,13 @@ func lec_samolotem(dt: float) -> void:
 		var n := 0
 		for w in wrogowie:
 			if not w.k.staly and not w.k.lata and absf(w.z - p.z) < 24 and absf(w.x - p.x) < 6: w.x += (-1 if w.x < p.x else 1) * dt * 9
-			if w.lowi: n += 1
+			if w.lowi == 1 or w.lowi == 2: n += 1
 		p.cd -= dt * (.4 if stoi or martwy > 0 else 1.0)
-		if p.cd < 0: p.cd = 2.0 if n >= (9 if p.st == 3 else 7) else rnd(7, 9.5) - (2 if p.st > 1 else 0) if najazd() else rnd(10, 14)
+		if p.cd < 0:
+			if n >= (5 if pulapka() else 12 if p.st == 3 else 9): p.cd = 2.0
+			else: # po dwa pojazdy naraz, w czasie walki z F-35 pojedynczo i rzadziej
+				var g := najazd(); if n < 8 and not pulapka(): najazd()
+				p.cd = (rnd(6, 8.5) - (1.5 if p.st > 1 else 0.0) if g else rnd(8, 11)) * (1.4 if pulapka() else 1.0)
 	if p.hp < PHP * .6 and p.y < 20 and los(dt * (26 if p.hp < PHP * .3 else 9)): fx(Fx.OGIEN if los(.25) else Fx.DYM, Vector3(p.x + rnd(-2, 2), p.y + 6, p.z + rnd(-10, 8)), 1.4)
 	p.szum -= dt; if p.szum < 0 and q < 90: p.szum = .35; fx(Fx.SILNIK, Vector3(p.x, 0, p.z), 2 if p.st > 2 else 1)
 # łowcy samolotu strzelają do niego, chyba że jesteś tuż obok; pozostali do ciebie
@@ -588,6 +612,8 @@ func spadaj(w: Wrog, dt: float) -> void:
 func rusz(w: Wrog, dt: float) -> void:
 	var k := w.k; if w.trafiony > 0: w.trafiony -= dt
 	if k.kolos: kolos(w, dt); return
+	if k.id == "f35": f35(w, dt); return
+	if k.id == "lapacz": lapacz(w, dt); return
 	if k.behemot: behemot(w, dt); return
 	if w.lowi == 5: rakieta(w, dt); return
 	if w.lowi == 3: szturm(w, dt); return
@@ -695,6 +721,39 @@ func kolos(w: Wrog, dt: float) -> void: # czterowirnikowa forteca z podziemnego 
 			w.b2 = (w.b2 + 1) % 10; z_burty(w, P.SALWOWA, rnd(23, 26), 6, 3, Vector3(3.3 if w.b2 & 1 else -3.3, 0, 1.6), w.y - 1.6); w.c2 = .11 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
 	w.c3 -= q; if w.c3 < 0: w.c3 = 7.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 12, 14, 0, Vector3(e * 2.4, 0, 0), w.y - 1.6)
 
+const LAPACZE := [Vector2(15, 14), Vector2(-15, 14), Vector2(15, -17), Vector2(-15, -17)]
+func lapacz(w: Wrog, dt: float) -> void: # wieżyczka wysuwa się z ziemi i wystrzeliwuje w samolot linę; c1 to długość liny od 0 do 1
+	if w.up < 1:
+		w.czekaj -= dt; if w.czekaj > 0: return
+		w.up = minf(1, w.up + dt / 1.8); var e := w.up * w.up * (3 - 2 * w.up); w.y = -5 * (1 - e); if los(dt * 24): fx(Fx.PARA, Vector3(w.x + rnd(-2, 2), .5, w.z + rnd(-2, 2)), 1.0)
+		if w.up >= 1: fx(Fx.CZOLG, w.poz()); fx(Fx.BLYSK, Vector3(w.x, 4, w.z), .7)
+		return
+	if w.c1 < 1: w.c1 = minf(1, w.c1 + dt * 1.3); if w.c1 >= 1: fx(Fx.ISKRY, Vector3(samolot.x + signf(w.x - samolot.x) * 2.6, 5, w.z * .5 + samolot.z * .5), 1.2); fx(Fx.KLIK, w.poz(), 2)
+func f35(w: Wrog, dt: float) -> void: # finałowy przeciwnik: przylatuje, zawisa i ostrzeliwuje śmigłowiec z działka i rakietami
+	var k := w.k; var p := samolot; var dx := x - w.x; var dz := z - w.z; var dd := hyp(dx, dz); var cz := w.hp / k.hp; w.t -= dt; var n := sin(w.yaw); var c := cos(w.yaw)
+	if w.t < 0: w.t = .35; if absf(dx) + absf(dz) < 120: fx(Fx.SILNIK, w.poz(), 1.0 if w.otwarty else 2.0)
+	if not w.otwarty: # nadlot: hamuje ciągiem w dół, z zadartym dziobem
+		var ax := w.dom.x - w.x; var az := w.dom.y - w.z; var l := maxf(.1, hyp(ax, az)); var v := clampf(l * .9, 3, 52); w.vx = damp(w.vx, ax / l * v, 2.5, dt); w.vz = damp(w.vz, az / l * v, 2.5, dt); w.x += w.vx * dt; w.z += w.vz * dt
+		w.y = damp(w.y, 12 + minf(18, l * .2), 2, dt); w.yaw += clampf(kat((atan2(ax, az) if l > 20 else atan2(dx, dz)) - w.yaw) * 3, -1.8, 1.8) * dt; w.pitch = damp(w.pitch, -.3 if l < 45 and l > 6 else 0.0, 2.5, dt); if l < 5: w.otwarty = true; baner("F-35", "Zestrzel go i uwolnij samolot")
+		return
+	var lowy := martwy <= 0 and hyp(x - p.x, z - p.z) < 95 and dd < 80; w.czekaj -= dt; if w.czekaj < 0: w.czekaj = rnd(3.5, 6.5); w.kier = -w.kier if los(.6) else w.kier
+	w.kat += dt * w.kier * (.42 if lowy else .15); var R := 18.0; var sx := x if lowy else w.dom.x; var sz := z if lowy else w.dom.y
+	var wx := clampf(sx + sin(w.kat) * R, 10 - LIMX, LIMX - 10) - w.x; var wz := clampf(sz + cos(w.kat) * R, MINZ + 5, p.z + 90) - w.z; var l := maxf(1, hyp(wx, wz)); var v := minf(k.predkosc, l); w.vx = damp(w.vx, wx / l * v, 1.3, dt); w.vz = damp(w.vz, wz / l * v, 1.3, dt); w.x += w.vx * dt; w.z += w.vz * dt; w.v = hyp(w.vx, w.vz)
+	w.wznies = damp(w.wznies, maxf(nad_wzgorzem(w.x, w.z, w.vx, w.vz), 3.5 if absf(w.x - p.x) < 22 and absf(w.z - p.z) < 30 else 0.0), 2, dt); w.y = damp(w.y, 11 + w.wznies + sin(czas * 1.5) * .35, 3, dt)
+	w.yaw += clampf(kat((atan2(dx, dz) if lowy else atan2(p.x - w.x, p.z - w.z)) - w.yaw) * 3, -1.7, 1.7) * dt; w.pitch = damp(w.pitch, clampf((w.vx * n + w.vz * c) * .018, -.2, .2), 4, dt); w.roll = damp(w.roll, clampf(-(w.vx * c - w.vz * n) * .03, -.38, .38), 4, dt)
+	if los(dt * 26): fx(Fx.PARA, Vector3(w.x + rnd(-6, 6), .4, w.z + rnd(-6, 6)), .9) # podmuch dysz podrywa pył
+	if los(dt * 16): fx(Fx.PARA, Vector3(w.x - n * 7 + rnd(-.4, .4), w.y - 3, w.z - c * 7 + rnd(-.4, .4)), .8)
+	if cz < .55 and los(dt * (24 if cz < .3 else 10)): fx(Fx.OGIEN if los(.35) else Fx.DYM, Vector3(w.x - n * 3 + rnd(-1, 1), w.y + .5, w.z - c * 3 + rnd(-1, 1)), 1.3)
+	if not lowy or stoi and nad_okretem(x, z, 0) or dd > k.zasieg or absf(kat(atan2(dx, dz) - w.yaw)) > .5: return
+	var q := dt / .95 * (1.3 if cz < .5 else 1.0)
+	w.c1 -= q; if w.c1 < 0: w.b1 = (w.b1 + 1) % 14; z_burty(w, P.SERIA, 38, 2.8, 2.0, Vector3(1.3, 0, 5.5), w.y - .9); w.c1 = .07 if w.b1 else 1.7; fx(Fx.WROG, w.poz()); fx(Fx.BLYSK, w.poz() + Vector3(n * 6.5 + c * 1.3, -.9, c * 6.5 - n * 1.3), .35)
+	w.c2 -= q; if w.c2 < 0: w.c2 = 6.5; fx(Fx.RAKIETA, w.poz()); for e in [-1, 1]: z_burty(w, P.PRZECIWLOTNICZA, 13, 13, 0, Vector3(e * 4.6, 0, -.5), w.y - .8)
+	if cz > .6: return # uszkodzony dokłada salwy niekierowanych rakiet
+	w.c3 -= q
+	if w.c3 < 0:
+		if w.b2 == 0: salwa_t = czas + 1.4
+		w.b2 = (w.b2 + 1) % 8; z_burty(w, P.SALWOWA, rnd(24, 27), 6, 2.8, Vector3(3.2 if w.b2 & 1 else -3.2, 0, 0), w.y - .8); w.c3 = .1 if w.b2 else 6.0; if w.b2 & 1: fx(Fx.SALWA, w.poz())
+
 func behemot(w: Wrog, dt: float) -> void: # czołg na czterech gąsienicach z laserem, ukryty w hangarze wykutym w skale
 	var k := w.k; var on := martwy <= 0; var dx := x - w.x; var dz := z - w.z; var dd := hyp(dx, dz)
 	if w.up < 1:
@@ -789,18 +848,20 @@ func zapis() -> Dictionary:
 	bank(); var n := func(v: float) -> float: return snappedf(v, .01)
 	return {"v": Profil.ZAPIS_MISJI[misja], "misja": misja, "ukonczone": pr.ukonczone, "stat": pr.stat.duplicate(true), "punkty": punkty, "uratowani": uratowani, "zycia": zycia, "okret": okret, "przywiezione": przywiezione.duplicate(), "atak": [at_st, n.call(at_t), at_grupa, at_koniec],
 		"ja": {"x": n.call(x), "y": n.call(y), "z": n.call(z), "yaw": n.call(yaw), "hp": n.call(hp), "amunicja": floorf(amunicja), "lekkie": n.call(lekkie), "ciezkie": n.call(ciezkie), "paliwo": n.call(paliwo), "ludzie": ludzie, "niesie": niesie, "stoi": stoi, "lecial": lecial},
-		"samolot": {"y": n.call(samolot.y), "z": n.call(samolot.z), "yaw": n.call(samolot.yaw), "v": n.call(samolot.v), "st": samolot.st, "t": n.call(samolot.t), "hp": n.call(samolot.hp)} if samolot else null,
+		"samolot": {"y": n.call(samolot.y), "z": n.call(samolot.z), "yaw": n.call(samolot.yaw), "v": n.call(samolot.v), "st": samolot.st, "t": n.call(samolot.t), "hp": n.call(samolot.hp), "pul": samolot.pul, "pt": n.call(samolot.pt)} if samolot else null,
 		"wrogowie": wrogowie.map(func(w): return [w.k.id, n.call(w.x), n.call(w.z), n.call(w.yaw), n.call(w.hp), w.tag, w.ludzie, w.dom.x, w.dom.y, w.od, w.do_, w.up, w.lowi]),
 		"ruiny": wraki.filter(func(w): return w.k.staly).map(func(w): return [w.k.id, n.call(w.x), n.call(w.z), n.call(w.yaw)]),
 		"rzeczy": rzeczy.map(func(i): return [i.rodzaj, n.call(i.x), n.call(i.z)])}
 func wczytaj(o: Dictionary) -> void: # przywraca misję dokładnie z chwili zapisu
 	punkty = int(o.punkty); w_banku = punkty; uratowani = int(o.uratowani); zycia = int(o.zycia); okret = o.okret; przywiezione = Array(o.przywiezione); var j: Dictionary = o.ja; var at: Array = o.get("atak", [0, 0, 0, 0]); at_st = int(at[0]); at_t = at[1]; at_grupa = int(at[2]); at_koniec = int(at[3])
 	if samolot and o.samolot: for k in o.samolot: samolot.set(k, o.samolot[k])
+	if samolot and samolot.st > 3: samolot.pul = 3
 	if samolot and samolot.st > 4: samolot.st = 7
 	if samolot and samolot.st > 0 and at_cel and at_st == 0: at_st = 2 # zapis sprzed łodzi podwodnych: samolot już kołuje
 	for r in o.wrogowie: if d.rodzaje.has(r[0]):
 		var w := dodaj_wroga([r[0], float(r[1]), float(r[2]), r[5], int(r[6]), 0]); w.x = r[1]; w.z = r[2]; w.yaw = r[3]; w.hp = r[4]; w.dom = Vector2(r[7], r[8]); w.od = int(r[9]); w.do_ = int(r[10]); w.tx = w.x; w.tz = w.z; w.lowi = int(r[12]); w.oz = rnd(-15, 15); w.dyst = rnd(20, 27)
 		if w.up < 1 and r[11] > 0: w.up = 1; w.otwarty = true; wlaz = 1; if w.k.kolos: w.y = 11; w.wirniki = clampi(ceili(w.hp / w.k.hp * 4), 1, 4)
+	for w in wrogowie: if w.k.id == "f35": w.otwarty = true; w.y = 12
 	if not wrogowie.any(func(w): return w.k.kolos or w.k.behemot): wlaz = 1
 	for r in o.ruiny: if d.rodzaje.has(r[0]):
 		var w := dodaj_wroga([r[0], float(r[1]), float(r[2]), "", 0, 0]); wrogowie.erase(w); w.yaw = r[3]; w.up = 1; w.martwy = true; w.uwolniony = r[0] == "camp"; w.t = 1e9; w.padl = -99; wraki.append(w)

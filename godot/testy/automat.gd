@@ -16,7 +16,7 @@ func graj(d: Dane, misja: int, id: String, ziarno: int) -> void:
 		if g.stoi and g.pelny(): dom = false
 		var cele := g.miejsca_celow(); var cel := baza; var bd := 1e9; for c in cele: var q := tu.distance_to(Vector2(c[0], c[1])); if q < bd: bd = q; cel = Vector2(c[0], c[1])
 		if dom or gotowe: cel = baza
-		var stop := 1.0; if not dom: for w in g.wrogowie: if Vector2(w.x, w.z).distance_to(cel) < .1: stop = 24 if w.k.behemot or w.k.kolos else 18; if g.oslona(w): cel = Vector2(w.x, w.z + 14)
+		var stop := 1.0; if not dom: for w in g.wrogowie: if Vector2(w.x, w.z).distance_to(cel) < .1: stop = 24 if w.k.behemot or w.k.kolos else 20 if w.k.id == "f35" else 18; if g.oslona(w): cel = Vector2(w.x, w.z + 14)
 		if g.samolot and cel.distance_to(Vector2(g.samolot.x, g.samolot.z)) < .1: stop = 12
 		if not dom and not gotowe:
 			bd = 30.0

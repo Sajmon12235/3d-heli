@@ -17,7 +17,7 @@ Tu wysadzasz ludzi, naprawiasz pancerz i bierzesz paliwo oraz amunicję.
 Śmigłowce
 Żółty licznik na górze to suma punktów ze wszystkich misji. Cobrę odblokowuje major z Desert Impact, Apache'a chip AI z Jungle Strike, a Comanche'a dysk z City Hit. Maszynę wybierasz po lądowaniu na okręcie.
 Gruby pancerz
-Bunkra, twierdzy, ciężkiego czołgu, Kolosa i Behemota Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.
+Bunkra, twierdzy, ciężkiego czołgu, Kolosa, Behemota i F-35 Little Bird nie zniszczy. Zbierz punkty i wróć mocniejszą maszyną.
 Obrona okrętu
 Działka okrętu zestrzeliwują część rakiet z plaży, ale nie wszystkie. Wyrzutni bronią działka przeciwlotnicze. Zniszcz wyrzutnie, zanim żółty pasek spadnie do zera.
 Atak z okrętu

@@ -100,7 +100,7 @@ func mapa(n: int) -> void:
 func opis_misji() -> void:
 	var zywa := g.stan == Widok.Stan.MAPA; var m := g.d.plansze[sel]; var t := "" if zywa else tr(m.opis) + "\n"; var i := 1; var L := []
 	if zywa: for c in g.g.cele: L.append([c.tekst, c.ile, c.ile - g.g.zostalo(c)])
-	else: for c in m.cele: L.append([c[2], int(c[1]) if c[0] == "save" else m.wrogowie.filter(func(w): return w[3] == c[1]).size() if c[0] == "tag" else Zasady.ile_ataku(c[1]) if c[0] == "def" else 1, 0])
+	else: for c in m.cele: L.append([c[2], int(c[1]) if c[0] == "save" else m.wrogowie.filter(func(w): return w[3] == c[1]).size() if c[0] == "tag" else Zasady.ile_ataku(c[1]) if c[0] == "def" else 4 if c[0] == "trap" and c[1] == "lina" else 1, 0])
 	for c in L: t += "[color=#%s]%d[/color]  [color=#%s]%s  %d/%d[/color]\n" % ["4fd0c4", i, "fff3dc80" if c[2] >= c[1] else "fff3dc", tr(c[0]), c[2], c[1]]; i += 1
 	t += "[color=#4fd0c4]%d[/color]  %s\n" % [i, tr("Wróć na okręt")]; if zywa: t += tr("Życia: %d. Na pokładzie: %d/%d. %s") % [g.g.zycia, g.g.ludzie, g.g.s.miejsca, tr("Radary działają, więc wróg strzela z większej odległości.") if g.g.radar else ""]
 	pisz_tresc(t); if not zywa: g.pokaz_swiat(sel)
@@ -401,9 +401,9 @@ func znacznik(w: Zasady.Wrog) -> void:
 	pole(p.x - 22, p.y - 33, 44, 5, Color(0, 0, 0, .5)); pole(p.x - 22, p.y - 33, 44 * clampf(w.hp / w.k.hp, 0, 1), 5, CZERWONY)
 func boss(z: Zasady) -> bool:
 	if not z.kampania: return false
-	var l := z.wrogowie.filter(func(w): return (w.k.kolos or w.k.behemot or w.k.klapa or w.k.id == "fort") and Vector2(w.x - z.x, w.z - z.z).length() < 70); var m: Zasady.Wrog = null; var dz := 0; var hp := 0.0; var otw := true
+	var l := z.wrogowie.filter(func(w): return (w.k.kolos or w.k.behemot or w.k.id == "f35" or w.k.klapa or w.k.id == "fort") and Vector2(w.x - z.x, w.z - z.z).length() < 70); var m: Zasady.Wrog = null; var dz := 0; var hp := 0.0; var otw := true
 	for w in l:
-		hp += w.hp; if w.k.kolos or w.k.behemot: m = w
+		hp += w.hp; if w.k.kolos or w.k.behemot or w.k.id == "f35": m = w
 		if w.k.klapa: dz += 1; otw = otw and w.otwarty
 	if l.is_empty() or m and m.up < 1 or not m and not otw: return false
 	var mx := m.k.hp if m else 0.0; if m == null: for w in z.pl.wrogowie: if w[0] in ["fort", "fgun", "frak"]: mx += g.d.rodzaje[w[0]].hp

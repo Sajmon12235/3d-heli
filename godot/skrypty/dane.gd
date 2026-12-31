@@ -41,7 +41,7 @@ func _init() -> void:
 				k.id = p[1]; k.nazwa = p[2].replace("_", " "); k.staly = p[3] == "1"; k.droga = p[4] == "1"; k.hp = f(p[5]) * PANCERZ; k.predkosc = f(p[6]); k.r = f(p[7]); k.punkty = int(p[8]); k.zasieg = f(p[9]); k.przerwa = f(p[10])
 				k.ogien = p[11]; k.wybucha = p[12] == "1"; k.kreci = p[13] == "1"; k.skala = f(p[14]); k.wieza = Vector3(f(p[15]), f(p[16]), f(p[17])); k.yaw = f(p[18])
 				k.lata = p[19] == "1"; k.klapa = p[20] == "1"; k.kolos = p[21] == "1"; k.behemot = p[22] == "1"; k.wys = f(p[23]); k.seria = int(p[24]); k.odstep = f(p[25]); k.rany = f(p[26]); k.v = f(p[27]); k.rozrzut = f(p[28])
-				k.pancerny = k.id in ["bunker", "boss", "fort", "mega", "titan"]; k.maly = k.id in ["aa", "flak", "shore"]; rodzaje[k.id] = k
+				k.pancerny = k.id in ["bunker", "boss", "fort", "mega", "titan", "f35"]; k.maly = k.id in ["aa", "flak", "shore"]; rodzaje[k.id] = k
 			"item": rzeczy[p[1]] = [p[2].replace("_", " "), Color(p[3])]
 			"swiatlo": swiatla[p[1]] = [Color(p[2]), f(p[3]), Color(p[4]), Color(p[5]), f(p[6])]
 			"pad": ladowisko = Vector3(f(p[1]), f(p[2]), f(p[3]))
