@@ -21,7 +21,7 @@ static func plik(n: String) -> String: var g := "res://grafika/%s.res" % n; retu
 func siatka(n: String, rodzic: Node, m: Material = null) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load(plik(n)); w.material_override = m if m else m_bryla if n in BUDOWLE else mat; rodzic.add_child(w); szyby(n, w); return w
 const BUDOWLE := ["f_bunker", "f_camp", "camp_open", "f_depot", "f_dump", "f_gen", "f_lab", "f_prison", "f_radar", "f_radar_t", "f_fgun", "f_frak", "f_fort", "f_gar", "f_barr", "wlaz1", "wlaz2", "drzwi1", "drzwi2", "lid"]
 # samolot z Air Force Down: kadłub, cztery obracające się wentylatory, chowane podwozie i światła
-const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(18.5, 6.9, -9.1), "39ff6a"], [Vector3(-18.5, 6.9, -9.1), "ff3a2a"], [Vector3(0, 7.45, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
+const SILNIKI := [Vector3(6.6, 1.98, 5), Vector3(-6.6, 1.98, 5), Vector3(12, 2.5, 1), Vector3(-12, 2.5, 1)]; const LAMPY := [[Vector3(17.8, 4.5, -6.6), "39ff6a"], [Vector3(-17.8, 4.5, -6.6), "ff3a2a"], [Vector3(0, 7.0, -5.5), "ff3a2a"], [Vector3(0, 1.45, 0), "ff3a2a"], [Vector3(0, 5.95, -25.3), "ffffff"]]
 var s_wiatraki: Array = []; var s_podwozie: Node3D; var s_lampy: Array = []; var s_obrot := 0.0
 func grafika_z(n: String, r: Node) -> MeshInstance3D: var w := MeshInstance3D.new(); w.mesh = load("res://grafika/%s.res" % n); w.material_override = mat; r.add_child(w); szyby(n, w); return w
 static var szklo: ShaderMaterial; static var szklo_p: ShaderMaterial; static var szklo_b: ShaderMaterial

@@ -4,3 +4,4 @@
 1.26: New F-35 model in the Air Force Down finale: a bulkier body, large intakes, dark canopy, retracted landing gear and a flame from the rear nozzle.
 1.27: The F-35 is now scaled to match the Comanche and circles closer to you.
 1.28: The F-35 has 50% more armor.
+1.29: New plane model in Air Force Down with a blue and white livery, and a new Behemoth boss model in City Hit with a long laser cannon.

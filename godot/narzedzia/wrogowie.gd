@@ -290,41 +290,10 @@ func mega() -> void:
 	toczone([[.2, .001, "ff6a4a"], [.16, .22, "ff6a4a"], [.1, .32, "1a1e21"], [-.2, .36, KB]], Vector3(0, -1.05, 6.55), 16); zapisz("f_mega")
 	pion([[.18, .001, ME], [.16, .2, ME], [.05, .34, KB], [-.12, .34, KB], [-.15, .001, KB]], Vector3.ZERO, 14); for i in 6: tf = Transform3D(Basis(Vector3.UP, TAU * i / 6), Vector3.ZERO); plat([[Vector3(-.3, 0, .2), .4, .09, Vector3(0, 1, .25).normalized()], [Vector3(-1.2, .02, .26), .5, .07, Vector3(0, 1, .18).normalized()], [Vector3(-2.15, .02, .24), .44, .05, Vector3(0, 1, .1).normalized()], [Vector3(-2.5, .02, .2), .36, .03, Vector3.UP]], func(k, _j, _g): return "d8b04a" if k == 2 else "24282a", 1.0)
 	tf = Transform3D.IDENTITY; zapisz("rotor4")
-const TA := "69735f"; const TB := "464e42"; const TC := "929b84"
-func titan() -> void:
-	for z in [3.9, -3.9]: for s in [1, -1]: # cztery moduły gąsienic
-		var kk := [[z + 2.45, 1.25, .62], [z - 2.45, 1.25, .62], [z + 1.7, .62, .6], [z - 1.7, .62, .6]]; gasienica(s * 4.1, 2.2, kk, [z + 1.7, z + .57, z - .57, z - 1.7], .56, s, TB, .42)
-		bok([[z + 3.15, 2.0, 1.22], [z + 2.5, 2.7, 1.22], [z - 2.5, 2.7, 1.22], [z - 3.15, 2.0, 1.22], [z - 2.6, 1.95, 1.22], [z + 2.6, 1.95, 1.22]], TB, Vector3(s * 4.1, 0, 0))
-		for i in 4: klocek(Vector3(s * 5.4, 1.75, z + 1.75 - i * 1.17), Vector3(.14, 1.0, 1.05), TA if i % 2 else TC); klocek(Vector3(s * 5.48, 1.75, z + 1.75 - i * 1.17), Vector3(.05, .5, .26), CR)
-		for i in 5: klocek(Vector3(s * 4.1, 2.72, z + 1.5 - i * .75), Vector3(2.0, .05, .08), TC)
-		if z > 0: lampa(Vector3(s * 4.6, 2.32, z + 3.0), .14)
-	bok([[7.1, 1.3, 2.4], [7.15, 1.9, 2.4], [5.7, 3.05, 2.75], [-6.0, 3.15, 2.75], [-6.9, 2.7, 2.5], [-7.0, 1.4, 2.5], [-6.0, .95, 2.6], [5.8, .95, 2.6]], TA)
-	klocek(Vector3(0, 3.18, -.4), Vector3(5.3, .2, 9.2), TC); klocek(Vector3(0, 3.3, 3.6), Vector3(3.6, .06, .8), TB)
-	for x in [-2, -1, 0, 1, 2]: klocek(Vector3(x * .95, 3.3, -5.2), Vector3(.62, .16, 2.3), "1c211b"); for i in 5: klocek(Vector3(x * .95, 3.4, -4.3 - i * .45), Vector3(.56, .05, .1), TB)
-	for i in 3: for j in 7: klocek(Vector3((j - 3) * .66, 2.12 + i * .3, 6.95 - i * .4), Vector3(.6, .16, .4), TA if (i + j) % 2 else TB, Basis(Vector3.RIGHT, .65)) # płyty na przedzie
-	klocek(Vector3(0, 1.6, 7.2), Vector3(4.4, .5, .16), CR); for i in 7: klocek(Vector3(-1.95 + i * .65, 1.6, 7.29), Vector3(.24, .5, .03), "1c211b", Basis(Vector3.BACK, .5))
-	for s in [1, -1]:
-		lampa(Vector3(s * 1.9, 2.0, 7.2), .22); lampa(Vector3(s * 1.35, 2.0, 7.2), .16); toczone([[.95, .2, "0e0f0d"], [1.0, .3, CZE], [.9, .34, CZE], [-.9, .32, TB]], Vector3(s * 1.8, 3.8, -6.3), 14, Vector3.ONE, Basis(Vector3.RIGHT, -PI / 2)); klocek(Vector3(s * 1.8, 3.4, -6.3), Vector3(.9, .4, .9), TB)
-		for i in 6: pret(Vector3(s * 2.72, 3.3, 4 - i * 1.6), Vector3(s * 2.72, 3.75, 4 - i * 1.6), .03, ME, 4)
-		pret(Vector3(s * 2.72, 3.75, 4), Vector3(s * 2.72, 3.75, -4), .03, ME, 4); skrzynka(Vector3(s * 2.2, 3.5, -3.2), Vector3(.7, .5, 1.2), TB); napis_t("77", Vector3(s * 2.8, 2.1, 0), .9, s)
-	zapisz("f_titan")
-	# wieża z działem laserowym: pierścienie chłodzące, soczewka i rdzeń
-	pion([[.55, 2.3, TB], [.4, 2.6, TB], [.1, 2.7, TC], [-.15, 2.7, TB]], Vector3.ZERO, 28)
-	loftz([[2.45, [Vector2(1.15, .5), Vector2(1.1, 1.25), Vector2(.75, 1.6), Vector2(-.75, 1.6), Vector2(-1.1, 1.25), Vector2(-1.15, .5)]], [1.3, [Vector2(2.0, .5), Vector2(1.95, 1.5), Vector2(1.45, 2.1), Vector2(-1.45, 2.1), Vector2(-1.95, 1.5), Vector2(-2.0, .5)]], [-1.5, [Vector2(2.05, .5), Vector2(2.0, 1.55), Vector2(1.45, 2.2), Vector2(-1.45, 2.2), Vector2(-2.0, 1.55), Vector2(-2.05, .5)]], [-2.5, [Vector2(1.4, .5), Vector2(1.35, 1.35), Vector2(1.0, 1.8), Vector2(-1.0, 1.8), Vector2(-1.35, 1.35), Vector2(-1.4, .5)]]], TA)
-	for s in [1, -1]: for i in 3: klocek(Vector3(s * 2.02, 1.0, 1.0 - i * .95), Vector3(.12, .8, .85), TC if i % 2 else TB, Basis(Vector3.BACK, s * .05)); klocek(Vector3(s * 2.1, 1.0, 1.0 - i * .95), Vector3(.05, .12, .5), "ff6a4a")
-	tf = Transform3D(Basis(Vector3.RIGHT, -.38), Vector3(0, 1.7, .6)); toczone([[4.98, .001, "ffd0b0"], [4.98, .3, "ff6a4a"], [4.96, .56, "ff6a4a"], [4.9, .62, "1c211b"], [5.0, .74, "1c211b"], [4.9, .84, TB], [4.1, .84, TB], [4.0, .66, TB], [.8, .74, TB], [.6, .9, TA], [-.2, .95, TA]], Vector3.ZERO, 22)
-	for z in [1.3, 2.0, 2.7, 3.4]: toczone([[.17, .68, CR], [.17, .92, CR], [.1, .99, "e2543c"], [-.1, .99, "e2543c"], [-.17, .92, CR], [-.17, .68, CR]], Vector3(0, 0, z), 20)
-	for s in [1, -1]: klocek(Vector3(s * 1.04, .05, 2.2), Vector3(.26, .3, 3.9), TC); rura([Vector3(s * .72, .72, .2), Vector3(s * .78, .74, 2.0), Vector3(s * .6, .62, 3.95)], .08, CZE, 6)
-	tf = Transform3D.IDENTITY; klocek(Vector3(0, 2.25, -.95), Vector3(1.6, .3, 1.8), TB); for i in 4: klocek(Vector3(0, 2.42 + i * .12, -.95), Vector3(1.3 - i * .08, .06, 1.5 - i * .08), "ff6a4a" if i % 2 == 0 else "1c211b"); klocek(Vector3(0, 2.95, -.95), Vector3(1.2, .12, 1.4), TB)
-	pion([[.34, .001, TB], [.32, .36, TB], [.0, .42, TB]], Vector3(1.0, 2.12, .5), 14); klocek(Vector3(-1.05, 2.4, .5), Vector3(.5, .4, .5), TB); klocek(Vector3(-1.05, 2.42, .77), Vector3(.36, .24, .03), "2c5566"); pret(Vector3(1.2, 2.1, -1.5), Vector3(1.25, 4.4, -1.7), .025, CZE, 5); pret(Vector3(-1.3, 2.1, -1.6), Vector3(-1.35, 3.6, -1.75), .025, CZE, 5); zapisz("f_titan_t")
-	pion([[.32, .72, TB], [.1, .84, TB], [-.15, .88, TB]], Vector3.ZERO, 18); loftz([[.75, [Vector2(.42, .3), Vector2(.4, .8), Vector2(-.4, .8), Vector2(-.42, .3)]], [.2, [Vector2(.66, .3), Vector2(.6, 1.05), Vector2(-.6, 1.05), Vector2(-.66, .3)]], [-.7, [Vector2(.62, .3), Vector2(.55, 1.0), Vector2(-.55, 1.0), Vector2(-.62, .3)]]], TA)
-	for s in [1, -1]: tf = Transform3D(Basis(Vector3.RIGHT, -.55), Vector3(s * .28, .75, .25)); toczone([[2.05, .05, "0e0f0d"], [2.05, .14, CZE], [1.75, .14, CZE], [1.7, .08, CZE], [.9, .09, CZE], [.88, .13, ME], [.1, .14, ME]], Vector3.ZERO, 10); tf = Transform3D.IDENTITY; klocek(Vector3(s * .7, .62, -.1), Vector3(.18, .5, .7), TB)
-	zapisz("subgun"); pion([[.32, .72, TB], [.1, .84, TB], [-.15, .88, TB]], Vector3.ZERO, 18); for s in [1, -1]: bok([[.4, .3, .08], [.25, 1.1, .08], [-.3, 1.1, .08], [-.5, .3, .08]], TA, Vector3(s * .6, 0, 0))
-	tf = Transform3D(Basis(Vector3.RIGHT, -.5), Vector3(0, 1.12, 0)); wyrzutnia(4, 3, 1.85, 1.2, 2.2, TA, TB); tf = Transform3D.IDENTITY; zapisz("subpod")
 func napis_t(t: String, o: Vector3, h: float, s: int) -> void: # numer na burcie
 	for i in t.length(): for j in LITERY[t[i]].size() - 1:
 		var p: Array = LITERY[t[i]]; var f := func(q: Array) -> Vector3: return o + Vector3(0, (q[1] - 1) * h / 2, -s * (i * 1.5 + q[0] - t.length() * .75 + .25) * h * .42)
 		var a: Vector3 = f.call(p[j]); var b: Vector3 = f.call(p[j + 1]); var u := (b - a).normalized() * h * .07; var n := Vector3(0, -u.z, u.y); a -= u; b += u; sciana([a - n, a + n, b + n, b - n], "e6e0cc", Vector3(s, 0, 0))
 func _init() -> void:
 	if not get_script().resource_path.ends_with("wrogowie.gd"): return
-	mniej = .85; truck(); tanker(); jeep(); tank(); sam(); zsu(); grad(); tos(); shore(); aa(); hind(); mniej = 1.0; forteca(); mega(); titan(); quit()
+	mniej = .85; truck(); tanker(); jeep(); tank(); sam(); zsu(); grad(); tos(); shore(); aa(); hind(); mniej = 1.0; forteca(); mega(); quit() # Behemota robi behemot.gd

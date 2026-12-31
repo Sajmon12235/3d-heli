@@ -768,7 +768,7 @@ func behemot(w: Wrog, dt: float) -> void: # czołg na czterech gąsienicach z la
 	w.x += sin(w.yaw) * w.v * dt; w.z += cos(w.yaw) * w.v * dt; if w.v > 1 and los(dt * 14): fx(Fx.KURZ, Vector3(w.x - sin(w.yaw) * 7 + rnd(-3, 3), .4, w.z - cos(w.yaw) * 7 + rnd(-3, 3)), 1.2)
 	if w.hp < k.hp * .5 and los(dt * (20 if w.hp < k.hp * .25 else 9)): fx(Fx.OGIEN if los(.3) else Fx.DYM, Vector3(w.x + rnd(-2, 2), 4, w.z + rnd(-3, 3)), 1.4)
 	var ty := atan2(dx, dz) - w.yaw; var mw := .32 if pali else 1.6; w.wieza += clampf(kat(ty - w.wieza) * 4, -mw, mw) * dt; w.podwieza += clampf(kat(ty - w.podwieza) * 5, -3, 3) * dt
-	var a := w.yaw + w.wieza; var m := Vector3(w.x + .3 * sin(w.yaw) + sin(a) * 5, 6.6, w.z + .3 * cos(w.yaw) + cos(a) * 5); w.lufa = m; var dal := not on or stoi and nad_okretem(x, z, 0) or dd > k.zasieg
+	var a := w.yaw + w.wieza; var m := Vector3(w.x + .3 * sin(w.yaw) + cos(a) * 2.95 + sin(a) * 7.1, 5.05, w.z + .3 * cos(w.yaw) - sin(a) * 2.95 + cos(a) * 7.1); w.lufa = m; var dal := not on or stoi and nad_okretem(x, z, 0) or dd > k.zasieg
 	# laser: 1,5 s celowania, potem 1,1 s wiązki, która wolno goni cel
 	if w.ls <= 0:
 		w.wiazka = 0; if not dal: w.lc -= dt / .95; if w.lc < 0: w.ls = 2.6; w.tyk = 0; w.ld = (ja() - m).normalized(); laser_t = czas + 2.6; fx(Fx.LASER_LADUJ, m)
