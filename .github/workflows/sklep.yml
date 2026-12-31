@@ -51,3 +51,5 @@ jobs:
           unzip -l heli-attack-sklep.aab | grep -E '\.so$|\.dex$'
       - uses: actions/upload-artifact@v4
         with: { name: heli-attack-sklep, path: heli-attack-sklep.aab }
+
+# Ostatnia zmiana: rozdzielenie wydań (GitHub i Sklep Play)
